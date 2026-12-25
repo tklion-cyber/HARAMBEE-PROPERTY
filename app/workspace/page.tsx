@@ -139,8 +139,7 @@ export default function HomePage() {
 
   return (
     <div className="app-shell">
-      {accessState === "preview" && <div className="workspace-preview-banner">Preview mode · Connect the approved Supabase project to enable secure staff access and persistent records.</div>}
-      {accessState === "authorized" && <div className="workspace-preview-banner">Secure workspace · Signed in with role: {accountRole.replaceAll("_"," ")} · Property changes are saved as unpublished drafts.</div>}
+
       <aside className={"sidebar " + (mobileNav ? "sidebar-open" : "")}>
         <div className="brand"><div className="brand-mark">H</div><div><strong>HARAMBEE</strong><span>PROPERTIES</span></div><button className="mobile-close" onClick={() => setMobileNav(false)}><X size={18}/></button></div>
         <div className="workspace-label">EMPLOYEE WORKSPACE</div>
@@ -151,6 +150,8 @@ export default function HomePage() {
       </aside>
 
       <main className="main-area">
+      {accessState === "preview" && <div className="workspace-preview-banner">Preview mode · Connect the approved Supabase project to enable secure staff access and persistent records.</div>}
+      {accessState === "authorized" && <div className="workspace-preview-banner">Secure workspace · Signed in with role: {accountRole.replaceAll("_"," ")} · Property changes are saved as unpublished drafts.</div>}
         <header className="topbar"><div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu/></button><div className="crumb">HARAMBEE PROPERTIES <span>/</span> <b>{active}</b></div></div><div className="top-actions"><div className="top-search"><Search size={16}/><input aria-label="Search property records" placeholder="Search property records..." value={query} onChange={e => setQuery(e.target.value)}/></div><button className="language-btn" onClick={() => setNotice("The Amharic language pack is planned; this preview currently displays English only.")}><Languages size={17}/>EN preview<ChevronDown size={13}/></button><button className="icon-button notification" aria-label="Open notifications" aria-expanded={notificationsOpen} onClick={() => setNotificationsOpen(open => !open)}><Bell size={19}/><i/></button><div className="top-avatar">PT</div></div></header>
 
         <div className="page-content">
