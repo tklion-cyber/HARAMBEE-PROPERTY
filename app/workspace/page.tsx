@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Building2, CalendarDays,
   CheckCircle2, ChevronDown, CircleDollarSign, ClipboardList, FileText,
@@ -45,7 +46,7 @@ export default function HomePage() {
     (p.name + p.id + p.type + p.tenant).toLowerCase().includes(query.toLowerCase())
   ), [properties, campus, query]);
 
-  const addProperty = (e: React.FormEvent) => {
+  const addProperty = (e: FormEvent) => {
     e.preventDefault();
     const p: Property = { id: "HP-" + String(properties.length + 1).padStart(3, "0"), name: form.name, campus: form.campus, type: form.type, status: "Available", location: form.location, rent: Number(form.rent), tenant: "—" };
     setProperties([p, ...properties]); setModal(false); setActive("Properties");
