@@ -4,3 +4,66 @@
 @media(max-width:1100px){.sidebar{width:225px}.main-area{margin-left:225px}.page-content{padding:28px 24px}.topbar{padding:0 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}.occupancy-content{gap:20px}}
 @media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .22s ease;width:270px}.sidebar.sidebar-open{transform:translateX(0)}.mobile-overlay{display:block;position:fixed;inset:0;background:#142b4a66;z-index:15}.mobile-close{display:grid;margin-left:auto;border:0;background:transparent;color:#687789}.main-area{margin-left:0}.topbar{height:60px;padding:0 16px}.mobile-menu{display:grid;place-items:center;border:0;background:transparent;color:#506176;margin-right:10px}.topbar-left{display:flex;align-items:center}.top-search{width:35px;border:0;padding:0;justify-content:center}.top-search input,.top-search kbd{display:none}.top-search svg{width:19px;height:19px}.top-actions{gap:10px}.language-btn{font-size:10px}.page-content{padding:24px 15px}.welcome-row{align-items:flex-start;gap:15px;flex-direction:column}.welcome-row h1{font-size:22px}.welcome-actions{width:100%}.welcome-actions button{flex:1;justify-content:center}.stats-grid{gap:9px}.stat-card{padding:13px;min-height:116px}.stat-value{font-size:19px}.stat-top{font-size:10px}.stat-icon{width:30px;height:30px}.middle-grid{grid-template-columns:1fr}.occupancy-content{justify-content:center}.property-panel .panel-heading{gap:12px;flex-direction:column}.table-tools{width:100%}.table-tools select{flex:1}.footer{gap:8px;flex-direction:column;line-height:1.8}.crumb{font-size:10px}.form-row{grid-template-columns:1fr;gap:0}}
 @media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.stat-card{padding:11px}.stat-value{font-size:17px}.welcome-actions{flex-direction:column}.top-actions{gap:7px}.topbar{padding:0 11px}}
+
+
+/* NT CREATIVE STUDIOS-inspired institutional dark theme */
+:root{--navy:#0b1710;--blue:#16865d;--teal:#24ad78;--gold:#c5a35b;--bg:#07100b;--white:#0c1911;--ink:#eaf3ed;--muted:#91a398;--line:#1b3023}
+body{background:#07100b;color:#eaf3ed}
+.sidebar{background:#08130d;border-color:#1c3224;box-shadow:12px 0 35px #0002}
+.brand-mark{background:#0c3825;color:#65dca4;border:1px solid #2e8f5b;box-shadow:0 0 28px #0c996822}
+.brand strong{color:#eaf4ed}.brand span{color:#849b8c}
+.workspace-label,.nav-label{color:#6e8977}
+.campus-select{background:#0c1b12;border-color:#203b2a;color:#bfd2c4}
+.nav-item{color:#91a397;transition:background .22s,color .22s,transform .22s}
+.nav-item:hover{background:#10271a;color:#d9eee0;transform:translateX(2px)}
+.nav-item.active{background:#103b27;color:#73dfa9;box-shadow:inset 2px 0 #41d398}
+.nav-item.active:before{background:#c5a35b}
+.secure-card{background:#0c1d13;border-color:#203c2a}
+.secure-icon{background:#0f3c28;color:#5bd99c}
+.profile{border-color:#1c3224}.profile-info strong{color:#eaf3ed}
+.main-area{background:#07100b}
+.topbar{background:rgba(7,16,11,.95);border-color:#1b3023;backdrop-filter:blur(14px)}
+.crumb{color:#718779}.crumb b{color:#c8d9cd}
+.top-search{background:#0b1a11;border-color:#203b2b;color:#86a08e}
+.top-search input{background:transparent;color:#e7f2ea}.top-search input::placeholder{color:#718779}
+.top-search kbd{background:#14271b;color:#80988a}
+.language-btn{color:#a5b8aa}.icon-button{background:#0b1b11;border-color:#24402d;color:#a5b7aa}
+.avatar,.top-avatar{background:#123d28;color:#70dfa9}
+.page-content{color:#e8f2eb}
+.welcome-row h1{color:#edf5ef}.welcome-row p{color:#8fa296}
+.eyebrow{color:#83a38e}
+.primary-btn{background:#0c9968;border-color:#19b879;color:#fff;box-shadow:0 4px 17px #0c99682e}
+.primary-btn:hover{background:#12aa76}
+.outline-btn{background:#0c1a11;border-color:#294833;color:#c1d5c7}
+.outline-btn:hover{border-color:#3bc88d;color:#e4f7eb}
+.stat-card,.panel{background:#0c1911;border-color:#1c3224;box-shadow:0 8px 26px #0002}
+.stat-top{color:#91a398}
+.stat-icon.navy{background:#123c28;color:#57d69b}.stat-icon.teal{background:#103a2b;color:#45ca98}
+.stat-icon.gold{background:#332a17;color:#d8b55f}.stat-icon.rose{background:#34201d;color:#d38b73}
+.stat-value{color:#edf5ef}
+.stat-note{color:#8ba092}.stat-note svg{color:#4ed29a}
+.panel-heading h3{color:#eaf4ed}.panel-heading p{color:#82998a}
+.select-small,.table-tools select,.filter-btn{background:#0b1a11;border-color:#27422e;color:#a8bbae}
+.donut:after{background:#0c1911}.donut strong{color:#edf5ef}.donut span{color:#91a398}
+.legend>div{color:#9aada0}.legend b{color:#e4f0e7}
+.activity-item{border-color:#1d3325}.activity-item strong{color:#d8e8dc}.activity-item span{color:#839a8c}
+.amber-bg{background:#332a17;color:#d1ae57}.blue-bg{background:#142e23;color:#69c99a}.teal-bg{background:#103a2b;color:#54d19a}
+.activity-count{color:#e1eee4}.text-link{color:#55d79b}
+.property-panel{background:#0c1911}.property-panel .panel-heading{border-color:#1d3325}
+thead{background:#102017}th{color:#799082}td{border-color:#1a2e20;color:#9fb1a4}
+.property-thumb{background:#133725;color:#59c98f}.property-name strong{color:#dcebe0}.property-name span{color:#809789}
+.muted-cell{color:#82998b}.money-cell{color:#d6e8dc}
+.status-pill.green{background:#113b28;color:#68d9a0}.status-pill.blue{background:#153527;color:#7fc49e}.status-pill.amber{background:#3a2e18;color:#d5b45f}
+.table-footer{border-top:1px solid #1a3022;color:#819789}.table-footer b{color:#dcebe0}.table-footer button{color:#56d69a}
+.placeholder-panel{background:#0c1911}.placeholder-panel h2{color:#eef6f0}.placeholder-panel p{color:#8fa397}
+.placeholder-icon{background:#123a27;color:#54d59a}.roadmap-tags span{background:#14271a;color:#a9c2b1}
+.footer{color:#718779;border-top:1px solid #1c3023}
+.modal-backdrop{background:#020805c9;backdrop-filter:blur(5px)}
+.modal{background:#0d1a12;border:1px solid #2a4833;color:#e8f2eb;box-shadow:0 25px 90px #000b}
+.modal-head h2{color:#eff7f1}.modal-head p{color:#92a599}.modal label{color:#9db1a3}
+.modal input,.modal select{background:#08140d;border-color:#2b4833;color:#e6f2e9}
+.modal-foot{border-color:#223a2a}
+.mobile-overlay{background:#020905b5}
+.nav-item,.stat-card,.panel,.property-thumb,.icon-button,.primary-btn,.outline-btn,.filter-btn,.select-small{transition:all .25s cubic-bezier(.2,.7,.2,1)}
+.stat-card:hover{transform:translateY(-3px);border-color:#2f724b;box-shadow:0 12px 30px #0004}
+.footer-dot{background:#42d49b;box-shadow:0 0 10px #42d49b}
