@@ -432,3 +432,49 @@ with check (
  (requester_id=auth.uid() and exists(select 1 from public.leases l where l.property_id=maintenance_requests.property_id and l.tenant_id=auth.uid() and l.status='active'))
  or (public.has_any_role(array['super_admin','property_director','maintenance_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id)))
 );
+
+
+-- Prevent a receipt submitter from changing ownership or verifying their own receipt.
+create or replace function public.guard_receipt_verification()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+ if new.obligation_id is distinct from old.obligation_id
+    or new.submitted_by is distinct from old.submitted_by
+    or new.amount is distinct from old.amount
+    or new.currency is distinct from old.currency
+    or new.storage_path is distinct from old.storage_path
+    or new.transaction_reference is distinct from old.transaction_reference then
+  raise exception 'Receipt ownership, amount and evidence are immutable after submission';
+ end if;
+ if new.status in ('verified','rejected') and new.status is distinct from old.status then
+  if not public.has_any_role(array['super_admin','property_director','finance_officer']::public.app_role[]) then
+   raise exception 'Only finance staff may verify payment receipts';
+  end if;
+  if new.verified_by is distinct from auth.uid() or new.verified_at is null then
+   raise exception 'Receipt verification must record the acting finance user and timestamp';
+  end if;
+  if old.submitted_by is not null and old.submitted_by=auth.uid() then
+   raise exception 'A user cannot verify their own submitted receipt';
+  end if;
+ end if;
+ return new;
+end; $$;
+
+create or replace function public.guard_lease_activation()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare approver_role public.app_role;
+begin
+ if new.status='active' and old.status is distinct from new.status then
+  if new.approved_by is null or new.signed_at is null then
+   raise exception 'A lease cannot become active before approval and signature are recorded';
+  end if;
+  select role into approver_role from public.profiles where id=new.approved_by and is_active=true;
+  if approver_role not in ('super_admin','property_director') or new.approved_by is distinct from auth.uid() then
+   raise exception 'Only the acting property director or super administrator may activate an approved lease';
+  end if;
+  if new.created_by is not null and new.created_by=new.approved_by then
+   raise exception 'The lease preparer cannot approve their own lease';
+  end if;
+ end if;
+ return new;
+end; $$;
