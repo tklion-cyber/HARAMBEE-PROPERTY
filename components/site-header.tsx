@@ -12,7 +12,7 @@ const links = [
 
 export function SiteHeader() {
   return <header className="public-header">
-    <Link className="public-brand" href="/" aria-label="Harambee Property home">
+    <Link className="public-brand" href="/" aria-label="HARAMBEE PROPERTIES home">
       <span className="public-brand-mark">H<span>✳</span></span>
       <span><b>HARAMBEE</b><small>PROPERTIES</small></span>
     </Link>
