@@ -252,3 +252,156 @@ drop policy if exists "auditors read audit events" on public.audit_events;
 create policy "auditors read audit events" on public.audit_events for select to authenticated
 using(public.has_any_role(array['super_admin','property_director','auditor']::public.app_role[]));
 revoke update,delete,truncate on public.audit_events from anon,authenticated;
+
+
+-- Additional controls: safe public projection, campus-scoped operations and approval guards.
+revoke select on public.properties from anon, authenticated;
+grant select on public.properties to authenticated;
+drop policy if exists "public approved listings" on public.properties;
+drop policy if exists "staff read campus properties" on public.properties;
+create policy "staff read campus properties" on public.properties for select to authenticated
+using (public.can_access_campus(campus_id));
+
+create or replace view public.public_property_listings with (security_barrier=true) as
+select id, asset_code, title, property_type, purpose, public_description, region, city,
+       public_location, floor_area_sqm, bedrooms, bathrooms, rent_amount, sale_amount, currency, created_at
+from public.properties
+where is_published = true and status = 'available' and approved_at is not null;
+grant select on public.public_property_listings to anon, authenticated;
+
+drop policy if exists "inquirer or staff read inquiries" on public.inquiries;
+create policy "inquirer or staff read inquiries" on public.inquiries for select to authenticated
+using (user_id = auth.uid() or (public.is_staff() and (campus_id is null or public.can_access_campus(campus_id))));
+drop policy if exists "staff manage inquiries" on public.inquiries;
+create policy "staff manage inquiries" on public.inquiries for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','property_officer','sales_officer']::public.app_role[]) and (campus_id is null or public.can_access_campus(campus_id)))
+with check (public.has_any_role(array['super_admin','property_director','property_officer','sales_officer']::public.app_role[]) and (campus_id is null or public.can_access_campus(campus_id)));
+drop policy if exists "public can submit inquiry" on public.inquiries;
+create policy "public can submit inquiry" on public.inquiries for insert to anon, authenticated
+with check (status = 'new' and assigned_to is null and (user_id is null or user_id = auth.uid()));
+
+drop policy if exists "applicant or property staff read applications" on public.rental_applications;
+create policy "applicant or property staff read applications" on public.rental_applications for select to authenticated
+using (applicant_id = auth.uid() or (
+ public.has_any_role(array['super_admin','property_director','property_officer']::public.app_role[])
+ and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id))
+));
+drop policy if exists "property staff review applications" on public.rental_applications;
+create policy "property staff review applications" on public.rental_applications for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','property_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)))
+with check (public.has_any_role(array['super_admin','property_director','property_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)));
+
+drop policy if exists "tenant or property staff read leases" on public.leases;
+create policy "tenant or property staff read leases" on public.leases for select to authenticated
+using (tenant_id = auth.uid() or (
+ public.has_any_role(array['super_admin','property_director','property_officer','finance_officer','auditor']::public.app_role[])
+ and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id))
+));
+drop policy if exists "property staff create leases" on public.leases;
+create policy "property staff create leases" on public.leases for insert to authenticated
+with check (public.has_any_role(array['super_admin','property_director','property_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)));
+drop policy if exists "property staff update leases" on public.leases;
+create policy "property staff update leases" on public.leases for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','property_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)))
+with check (public.has_any_role(array['super_admin','property_director','property_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)));
+
+drop policy if exists "payer or finance read obligations" on public.payment_obligations;
+create policy "payer or finance read obligations" on public.payment_obligations for select to authenticated
+using (payer_id = auth.uid() or (
+ public.has_any_role(array['super_admin','property_director','finance_officer','auditor']::public.app_role[])
+ and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id))
+));
+drop policy if exists "finance create obligations" on public.payment_obligations;
+create policy "finance create obligations" on public.payment_obligations for insert to authenticated
+with check (public.has_any_role(array['super_admin','property_director','finance_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)));
+drop policy if exists "finance update obligations" on public.payment_obligations;
+create policy "finance update obligations" on public.payment_obligations for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','finance_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)))
+with check (public.has_any_role(array['super_admin','property_director','finance_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id = property_id and public.can_access_campus(p.campus_id)));
+
+drop policy if exists "payer or finance read receipts" on public.payment_receipts;
+create policy "payer or finance read receipts" on public.payment_receipts for select to authenticated
+using (submitted_by = auth.uid() or (
+ public.has_any_role(array['super_admin','property_director','finance_officer','auditor']::public.app_role[])
+ and exists(select 1 from public.payment_obligations o join public.properties p on p.id=o.property_id where o.id=obligation_id and public.can_access_campus(p.campus_id))
+));
+drop policy if exists "finance verify receipts" on public.payment_receipts;
+create policy "finance verify receipts" on public.payment_receipts for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','finance_officer']::public.app_role[]) and exists(select 1 from public.payment_obligations o join public.properties p on p.id=o.property_id where o.id=obligation_id and public.can_access_campus(p.campus_id)))
+with check (public.has_any_role(array['super_admin','property_director','finance_officer']::public.app_role[]) and exists(select 1 from public.payment_obligations o join public.properties p on p.id=o.property_id where o.id=obligation_id and public.can_access_campus(p.campus_id)));
+
+drop policy if exists "requester or maintenance read work orders" on public.maintenance_requests;
+create policy "requester or maintenance read work orders" on public.maintenance_requests for select to authenticated
+using (requester_id = auth.uid() or (
+ public.has_any_role(array['super_admin','property_director','maintenance_officer','auditor']::public.app_role[])
+ and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id))
+));
+drop policy if exists "maintenance team update work orders" on public.maintenance_requests;
+create policy "maintenance team update work orders" on public.maintenance_requests for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','maintenance_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id)))
+with check (public.has_any_role(array['super_admin','property_director','maintenance_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id)));
+
+drop policy if exists "service managers maintain locations" on public.service_locations;
+create policy "service managers maintain locations" on public.service_locations for all to authenticated
+using (public.has_any_role(array['super_admin','property_director']::public.app_role[]) or (public.has_any_role(array['maintenance_officer']::public.app_role[]) and campus_id is not null and public.can_access_campus(campus_id)))
+with check (public.has_any_role(array['super_admin','property_director']::public.app_role[]) or (public.has_any_role(array['maintenance_officer']::public.app_role[]) and campus_id is not null and public.can_access_campus(campus_id)));
+
+drop policy if exists "customer or service staff read bookings" on public.service_bookings;
+create policy "customer or service staff read bookings" on public.service_bookings for select to authenticated
+using (customer_id = auth.uid() or (
+ public.has_any_role(array['super_admin','property_director','maintenance_officer']::public.app_role[])
+ and exists(select 1 from public.service_locations l where l.id=location_id and (l.campus_id is null or public.can_access_campus(l.campus_id)))
+));
+drop policy if exists "service staff update bookings" on public.service_bookings;
+create policy "service staff update bookings" on public.service_bookings for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','maintenance_officer']::public.app_role[]) and exists(select 1 from public.service_locations l where l.id=location_id and (l.campus_id is null or public.can_access_campus(l.campus_id))))
+with check (public.has_any_role(array['super_admin','property_director','maintenance_officer']::public.app_role[]) and exists(select 1 from public.service_locations l where l.id=location_id and (l.campus_id is null or public.can_access_campus(l.campus_id))));
+
+create or replace function public.guard_property_publication()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+ if new.is_published then
+  if not public.has_any_role(array['super_admin','property_director']::public.app_role[]) then
+   raise exception 'Only an authorized property director may publish a listing';
+  end if;
+  if new.approved_by is null or new.approved_at is null or new.status <> 'available' then
+   raise exception 'A listing must be approved and available before publication';
+  end if;
+ end if;
+ return new;
+end; $$;
+drop trigger if exists guard_property_publication on public.properties;
+create trigger guard_property_publication before insert or update on public.properties
+for each row execute procedure public.guard_property_publication();
+
+create or replace function public.guard_lease_activation()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+ if new.status='active' and (new.approved_by is null or new.signed_at is null) then
+  raise exception 'A lease cannot become active before approval and signature are recorded';
+ end if;
+ return new;
+end; $$;
+drop trigger if exists guard_lease_activation on public.leases;
+create trigger guard_lease_activation before insert or update on public.leases
+for each row execute procedure public.guard_lease_activation();
+
+create or replace function public.guard_receipt_verification()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+ if new.status in ('verified','rejected') and new.status is distinct from old.status then
+  if not public.has_any_role(array['super_admin','property_director','finance_officer']::public.app_role[]) then
+   raise exception 'Only finance staff may verify payment receipts';
+  end if;
+  if new.verified_by is distinct from auth.uid() or new.verified_at is null then
+   raise exception 'Receipt verification must record the acting finance user and timestamp';
+  end if;
+  if new.submitted_by is not null and new.submitted_by=auth.uid() then
+   raise exception 'A user cannot verify their own submitted receipt';
+  end if;
+ end if;
+ return new;
+end; $$;
+drop trigger if exists guard_receipt_verification on public.payment_receipts;
+create trigger guard_receipt_verification before update on public.payment_receipts
+for each row execute procedure public.guard_receipt_verification();
