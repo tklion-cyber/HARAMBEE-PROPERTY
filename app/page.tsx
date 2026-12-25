@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Building2, Check, ChevronDown, CircleDollarSign, FileCheck2, Filter, Globe2, Home, KeyRound, MapPin, Menu, Search, ShieldCheck, Sparkles, Users, Wallet, Wrench, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Building2, Check, ChevronDown, CircleDollarSign, Compass, FileCheck2, Filter, Globe2, Home, KeyRound, MapPin, Menu, Search, ShieldCheck, Sparkles, Users, Wallet, Wrench, X } from "lucide-react";
 import "./showcase.css";
 
 const homes = [
