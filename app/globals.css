@@ -654,3 +654,16 @@ td{border-color:#EEEAE2;color:#647589}
 .nav-item,.stat-card,.panel,.property-thumb,.icon-button,.primary-btn,.outline-btn,.filter-btn,.select-small{transition:all .22s ease}
 .stat-card:hover{transform:translateY(-3px);border-color:#C8D8E2;box-shadow:0 12px 26px #24384a12}
 @media(max-width:760px){.sidebar{box-shadow:12px 0 35px #102d451f}}
+
+
+/* Purposeful workspace interactions */
+.notification-popover{position:fixed;z-index:120;top:76px;right:28px;width:min(340px,calc(100vw - 32px));padding:18px;background:#fff;border:1px solid #dce5e8;border-radius:16px;box-shadow:0 18px 55px rgba(15,45,67,.18);color:#18354a}
+.notification-popover>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.notification-popover>div button,.workspace-toast button{display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:5px}
+.notification-popover p{margin:10px 0;padding:10px 12px;border-radius:9px;background:#f3f6f5;font-size:13px;color:#526575}
+.notification-popover p b{color:#174b78;font-size:16px;margin-right:5px}
+.notification-popover>button{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:9px;padding:11px 12px;margin:5px 0 10px;background:#23845a;color:#fff;font-weight:650;cursor:pointer}
+.notification-popover small{display:block;color:#74828c;font-size:11px;line-height:1.5}
+.workspace-toast{position:fixed;z-index:130;right:24px;bottom:24px;display:flex;align-items:center;gap:14px;max-width:min(520px,calc(100vw - 32px));padding:13px 16px;background:#174b78;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;box-shadow:0 12px 35px rgba(15,45,67,.22);font-size:13px}
+.workspace-toast button{color:#fff;flex:0 0 auto}
+@media(max-width:640px){.notification-popover{top:68px;right:16px}.workspace-toast{right:16px;bottom:16px}}
