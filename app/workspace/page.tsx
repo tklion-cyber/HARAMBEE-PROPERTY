@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { getSupabaseClient, isStaffRole } from "../../lib/supabase/client";
 import type { FormEvent } from "react";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Building2, CalendarDays,
@@ -11,7 +13,7 @@ import {
 } from "lucide-react";
 
 type Property = {
-  id: string; name: string; branch: string; type: string; status: "Available" | "Rented" | "Under maintenance";
+  id: string; recordId?: string; name: string; branch: string; type: string; status: "Draft" | "Available" | "Rented" | "Under maintenance";
   location: string; rent: number; tenant: string; listing: "Rent" | "Sale"; salePrice: number; photos: string[];
 };
 
@@ -32,6 +34,10 @@ const money = (n: number) => "ETB " + n.toLocaleString("en-US");
 const statusClass = (s: Property["status"]) => s === "Available" ? "green" : s === "Rented" ? "blue" : "amber";
 
 export default function HomePage() {
+  const router = useRouter();
+  const [accessState, setAccessState] = useState<"checking" | "preview" | "authorized" | "blocked">("checking");
+  const [accountRole, setAccountRole] = useState("");
+  const [campuses, setCampuses] = useState<{id:string;name:string}[]>([]);
   const [active, setActive] = useState("Overview");
   const [properties, setProperties] = useState(initialProperties);
   const [query, setQuery] = useState("");
@@ -44,13 +50,61 @@ export default function HomePage() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [form, setForm] = useState({ name: "", branch: "Central Branch", type: "Residential", location: "Bishoftu", rent: "15000", listing: "Rent" as "Rent" | "Sale", salePrice: "0" });
 
+  useEffect(() => {
+    let activeRequest = true;
+    const connect = async () => {
+      const supabase = getSupabaseClient();
+      if (!supabase) { if (activeRequest) setAccessState("preview"); return; }
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) { router.replace("/login"); return; }
+      const { data: profile, error } = await supabase.from("profiles").select("role,is_active").eq("id", user.id).single();
+      if (error || !profile || !profile.is_active) { await supabase.auth.signOut(); router.replace("/login"); return; }
+      if (!isStaffRole(profile.role)) { router.replace("/customer"); return; }
+      if (!activeRequest) return;
+      setAccountRole(profile.role);
+      const [campusResult, propertyResult] = await Promise.all([
+        supabase.from("campuses").select("id,name").eq("is_active", true).order("name"),
+        supabase.from("properties").select("id,asset_code,title,property_type,status,city,public_location,rent_amount,sale_amount,purpose,campuses(name)").order("created_at", {ascending:false})
+      ]);
+      if (!activeRequest) return;
+      if (campusResult.data) setCampuses(campusResult.data as {id:string;name:string}[]);
+      if (propertyResult.error) setNotice("Property records could not be loaded. Check campus permissions and database policies.");
+      else setProperties((propertyResult.data || []).map((row:any) => ({
+        id: row.asset_code, recordId: row.id, name: row.title, branch: row.campuses?.name || "Unassigned campus",
+        type: row.property_type, status: row.status === "occupied" ? "Rented" : row.status === "under_maintenance" ? "Under maintenance" : row.status === "draft" ? "Draft" : "Available",
+        location: row.city || row.public_location || "—", rent: Number(row.rent_amount || 0), tenant: "—",
+        listing: row.purpose === "sale" ? "Sale" : "Rent", salePrice: Number(row.sale_amount || 0), photos: []
+      })));
+      setAccessState("authorized");
+    };
+    void connect();
+    return () => { activeRequest = false; };
+  }, [router]);
+
   const filtered = useMemo(() => properties.filter(p =>
     (branch === "All branches" || p.branch === branch) &&
     (p.name + p.id + p.type + p.tenant).toLowerCase().includes(query.toLowerCase())
   ), [properties, branch, query]);
 
-  const addProperty = (e: FormEvent) => {
+  const addProperty = async (e: FormEvent) => {
     e.preventDefault();
+    if (accessState === "authorized") {
+      const supabase = getSupabaseClient();
+      const campus = campuses.find(item => item.name === form.branch);
+      const { data: { user } } = supabase ? await supabase.auth.getUser() : { data: { user: null } };
+      if (!supabase || !user) { setNotice("Your secure session has expired. Please sign in again."); return; }
+      if (!campus) { setNotice("No matching approved campus is configured. Ask the university administrator to add the campus before registering property."); return; }
+      const record = { campus_id: campus.id, title: form.name, property_type: form.type, purpose: form.listing.toLowerCase(), city: form.location, rent_amount: form.listing === "Rent" ? Number(form.rent) : null, sale_amount: form.listing === "Sale" ? Number(form.salePrice) : null, created_by: user.id };
+      const result = editingId
+        ? await supabase.from("properties").update(record).eq("asset_code", editingId)
+        : await supabase.from("properties").insert({ ...record, asset_code: "HP-" + Date.now().toString(36).toUpperCase(), status: "draft", is_published: false });
+      if (result.error) { setNotice("Property could not be saved: " + result.error.message); return; }
+      const { data: rows, error: reloadError } = await supabase.from("properties").select("id,asset_code,title,property_type,status,city,public_location,rent_amount,sale_amount,purpose,campuses(name)").order("created_at", {ascending:false});
+      if (reloadError) { setNotice("Saved, but the property list could not refresh."); return; }
+      setProperties((rows || []).map((row:any) => ({ id:row.asset_code,recordId:row.id,name:row.title,branch:row.campuses?.name||"Unassigned campus",type:row.property_type,status:row.status==="occupied"?"Rented":row.status==="under_maintenance"?"Under maintenance":row.status==="draft"?"Draft":"Available",location:row.city||row.public_location||"—",rent:Number(row.rent_amount||0),tenant:"—",listing:row.purpose==="sale"?"Sale":"Rent",salePrice:Number(row.sale_amount||0),photos:[] })));
+      setModal(false); setActive("Properties"); setEditingId(null); setPhotoNames([]); setNotice("Property saved to the university register as a draft. It is not publicly listed.");
+      return;
+    }
     const previous = editingId ? properties.find(x => x.id === editingId) : undefined;
     const p: Property = { id: editingId ?? "HP-" + String(properties.length + 1).padStart(3, "0"), name: form.name, branch: form.branch, type: form.type, status: previous?.status ?? "Available", location: form.location, rent: Number(form.rent), tenant: previous?.tenant ?? "—", listing: form.listing, salePrice: Number(form.salePrice), photos: photoNames };
     setProperties(old => editingId ? old.map(x => x.id === editingId ? p : x) : [p, ...old]);
@@ -80,8 +134,13 @@ export default function HomePage() {
   const sectionTitle = active === "Overview" ? "Good morning, Property Team" : active;
   const sectionSub = active === "Overview" ? "Here’s what’s happening across your HARAMBEE PROPERTIES properties." : "Manage and monitor " + active.toLowerCase() + " across all HARAMBEE PROPERTIES branches.";
 
+  if (accessState === "checking") return <div className="workspace-access-state"><div className="workspace-access-card"><span className="eyebrow">HARAMBEE PROPERTY</span><h1>Checking workspace access</h1><p>Verifying your account and campus permissions…</p></div></div>;
+  if (accessState === "blocked") return null;
+
   return (
     <div className="app-shell">
+      {accessState === "preview" && <div className="workspace-preview-banner">Preview mode · Connect the approved Supabase project to enable secure staff access and persistent records.</div>}
+      {accessState === "authorized" && <div className="workspace-preview-banner">Secure workspace · Signed in with role: {accountRole.replaceAll("_"," ")} · Property changes are saved as unpublished drafts.</div>}
       <aside className={"sidebar " + (mobileNav ? "sidebar-open" : "")}>
         <div className="brand"><div className="brand-mark">H</div><div><strong>HARAMBEE</strong><span>PROPERTIES</span></div><button className="mobile-close" onClick={() => setMobileNav(false)}><X size={18}/></button></div>
         <div className="workspace-label">EMPLOYEE WORKSPACE</div>
@@ -102,7 +161,7 @@ export default function HomePage() {
             <div className="stats-grid">{stats.map(s => <div className="stat-card" key={s.title}><div className="stat-top"><span>{s.title}</span><div className={"stat-icon " + s.color}><s.icon size={19}/></div></div><div className="stat-value">{s.value}</div><div className="stat-note">{s.trend === "up" ? <ArrowUpRight size={14}/> : s.trend === "down" ? <ArrowDownRight size={14}/> : <Activity size={14}/>}<span>{s.note}</span></div></div>)}</div>
             {active === "Overview" && <div className="middle-grid"><section className="panel occupancy-panel"><div className="panel-heading"><div><h3>Portfolio occupancy</h3><p>Property distribution by current status</p></div><span className="demo-flag">SAMPLE PORTFOLIO</span></div><div className="occupancy-content"><div className="donut"><div><strong>{Math.round(properties.filter(p => p.status === "Rented").length / Math.max(properties.length,1) * 100)}%</strong><span>Occupied</span></div></div><div className="legend"><div><i className="legend-dot dot-blue"/><span>Occupied</span><b>{properties.filter(p => p.status === "Rented").length}</b></div><div><i className="legend-dot dot-green"/><span>Available</span><b>{properties.filter(p => p.status === "Available").length}</b></div><div><i className="legend-dot dot-amber"/><span>Maintenance</span><b>{properties.filter(p => p.status === "Under maintenance").length}</b></div></div></div></section>
               <section className="panel activity-panel"><div className="panel-heading"><div><h3>Operational overview</h3><p>Items requiring attention</p></div><button className="more-btn" aria-label="Open operational reports" title="Open operational reports" onClick={() => setActive("Reports")}><MoreHorizontal size={19}/></button></div><div className="activity-list"><div className="activity-item"><div className="activity-symbol amber-bg"><Clock3 size={17}/></div><div><strong>Rent collection review</strong><span>12 payments awaiting verification</span></div><b className="activity-count">12</b></div><div className="activity-item"><div className="activity-symbol blue-bg"><FileText size={17}/></div><div><strong>Agreements expiring</strong><span>Next 30 days</span></div><b className="activity-count">04</b></div><div className="activity-item"><div className="activity-symbol teal-bg"><Wrench size={17}/></div><div><strong>Maintenance requests</strong><span>Open work orders</span></div><b className="activity-count">08</b></div></div><button className="text-link" onClick={() => setActive("Payments")}>Review operations <span>→</span></button></section></div>}
-            <section className="panel property-panel"><div className="panel-heading"><div><h3>{active === "Overview" ? "Recent properties" : "Property registry"}</h3><p>{active === "Overview" ? "Latest updates from your portfolio" : "Verified company property records"}</p></div><div className="table-tools"><select value={branch} onChange={e => setBranch(e.target.value)}><option>All branches</option><option>Central Branch</option><option>Adama Branch</option><option>Bishoftu Branch</option></select><button className="filter-btn" onClick={() => setQuery("")}><Filter size={15}/> Clear</button></div></div><div className="table-wrap"><table><thead><tr><th>PROPERTY</th><th>PROPERTY ID</th><th>BRANCH</th><th>TYPE</th><th>LISTING</th><th>RENT / MONTH</th><th>SALE PRICE</th><th>STATUS</th><th/></tr></thead><tbody>{filtered.map(p => <tr key={p.id}><td><div className="property-name"><div className="property-thumb"><Building2 size={18}/></div><div><strong>{p.name}</strong><span><MapPin size={11}/>{p.location}</span></div></div></td><td className="muted-cell">{p.id}</td><td>{p.branch}</td><td>{p.type}</td><td><span className={"status-pill "+(p.listing==="Rent"?"blue":"amber")}>{p.listing}</span></td><td className="money-cell">{p.listing==="Rent"?money(p.rent):"—"}</td><td className="money-cell">{p.listing==="Sale"&&p.salePrice?money(p.salePrice):"—"}</td><td><span className={"status-pill " + statusClass(p.status)}><i/>{p.status}</span></td><td><button className="row-more" aria-label={"Edit "+p.name} onClick={()=>{setEditingId(p.id);setPhotoNames(p.photos);setForm({name:p.name,branch:p.branch,type:p.type,location:p.location,rent:String(p.rent),listing:p.listing,salePrice:String(p.salePrice)});setModal(true);}}><MoreHorizontal size={18}/></button></td></tr>)}</tbody></table>{filtered.length === 0 && <div className="empty-state">No matching properties. Try another search.</div>}</div><div className="table-footer"><span>Showing <b>{filtered.length}</b> of <b>{properties.length}</b> properties</span><button onClick={() => setActive("Properties")}>View property registry <span>→</span></button></div></section>
+            <section className="panel property-panel"><div className="panel-heading"><div><h3>{active === "Overview" ? "Recent properties" : "Property registry"}</h3><p>{active === "Overview" ? "Latest updates from your portfolio" : "Verified company property records"}</p></div><div className="table-tools"><select value={branch} onChange={e => setBranch(e.target.value)}><option>All branches</option>{(campuses.length ? campuses.map(campus => campus.name) : ["Central Branch","Adama Branch","Bishoftu Branch"]).map(name => <option key={name}>{name}</option>)}</select><button className="filter-btn" onClick={() => setQuery("")}><Filter size={15}/> Clear</button></div></div><div className="table-wrap"><table><thead><tr><th>PROPERTY</th><th>PROPERTY ID</th><th>BRANCH</th><th>TYPE</th><th>LISTING</th><th>RENT / MONTH</th><th>SALE PRICE</th><th>STATUS</th><th/></tr></thead><tbody>{filtered.map(p => <tr key={p.id}><td><div className="property-name"><div className="property-thumb"><Building2 size={18}/></div><div><strong>{p.name}</strong><span><MapPin size={11}/>{p.location}</span></div></div></td><td className="muted-cell">{p.id}</td><td>{p.branch}</td><td>{p.type}</td><td><span className={"status-pill "+(p.listing==="Rent"?"blue":"amber")}>{p.listing}</span></td><td className="money-cell">{p.listing==="Rent"?money(p.rent):"—"}</td><td className="money-cell">{p.listing==="Sale"&&p.salePrice?money(p.salePrice):"—"}</td><td><span className={"status-pill " + statusClass(p.status)}><i/>{p.status}</span></td><td><button className="row-more" aria-label={"Edit "+p.name} onClick={()=>{setEditingId(p.id);setPhotoNames(p.photos);setForm({name:p.name,branch:p.branch,type:p.type,location:p.location,rent:String(p.rent),listing:p.listing,salePrice:String(p.salePrice)});setModal(true);}}><MoreHorizontal size={18}/></button></td></tr>)}</tbody></table>{filtered.length === 0 && <div className="empty-state">No matching properties. Try another search.</div>}</div><div className="table-footer"><span>Showing <b>{filtered.length}</b> of <b>{properties.length}</b> properties</span><button onClick={() => setActive("Properties")}>View property registry <span>→</span></button></div></section>
           </> : active === "Lease monitoring" ? <section className="panel tracking-panel">
             <div className="panel-heading"><div><h3>Rental and lease monitoring</h3><p>Track occupancy, agreement dates, scheduled rent and collection status.</p></div><span className="demo-flag">SAMPLE DATA</span></div>
             <div className="tracking-kpis"><div><span>Active leases</span><b>58</b><small>All branches</small></div><div><span>Renewals in 30 days</span><b>06</b><small>Review required</small></div><div><span>Rent overdue</span><b>ETB 124,500</b><small>Illustrative balance</small></div><div><span>Collection rate</span><b>92.4%</b><small>Illustrative period</small></div></div>
