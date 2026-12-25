@@ -61,7 +61,7 @@ export default function HomePage() {
   const exportProperties = () => {
     const headers = ["Property ID","Property name","Branch","Type","Location","Listing","Monthly rent ETB","Sale price ETB","Status","Tenant"];
     const rows = properties.map(p => [p.id,p.name,p.branch,p.type,p.location,p.listing,p.rent,p.salePrice,p.status,p.tenant]);
-    const csv = [headers, ...rows].map(row => row.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',')).join('\\n');
+    const csv = [headers, ...rows].map(row => row.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',')).join('\n');
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
