@@ -12,7 +12,7 @@ import {
 
 type Property = {
   id: string; name: string; campus: string; type: string; status: "Available" | "Rented" | "Under maintenance";
-  location: string; rent: number; tenant: string;
+  location: string; rent: number; tenant: string; listing: "Rent" | "Sale"; salePrice: number; photos: string[];
 };
 
 const initialProperties: Property[] = [
@@ -48,9 +48,11 @@ export default function HomePage() {
 
   const addProperty = (e: FormEvent) => {
     e.preventDefault();
-    const p: Property = { id: "HP-" + String(properties.length + 1).padStart(3, "0"), name: form.name, campus: form.campus, type: form.type, status: "Available", location: form.location, rent: Number(form.rent), tenant: "—" };
-    setProperties([p, ...properties]); setModal(false); setActive("Properties");
-    setForm({ name: "", campus: "Main Campus", type: "Residential", location: "Bishoftu", rent: "15000" });
+    const previous = editingId ? properties.find(x => x.id === editingId) : undefined;
+    const p: Property = { id: editingId ?? "HP-" + String(properties.length + 1).padStart(3, "0"), name: form.name, campus: form.campus, type: form.type, status: previous?.status ?? "Available", location: form.location, rent: Number(form.rent), tenant: previous?.tenant ?? "—", listing: form.listing, salePrice: Number(form.salePrice), photos: photoNames };
+    setProperties(old => editingId ? old.map(x => x.id === editingId ? p : x) : [p, ...old]);
+    setModal(false); setActive("Properties"); setEditingId(null); setPhotoNames([]);
+    setForm({ name: "", campus: "Main Campus", type: "Residential", location: "Bishoftu", rent: "15000", listing: "Rent", salePrice: "0" });
   };
 
   const stats = [
