@@ -573,3 +573,84 @@ td{border-color:#EEF0F1;color:#64758A}
 .customer-account-card .due-label{background:#E5F4EB;color:#20764F}
 .customer-account-card .account-action{color:#245F91}
 @media(max-width:680px){.ops-session-panel{grid-template-columns:1fr}}
+
+
+/* HARAMBE PROPERTY — cream / blue / green palette refinement */
+:root{
+  --navy:#174B78;--blue:#2E6F9E;--teal:#23845A;--gold:#C5A35B;
+  --ink:#203246;--muted:#718096;--line:#E5E1D8;--bg:#F4F1E9;--white:#FFFEFB;
+}
+body{background:#F4F1E9;color:#203246}
+.sidebar{background:#174B78;border-color:#123D63;box-shadow:10px 0 30px #173c5b12}
+.brand-mark{background:#F4F1E9;color:#23845A;border:1px solid #dce8df;box-shadow:none}
+.brand strong{color:#fff}.brand span{color:#C8D8E5}
+.workspace-label,.nav-label{color:#B6CAD9}
+.campus-select,.branch-select{background:#123F66;border-color:#35658A;color:#F3F7FA}
+.nav-item{color:#D2DFE8}
+.nav-item:hover{background:#245D89;color:#fff}
+.nav-item.active{background:#EAF2F5;color:#174B78;box-shadow:none}
+.nav-item.active:before{background:#23845A}
+.secure-card{background:#123F66;border-color:#35658A}
+.secure-card strong{color:#fff}.secure-card span{color:#C2D1DC}
+.secure-icon{background:#E4F1E9;color:#23845A}
+.profile{border-color:#35658A}.profile-info strong{color:#fff}.profile-info span{color:#C2D1DC}
+.avatar,.top-avatar{background:#E5EEF4;color:#174B78}
+.main-area{background:#F4F1E9}
+.topbar{background:#FFFEFB;border-color:#E5E1D8}
+.crumb{color:#8B98A6}.crumb b{color:#29445D}
+.top-search{background:#F8F6F0;border-color:#E5E1D8;color:#8492A0}
+.top-search input{background:transparent;color:#203246}
+.top-search kbd{background:#EEECE5;color:#778493}
+.language-btn{color:#52677B}.icon-button{background:#FFFEFB;border-color:#E5E1D8;color:#52677B}
+.page-content{color:#203246}
+.welcome-row h1{color:#174B78}.welcome-row p{color:#718096}
+.eyebrow{color:#718096}.live-dot,.footer-dot{background:#23845A}
+.primary-btn{background:#23845A;border-color:#23845A;color:#fff;box-shadow:0 4px 12px #23845a22}
+.primary-btn:hover{background:#176D49}
+.outline-btn{background:#FFFEFB;border-color:#D9E0E4;color:#34536D}
+.outline-btn:hover{border-color:#2E6F9E;color:#174B78}
+.stat-card,.panel{background:#FFFEFB;border-color:#E5E1D8;box-shadow:0 4px 16px #24384a08}
+.stat-top{color:#718096}
+.stat-icon.navy{background:#E8F0F6;color:#174B78}
+.stat-icon.teal{background:#E6F2EA;color:#23845A}
+.stat-icon.gold{background:#F6F0E2;color:#A77B2F}
+.stat-icon.rose{background:#F8ECE8;color:#B76E5B}
+.stat-value{color:#174B78}.stat-note{color:#8793A0}.stat-note svg{color:#23845A}
+.panel-heading h3{color:#174B78}.panel-heading p{color:#8793A0}
+.select-small,.table-tools select,.filter-btn{background:#FFFEFB;border-color:#E5E1D8;color:#52677B}
+.donut{background:conic-gradient(#23845A 0 40%,#2E6F9E 40% 80%,#D8C28E 80% 100%)}
+.donut:after{background:#FFFEFB}.donut strong{color:#174B78}.donut span{color:#8793A0}
+.legend>div{color:#718096}.legend b{color:#203246}
+.activity-item{border-color:#EEEAE2}.activity-item strong{color:#29445D}.activity-item span{color:#8793A0}
+.amber-bg{background:#F6F0E2;color:#A77B2F}.blue-bg{background:#E8F0F6;color:#2E6F9E}.teal-bg{background:#E6F2EA;color:#23845A}
+.activity-count{color:#34536D}.text-link{color:#23845A}
+.property-panel{background:#FFFEFB}
+thead{background:#F5F3ED}th{color:#8793A0}
+td{border-color:#EEEAE2;color:#647589}
+.property-thumb{background:#E8F0F6;color:#2E6F9E}
+.property-name strong{color:#29445D}.property-name span,.muted-cell{color:#8793A0}
+.money-cell{color:#174B78}
+.status-pill.green{background:#E6F2EA;color:#20764F}
+.status-pill.blue{background:#E8F0F6;color:#2E6F9E}
+.status-pill.amber{background:#F6F0E2;color:#9A722D}
+.table-footer{border-color:#EEEAE2;color:#8793A0}.table-footer b{color:#34536D}.table-footer button{color:#23845A}
+.placeholder-panel{background:#FFFEFB}.placeholder-panel h2{color:#174B78}.placeholder-panel p{color:#718096}
+.placeholder-icon{background:#E6F2EA;color:#23845A}
+.roadmap-tags span{background:#F1EFE8;color:#647589}
+.footer{color:#8793A0;border-color:#E5E1D8}
+.modal-backdrop{background:#17344c80;backdrop-filter:blur(5px)}
+.modal{background:#FFFEFB;border:1px solid #E5E1D8;color:#203246}
+.modal-head h2{color:#174B78}.modal-head p,.modal label{color:#718096}
+.modal input,.modal select{background:#F8F6F0;border-color:#E0DDD4;color:#203246}
+.modal-foot{border-color:#E5E1D8}
+.mobile-overlay{background:#17344c80}
+.tracking-kpis>div,.sales-stage{background:#F8F6F0;border-color:#E5E1D8}
+.tracking-kpis span,.sales-stage small{color:#718096}
+.tracking-kpis b,.sales-stage b{color:#174B78}
+.tracking-kpis small{color:#23845A}
+.tracking-note{background:#EAF2EC;border-color:#D6E6D9;color:#52677B}
+.tracking-note svg{color:#23845A}
+.table-strong{color:#29445D}
+.nav-item,.stat-card,.panel,.property-thumb,.icon-button,.primary-btn,.outline-btn,.filter-btn,.select-small{transition:all .22s ease}
+.stat-card:hover{transform:translateY(-3px);border-color:#C8D8E2;box-shadow:0 12px 26px #24384a12}
+@media(max-width:760px){.sidebar{box-shadow:12px 0 35px #102d451f}}
