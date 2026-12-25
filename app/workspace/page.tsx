@@ -78,6 +78,7 @@ export default function HomePage() {
 
         <div className="page-content">
           <div className="welcome-row"><div><div className="eyebrow"><span className="live-dot"/> UNIVERSITY PROPERTY OPERATIONS</div><h1>{sectionTitle}</h1><p>{sectionSub}</p></div><div className="welcome-actions"><button className="outline-btn" onClick={() => setActive("Reports")}><Download size={16}/> Export report</button><button className="primary-btn" onClick={() => setModal(true)}><Plus size={17}/> Add property</button></div></div>
+          <div className="demo-ribbon"><span/> DEMONSTRATION MODE — SAMPLE RECORDS ONLY. NO LIVE UNIVERSITY PROPERTY OR FINANCIAL DATA IS CONNECTED.</div>
 
           {active === "Overview" || active === "Properties" ? <>
             <div className="stats-grid">{stats.map(s => <div className="stat-card" key={s.title}><div className="stat-top"><span>{s.title}</span><div className={"stat-icon " + s.color}><s.icon size={19}/></div></div><div className="stat-value">{s.value}</div><div className="stat-note">{s.trend === "up" ? <ArrowUpRight size={14}/> : s.trend === "down" ? <ArrowDownRight size={14}/> : <Activity size={14}/>}<span>{s.note}</span></div></div>)}</div>
