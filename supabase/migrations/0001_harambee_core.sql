@@ -478,3 +478,81 @@ begin
  end if;
  return new;
 end; $$;
+
+
+-- Sales pipeline and account notifications.
+create table if not exists public.sales_opportunities (
+ id uuid primary key default gen_random_uuid(),
+ opportunity_code text not null unique,
+ property_id uuid not null references public.properties(id),
+ buyer_id uuid references public.profiles(id),
+ buyer_name text not null,
+ buyer_email text,
+ stage text not null default 'interest_received'
+  check(stage in ('interest_received','viewing_requested','buyer_review','offer_received','due_diligence','awaiting_institutional_approval','agreement_preparation','awaiting_signature','payment_in_progress','transfer_pending','completed','rejected','withdrawn')),
+ offer_amount numeric(14,2) check(offer_amount is null or offer_amount>=0),
+ currency char(3) not null default 'ETB',
+ assigned_to uuid references public.profiles(id),
+ next_action text,
+ next_action_due date,
+ internal_note text,
+ approved_by uuid references public.profiles(id),
+ approved_at timestamptz,
+ completed_at timestamptz,
+ created_by uuid references public.profiles(id),
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now()
+);
+create table if not exists public.user_notifications (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references public.profiles(id) on delete cascade,
+ title text not null,
+ body text not null,
+ category text not null default 'general',
+ destination text,
+ read_at timestamptz,
+ created_at timestamptz not null default now()
+);
+alter table public.sales_opportunities enable row level security;
+alter table public.user_notifications enable row level security;
+
+drop policy if exists "buyer or sales team read opportunities" on public.sales_opportunities;
+create policy "buyer or sales team read opportunities" on public.sales_opportunities for select to authenticated
+using (buyer_id=auth.uid() or (
+ public.has_any_role(array['super_admin','property_director','sales_officer','auditor']::public.app_role[])
+ and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id))
+));
+drop policy if exists "sales team create opportunities" on public.sales_opportunities;
+create policy "sales team create opportunities" on public.sales_opportunities for insert to authenticated
+with check (public.has_any_role(array['super_admin','property_director','sales_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id)));
+drop policy if exists "sales team update opportunities" on public.sales_opportunities;
+create policy "sales team update opportunities" on public.sales_opportunities for update to authenticated
+using (public.has_any_role(array['super_admin','property_director','sales_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id)))
+with check (public.has_any_role(array['super_admin','property_director','sales_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id)));
+
+drop policy if exists "users read own notifications" on public.user_notifications;
+create policy "users read own notifications" on public.user_notifications for select to authenticated using(user_id=auth.uid());
+revoke update on public.user_notifications from authenticated;
+grant update(read_at) on public.user_notifications to authenticated;
+drop policy if exists "users mark own notifications read" on public.user_notifications;
+create policy "users mark own notifications read" on public.user_notifications for update to authenticated
+using(user_id=auth.uid()) with check(user_id=auth.uid());
+drop policy if exists "staff create notifications" on public.user_notifications;
+create policy "staff create notifications" on public.user_notifications for insert to authenticated
+with check(public.has_any_role(array['super_admin','property_director','property_officer','finance_officer','maintenance_officer','sales_officer']::public.app_role[]));
+
+drop trigger if exists audit_sales_opportunities on public.sales_opportunities;
+create trigger audit_sales_opportunities after insert or update or delete on public.sales_opportunities
+for each row execute procedure public.write_audit_event();
+
+create index if not exists properties_campus_status_idx on public.properties(campus_id,status);
+create index if not exists properties_public_listing_idx on public.properties(is_published,status);
+create index if not exists leases_tenant_status_idx on public.leases(tenant_id,status);
+create index if not exists leases_property_dates_idx on public.leases(property_id,start_date,end_date);
+create index if not exists payment_obligations_payer_due_idx on public.payment_obligations(payer_id,due_date);
+create index if not exists payment_obligations_status_due_idx on public.payment_obligations(status,due_date);
+create index if not exists payment_receipts_obligation_idx on public.payment_receipts(obligation_id,status);
+create index if not exists inquiries_status_created_idx on public.inquiries(status,created_at desc);
+create index if not exists maintenance_status_priority_idx on public.maintenance_requests(status,priority);
+create index if not exists sales_property_stage_idx on public.sales_opportunities(property_id,stage);
+create index if not exists notifications_user_created_idx on public.user_notifications(user_id,created_at desc);
