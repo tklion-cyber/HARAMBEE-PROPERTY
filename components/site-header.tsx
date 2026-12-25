@@ -7,7 +7,7 @@ const links = [
   { href: "/properties", label: "Properties" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/customer", label: "My account" },
+  { href: "/customer", label: "Customer portal" },
 ];
 
 export function SiteHeader() {
