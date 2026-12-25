@@ -14,7 +14,7 @@ Create a local .env.local from .env.example:
     NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
     NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 
-The publishable/anon key is designed for browser use; database access is still constrained by row-level security. Do not use a service-role key in the website.
+The publishable/anon key is designed for browser use; database access is still constrained by row-level security. Do not use a service-role key in the website. In Supabase Authentication → URL Configuration, set the Site URL to https://tklion-cyber.github.io/HARAMBEE-PROPERTY/ and allow that URL plus your local development URL as redirects for email confirmation.
 
 For GitHub Pages, add these two public values to the repository Actions variables and pass them as build-time environment variables in the deploy workflow. The static build must include them before deployment.
 
@@ -34,12 +34,12 @@ For GitHub Pages, add these two public values to the repository Actions variable
 Replace placeholders with university-approved information. Do not seed guessed campuses, properties, tenants, prices or payment balances.
 
 ## 4. Configure private documents
-Create a private Storage bucket named property-private-documents. Do not make it public. Add storage object policies after the university approves document categories, campus access, tenant access, retention and download rules. The schema stores private document paths, not public URLs.
+Create a private Storage bucket named property-private-documents. Do not make it public. Add storage object policies after the university approves document categories, campus access, tenant access, retention and download rules. The schema stores private document paths, not public URLs. The migration intentionally does not create permissive Storage policies; have university IT define and test tenant/property-office access before uploading any sensitive file.
 
 ## 5. Payments and external services
 Online payment is intentionally not enabled. The university must select a provider, approve merchant onboarding, credentials, reconciliation rules, refunds, settlement account and finance separation-of-duties before integration. Receipt upload and finance verification are separate workflows in the data model.
 
-EV charging and car-wash bookings are requests, not confirmations, until approved locations, schedules, equipment APIs and staffing are connected.
+The schema includes a sales-opportunity pipeline and private account notifications. Public property browsing uses a restricted public_property_listings view; do not grant anonymous users SELECT on the base properties table. EV charging and car-wash bookings are requests, not confirmations, until approved locations, schedules, equipment APIs and staffing are connected.
 
 ## 6. Production launch checklist
 - [ ] University IT owns the Supabase project and recovery email.
