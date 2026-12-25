@@ -142,7 +142,8 @@ alter table public.service_bookings enable row level security;
 alter table public.audit_events enable row level security;
 
 drop policy if exists "profile read self or staff" on public.profiles;
-create policy "profile read self or staff" on public.profiles for select to authenticated using(id=auth.uid() or public.is_staff());
+create policy "profile read self or administrators" on public.profiles for select to authenticated
+using(id=auth.uid() or public.has_any_role(array['super_admin','property_director','auditor']::public.app_role[]));
 revoke update on public.profiles from authenticated;
 grant update(display_name) on public.profiles to authenticated;
 drop policy if exists "profile update own display name" on public.profiles;
