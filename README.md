@@ -20,7 +20,7 @@ A university-controlled property management system and public property showcase 
 - Next.js App Router + TypeScript (static website build for GitHub Pages)
 - Supabase PostgreSQL with row-level security (RLS) for campus and role-scoped data
 - Supabase Auth for customer accounts and invitation-only staff access
-- SQL migration for properties, campuses, inquiries, applications, leases, payment obligations, receipts, maintenance, EV/car-wash service requests and audit events
+- SQL migration for properties, campuses, inquiries, rental applications, leases, sales opportunities, payment obligations, receipts, maintenance, EV/car-wash service requests, private notifications and audit events
 - Private document storage planned through a university-owned Supabase Storage bucket
 - React Native / Expo mobile apps remain a later phase
 
