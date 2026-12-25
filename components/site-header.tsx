@@ -7,6 +7,7 @@ const links = [
   { href: "/properties", label: "Properties" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/customer", label: "My account" },
 ];
 
 export function SiteHeader() {
@@ -19,10 +20,10 @@ export function SiteHeader() {
       {links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
     </nav>
     <div className="public-header-actions">
-      <Link className="public-staff-link" href="/workspace">Staff workspace <ArrowUpRight size={14}/></Link>
+      <Link className="public-staff-link" href="/workspace">Management portal <ArrowUpRight size={14}/></Link>
       <details className="public-mobile-menu">
         <summary aria-label="Open navigation"><Menu size={20}/></summary>
-        <div>{links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}<Link href="/workspace">Staff workspace</Link></div>
+        <div>{links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}<Link href="/customer">My account</Link><Link href="/workspace">Management portal</Link></div>
       </details>
     </div>
   </header>;
