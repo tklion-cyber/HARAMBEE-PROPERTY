@@ -464,7 +464,7 @@ create or replace function public.guard_lease_activation()
 returns trigger language plpgsql security definer set search_path=public as $$
 declare approver_role public.app_role;
 begin
- if new.status='active' and old.status is distinct from new.status then
+ if new.status='active' and (tg_op='INSERT' or (tg_op='UPDATE' and old.status is distinct from new.status)) then
   if new.approved_by is null or new.signed_at is null then
    raise exception 'A lease cannot become active before approval and signature are recorded';
   end if;
