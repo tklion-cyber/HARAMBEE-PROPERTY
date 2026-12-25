@@ -39,6 +39,9 @@ export default function HomePage() {
   const [accountRole, setAccountRole] = useState("");
   const [campuses, setCampuses] = useState<{id:string;name:string}[]>([]);
   const [liveMetrics, setLiveMetrics] = useState<{outstanding:number|null;maintenance:number|null}>({outstanding:null,maintenance:null});
+  const [sectionRows, setSectionRows] = useState<Record<string,any>[]>([]);
+  const [sectionLoading, setSectionLoading] = useState(false);
+  const [sectionError, setSectionError] = useState("");
   const [active, setActive] = useState("Overview");
   const [properties, setProperties] = useState(initialProperties);
   const [query, setQuery] = useState("");
@@ -96,6 +99,49 @@ export default function HomePage() {
     void connect();
     return () => { activeRequest = false; };
   }, [router]);
+
+  useEffect(() => {
+    if (accessState !== "authorized" || ["Overview","Properties"].includes(active)) return;
+    let current = true;
+    const loadSection = async () => {
+      const supabase = getSupabaseClient();
+      if (!supabase) return;
+      setSectionLoading(true); setSectionError(""); setSectionRows([]);
+      let request: any = null;
+      switch (active) {
+        case "Tenants & agreements":
+        case "Lease monitoring":
+          request = supabase.from("leases").select("agreement_code,tenant_name,status,start_date,end_date,rent_amount,currency,property_id").order("created_at",{ascending:false}); break;
+        case "Sales pipeline":
+          request = supabase.from("sales_opportunities").select("opportunity_code,buyer_name,stage,offer_amount,currency,next_action,next_action_due,property_id").order("created_at",{ascending:false}); break;
+        case "Payments":
+        case "Finance overview":
+          request = supabase.from("payment_obligations").select("charge_type,description,amount_due,amount_received,currency,due_date,status,property_id").order("due_date",{ascending:true}); break;
+        case "Maintenance":
+          request = supabase.from("maintenance_requests").select("title,priority,status,target_date,description,property_id").order("created_at",{ascending:false}); break;
+        case "EV charging operations":
+          request = supabase.from("service_bookings").select("service_type,requested_at,status,customer_note,location_id").eq("service_type","ev_charging").order("requested_at",{ascending:false}); break;
+        case "Car wash operations":
+          request = supabase.from("service_bookings").select("service_type,requested_at,status,customer_note,location_id").eq("service_type","car_wash").order("requested_at",{ascending:false}); break;
+        case "Marketplace":
+          request = supabase.from("properties").select("asset_code,title,property_type,purpose,status,city,rent_amount,sale_amount,currency,campuses(name)").order("created_at",{ascending:false}); break;
+        case "Documents":
+          request = supabase.from("leases").select("agreement_code,status,start_date,end_date,document_path").order("created_at",{ascending:false}); break;
+        case "Employee management":
+          if (!["super_admin","property_director"].includes(accountRole)) { setSectionError("Only the university super administrator or property director can view employee profiles."); setSectionLoading(false); return; }
+          request = supabase.from("profiles").select("display_name,role,is_active,created_at").order("created_at",{ascending:false}); break;
+        default:
+          setSectionError("This module is not connected to live records yet."); setSectionLoading(false); return;
+      }
+      const {data,error} = await request;
+      if (!current) return;
+      if (error) setSectionError(error.message.includes("permission") || error.code === "42501" ? "Your account does not have permission to view these records." : "Records could not be loaded. Check the database configuration and role policies.");
+      else setSectionRows((data || []) as Record<string,any>[]);
+      setSectionLoading(false);
+    };
+    void loadSection();
+    return () => { current = false; };
+  }, [active, accessState, accountRole]);
 
   const filtered = useMemo(() => properties.filter(p =>
     (branch === "All branches" || p.branch === branch) &&
@@ -187,7 +233,10 @@ export default function HomePage() {
             {active === "Overview" && <div className="middle-grid"><section className="panel occupancy-panel"><div className="panel-heading"><div><h3>Portfolio occupancy</h3><p>Property distribution by current status</p></div><span className="demo-flag">SAMPLE PORTFOLIO</span></div><div className="occupancy-content"><div className="donut"><div><strong>{Math.round(properties.filter(p => p.status === "Rented").length / Math.max(properties.length,1) * 100)}%</strong><span>Occupied</span></div></div><div className="legend"><div><i className="legend-dot dot-blue"/><span>Occupied</span><b>{properties.filter(p => p.status === "Rented").length}</b></div><div><i className="legend-dot dot-green"/><span>Available</span><b>{properties.filter(p => p.status === "Available").length}</b></div><div><i className="legend-dot dot-amber"/><span>Maintenance</span><b>{properties.filter(p => p.status === "Under maintenance").length}</b></div></div></div></section>
               <section className="panel activity-panel"><div className="panel-heading"><div><h3>Operational overview</h3><p>Items requiring attention</p></div><button className="more-btn" aria-label="Open operational reports" title="Open operational reports" onClick={() => setActive("Reports")}><MoreHorizontal size={19}/></button></div><div className="activity-list"><div className="activity-item"><div className="activity-symbol amber-bg"><Clock3 size={17}/></div><div><strong>Rent collection review</strong><span>12 payments awaiting verification</span></div><b className="activity-count">12</b></div><div className="activity-item"><div className="activity-symbol blue-bg"><FileText size={17}/></div><div><strong>Agreements expiring</strong><span>Next 30 days</span></div><b className="activity-count">04</b></div><div className="activity-item"><div className="activity-symbol teal-bg"><Wrench size={17}/></div><div><strong>Maintenance requests</strong><span>Open work orders</span></div><b className="activity-count">08</b></div></div><button className="text-link" onClick={() => setActive("Payments")}>Review operations <span>→</span></button></section></div>}
             <section className="panel property-panel"><div className="panel-heading"><div><h3>{active === "Overview" ? "Recent properties" : "Property registry"}</h3><p>{active === "Overview" ? "Latest updates from your portfolio" : "Verified company property records"}</p></div><div className="table-tools"><select value={branch} onChange={e => setBranch(e.target.value)}><option>All branches</option>{(campuses.length ? campuses.map(campus => campus.name) : ["Central Branch","Adama Branch","Bishoftu Branch"]).map(name => <option key={name}>{name}</option>)}</select><button className="filter-btn" onClick={() => setQuery("")}><Filter size={15}/> Clear</button></div></div><div className="table-wrap"><table><thead><tr><th>PROPERTY</th><th>PROPERTY ID</th><th>BRANCH</th><th>TYPE</th><th>LISTING</th><th>RENT / MONTH</th><th>SALE PRICE</th><th>STATUS</th><th/></tr></thead><tbody>{filtered.map(p => <tr key={p.id}><td><div className="property-name"><div className="property-thumb"><Building2 size={18}/></div><div><strong>{p.name}</strong><span><MapPin size={11}/>{p.location}</span></div></div></td><td className="muted-cell">{p.id}</td><td>{p.branch}</td><td>{p.type}</td><td><span className={"status-pill "+(p.listing==="Rent"?"blue":"amber")}>{p.listing}</span></td><td className="money-cell">{p.listing==="Rent"?money(p.rent):"—"}</td><td className="money-cell">{p.listing==="Sale"&&p.salePrice?money(p.salePrice):"—"}</td><td><span className={"status-pill " + statusClass(p.status)}><i/>{p.status}</span></td><td><button className="row-more" aria-label={"Edit "+p.name} onClick={()=>{setEditingId(p.id);setPhotoNames(p.photos);setForm({name:p.name,branch:p.branch,type:p.type,location:p.location,rent:String(p.rent),listing:p.listing,salePrice:String(p.salePrice)});setModal(true);}}><MoreHorizontal size={18}/></button></td></tr>)}</tbody></table>{filtered.length === 0 && <div className="empty-state">No matching properties. Try another search.</div>}</div><div className="table-footer"><span>Showing <b>{filtered.length}</b> of <b>{properties.length}</b> properties</span><button onClick={() => setActive("Properties")}>View property registry <span>→</span></button></div></section>
-          </> : active === "Lease monitoring" ? <section className="panel tracking-panel">
+          </> : accessState === "authorized" ? <section className="panel live-records-panel">
+            <div className="panel-heading"><div><h3>{active}</h3><p>Live records available to your assigned role and campus permissions.</p></div><span className="demo-flag">CONNECTED RECORDS</span></div>
+            {sectionLoading ? <div className="empty-state">Loading authorized records…</div> : sectionError ? <div className="empty-state" role="alert">{sectionError}</div> : sectionRows.length ? <div className="live-record-grid">{sectionRows.map((row,index)=><article className="live-record-card" key={String(row.id||row.agreement_code||row.opportunity_code||row.asset_code||index)}><div className="live-record-heading"><b>{String(row.title||row.agreement_code||row.opportunity_code||row.asset_code||row.display_name||row.description||"Operational record")}</b><span>{String(row.status||row.stage||"Record") .replaceAll("_"," ")}</span></div><dl>{Object.entries(row).filter(([key,value])=>!["title","agreement_code","opportunity_code","asset_code","display_name","status","stage","id"].includes(key)&&value!==null&&value!==undefined).map(([key,value])=><div key={key}><dt>{key.replaceAll("_"," ")}</dt><dd>{typeof value==="object"?JSON.stringify(value):String(value)}</dd></div>)}</dl></article>)}</div> : <div className="empty-state">No records are available in this section for your account yet.</div>}
+          </section> : active === "Lease monitoring" ? <section className="panel tracking-panel">
             <div className="panel-heading"><div><h3>Rental and lease monitoring</h3><p>Track occupancy, agreement dates, scheduled rent and collection status.</p></div><span className="demo-flag">SAMPLE DATA</span></div>
             <div className="tracking-kpis"><div><span>Active leases</span><b>58</b><small>All branches</small></div><div><span>Renewals in 30 days</span><b>06</b><small>Review required</small></div><div><span>Rent overdue</span><b>ETB 124,500</b><small>Illustrative balance</small></div><div><span>Collection rate</span><b>92.4%</b><small>Illustrative period</small></div></div>
             <div className="panel-heading subheading"><div><h3>Lease register</h3><p>Example records for interface demonstration only.</p></div><span className="demo-flag">FILTERS REQUIRE LIVE RECORDS</span></div>
