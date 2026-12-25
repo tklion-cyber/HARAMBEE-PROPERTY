@@ -36,7 +36,9 @@ export default function HomePage() {
   const [properties, setProperties] = useState(initialProperties);
   const [query, setQuery] = useState("");
   const [campus, setCampus] = useState("All campuses");
-  const [modal, setModal] = useState(false);\n  const [editingId, setEditingId] = useState<string | null>(null);\n  const [photoNames, setPhotoNames] = useState<string[]>([]);
+  const [modal, setModal] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [photoNames, setPhotoNames] = useState<string[]>([]);
   const [mobileNav, setMobileNav] = useState(false);
   const [language, setLanguage] = useState("EN");
   const [form, setForm] = useState({ name: "", campus: "Main Campus", type: "Residential", location: "Bishoftu", rent: "15000", listing: "Rent" as "Rent" | "Sale", salePrice: "0" });
