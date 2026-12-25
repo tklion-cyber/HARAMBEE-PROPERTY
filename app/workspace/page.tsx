@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 type Property = {
-  id: string; recordId?: string; name: string; branch: string; type: string; status: "Draft" | "Available" | "Rented" | "Under maintenance";
+  id: string; recordId?: string; name: string; branch: string; type: string; status: "Draft" | "Available" | "Rented" | "Under maintenance" | "Reserved" | "Sold" | "Unavailable";
   location: string; rent: number; tenant: string; listing: "Rent" | "Sale"; salePrice: number; photos: string[];
 };
 
@@ -38,6 +38,7 @@ export default function HomePage() {
   const [accessState, setAccessState] = useState<"checking" | "preview" | "authorized" | "blocked">("checking");
   const [accountRole, setAccountRole] = useState("");
   const [campuses, setCampuses] = useState<{id:string;name:string}[]>([]);
+  const [liveMetrics, setLiveMetrics] = useState<{outstanding:number|null;maintenance:number|null}>({outstanding:null,maintenance:null});
   const [active, setActive] = useState("Overview");
   const [properties, setProperties] = useState(initialProperties);
   const [query, setQuery] = useState("");
@@ -75,13 +76,21 @@ export default function HomePage() {
         setForm(current => availableCampuses.some(item => item.name === current.branch) ? current : {...current,branch:availableCampuses[0]?.name || current.branch});
       }
       if (notificationResult.data) setNotifications(notificationResult.data as {id:string;title:string;body:string;destination:string|null;read_at:string|null;created_at:string}[]);
-      if (propertyResult.error) setNotice("Property records could not be loaded. Check campus permissions and database policies.");
+      if (propertyResult.error) { setNotice("Property records could not be loaded. Check campus permissions and database policies."); setProperties([]); }
       else setProperties((propertyResult.data || []).map((row:any) => ({
         id: row.asset_code, recordId: row.id, name: row.title, branch: row.campuses?.name || "Unassigned campus",
-        type: row.property_type, status: row.status === "occupied" ? "Rented" : row.status === "under_maintenance" ? "Under maintenance" : row.status === "draft" ? "Draft" : "Available",
+        type: row.property_type, status: row.status === "occupied" ? "Rented" : row.status === "under_maintenance" ? "Under maintenance" : row.status === "draft" || row.status === "verification_pending" || row.status === "approved" ? "Draft" : row.status === "reserved" ? "Reserved" : row.status === "sold" ? "Sold" : row.status === "available" ? "Available" : "Unavailable",
         location: row.city || row.public_location || "—", rent: Number(row.rent_amount || 0), tenant: "—",
         listing: row.purpose === "sale" ? "Sale" : "Rent", salePrice: Number(row.sale_amount || 0), photos: []
       })));
+      if (["super_admin","property_director","finance_officer","auditor"].includes(profile.role)) {
+        const {data:obligations} = await supabase.from("payment_obligations").select("amount_due,amount_received").neq("status","paid");
+        if (activeRequest) setLiveMetrics(current => ({...current,outstanding:(obligations||[]).reduce((sum:any,item:any)=>sum+Math.max(0,Number(item.amount_due)-Number(item.amount_received)),0)}));
+      }
+      if (["super_admin","property_director","maintenance_officer","auditor"].includes(profile.role)) {
+        const {data:workOrders} = await supabase.from("maintenance_requests").select("id").not("status","in","(verified,cancelled)");
+        if (activeRequest) setLiveMetrics(current => ({...current,maintenance:(workOrders||[]).length}));
+      }
       setAccessState("authorized");
     };
     void connect();
@@ -139,10 +148,10 @@ export default function HomePage() {
   };
 
   const stats = [
-    { title: "Total properties", value: String(properties.length).padStart(2, "0"), note: "+2 this quarter", icon: Building2, trend: "up", color: "navy" },
-    { title: "Occupied units", value: String(properties.filter(p => p.status === "Rented").length).padStart(2, "0"), note: "Across all branches", icon: Home, trend: "up", color: "teal" },
-    { title: "Monthly rent due", value: money(865000), note: "Current billing cycle", icon: Wallet, trend: "neutral", color: "gold" },
-    { title: "Open maintenance", value: "08", note: "3 need attention", icon: Wrench, trend: "down", color: "rose" }
+    { title: "Total properties", value: String(properties.length).padStart(2, "0"), note: accessState === "preview" ? "Illustrative sample" : "Live campus register", icon: Building2, trend: "up", color: "navy" },
+    { title: "Occupied units", value: String(properties.filter(p => p.status === "Rented").length).padStart(2, "0"), note: accessState === "preview" ? "Illustrative sample" : "From live property status", icon: Home, trend: "up", color: "teal" },
+    { title: "Outstanding payments", value: accessState === "preview" ? money(865000) : liveMetrics.outstanding === null ? "Restricted" : money(liveMetrics.outstanding), note: accessState === "preview" ? "Illustrative sample" : "Unpaid obligations visible to your role", icon: Wallet, trend: "neutral", color: "gold" },
+    { title: "Open maintenance", value: accessState === "preview" ? "08" : liveMetrics.maintenance === null ? "Restricted" : String(liveMetrics.maintenance).padStart(2,"0"), note: accessState === "preview" ? "Illustrative sample" : "Open work orders visible to your role", icon: Wrench, trend: "down", color: "rose" }
   ];
 
   const sectionTitle = active === "Overview" ? "Good morning, Property Team" : active;
