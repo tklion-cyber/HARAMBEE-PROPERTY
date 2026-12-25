@@ -17,18 +17,23 @@ A university-controlled property management system and public property showcase 
 
 ## Technology foundation
 
-- Next.js App Router + TypeScript
-- PostgreSQL + Prisma (database integration phase)
-- Secure server-side authentication and role-based authorization (implementation phase)
-- React Native / Expo mobile apps (planned)
+- Next.js App Router + TypeScript (static website build for GitHub Pages)
+- Supabase PostgreSQL with row-level security (RLS) for campus and role-scoped data
+- Supabase Auth for customer accounts and invitation-only staff access
+- SQL migration for properties, campuses, inquiries, applications, leases, payment obligations, receipts, maintenance, EV/car-wash service requests and audit events
+- Private document storage planned through a university-owned Supabase Storage bucket
+- React Native / Expo mobile apps remain a later phase
+
+Backend setup and migration instructions: [Supabase setup guide](docs/SUPABASE_SETUP.md).
 
 ## Local development
 
 1. Use Node.js 20 or newer.
 2. Install dependencies: `npm install`.
 3. Start the app: `npm run dev`.
-4. Open `http://localhost:3000` for the public showcase.
-5. Open `http://localhost:3000/workspace` for the staff prototype.
+4. Copy `.env.example` to `.env.local` and add the Supabase project URL and publishable/anon key.
+5. Open `http://localhost:3000` for the public showcase.
+6. Open `http://localhost:3000/workspace` for the staff workspace. Without Supabase configuration it remains an explicitly labelled preview.
 
 ## Current implementation limits
 
