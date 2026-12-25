@@ -734,3 +734,10 @@ td{border-color:#EEEAE2;color:#647589}
 .listing-empty a{color:#174b78;font-size:12px;font-weight:700}
 @media(max-width:900px){.live-listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.live-listing-grid{grid-template-columns:1fr}.contact-enquiry-form{padding:19px}.live-listings{padding-top:35px}}
+
+
+.notification-item{width:100%;display:grid!important;gap:6px;text-align:left;border:0;border-radius:9px;padding:11px 12px;margin:6px 0;background:#f3f6f5;color:#526575;cursor:pointer}
+.notification-item.unread{background:#eaf2f7;border-left:3px solid #23845a}
+.notification-item b{font-size:12px;color:#18354a}
+.notification-item span{font-size:11px;line-height:1.5;color:#526575}
+.notification-item small{font-size:10px;color:#23845a}
