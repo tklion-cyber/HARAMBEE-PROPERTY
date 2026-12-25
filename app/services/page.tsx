@@ -1,4 +1,4 @@
-import { Building2, CarFront, ClipboardList, KeyRound, PlugZap, ShieldCheck, Wallet, Waves, Wrench } from "lucide-react";
+import { Building2, CarFront, ClipboardList, KeyRound, MapPin, PlugZap, ShieldCheck, Wallet, Waves, Wrench } from "lucide-react";
 import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 import { ServiceCard } from "../../components/service-card";
