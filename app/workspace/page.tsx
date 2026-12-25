@@ -48,6 +48,7 @@ export default function HomePage() {
   const [mobileNav, setMobileNav] = useState(false);
   const [notice, setNotice] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [notifications, setNotifications] = useState<{id:string;title:string;body:string;destination:string|null;read_at:string|null;created_at:string}[]>([]);
   const [form, setForm] = useState({ name: "", branch: "Central Branch", type: "Residential", location: "Bishoftu", rent: "15000", listing: "Rent" as "Rent" | "Sale", salePrice: "0" });
 
   useEffect(() => {
@@ -62,12 +63,18 @@ export default function HomePage() {
       if (!isStaffRole(profile.role)) { router.replace("/customer"); return; }
       if (!activeRequest) return;
       setAccountRole(profile.role);
-      const [campusResult, propertyResult] = await Promise.all([
+      const [campusResult, propertyResult, notificationResult] = await Promise.all([
         supabase.from("campuses").select("id,name").eq("is_active", true).order("name"),
-        supabase.from("properties").select("id,asset_code,title,property_type,status,city,public_location,rent_amount,sale_amount,purpose,campuses(name)").order("created_at", {ascending:false})
+        supabase.from("properties").select("id,asset_code,title,property_type,status,city,public_location,rent_amount,sale_amount,purpose,campuses(name)").order("created_at", {ascending:false}),
+        supabase.from("user_notifications").select("id,title,body,destination,read_at,created_at").eq("user_id", user.id).order("created_at", {ascending:false}).limit(8)
       ]);
       if (!activeRequest) return;
-      if (campusResult.data) setCampuses(campusResult.data as {id:string;name:string}[]);
+      if (campusResult.data) {
+        const availableCampuses = campusResult.data as {id:string;name:string}[];
+        setCampuses(availableCampuses);
+        setForm(current => availableCampuses.some(item => item.name === current.branch) ? current : {...current,branch:availableCampuses[0]?.name || current.branch});
+      }
+      if (notificationResult.data) setNotifications(notificationResult.data as {id:string;title:string;body:string;destination:string|null;read_at:string|null;created_at:string}[]);
       if (propertyResult.error) setNotice("Property records could not be loaded. Check campus permissions and database policies.");
       else setProperties((propertyResult.data || []).map((row:any) => ({
         id: row.asset_code, recordId: row.id, name: row.title, branch: row.campuses?.name || "Unassigned campus",
@@ -110,6 +117,13 @@ export default function HomePage() {
     setProperties(old => editingId ? old.map(x => x.id === editingId ? p : x) : [p, ...old]);
     setModal(false); setActive("Properties"); setEditingId(null); setPhotoNames([]);
     setForm({ name: "", branch: "Central Branch", type: "Residential", location: "Bishoftu", rent: "15000", listing: "Rent", salePrice: "0" });
+  };
+
+  const markNotificationRead = async (id: string) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const { error } = await supabase.from("user_notifications").update({read_at:new Date().toISOString()}).eq("id",id);
+    if (!error) setNotifications(items => items.map(item => item.id === id ? {...item,read_at:new Date().toISOString()} : item));
   };
 
   const exportProperties = () => {
@@ -209,7 +223,7 @@ export default function HomePage() {
           <footer className="footer"><span>© 2026 HARAMBEE PROPERTIES</span><span><i className="footer-dot"/> System workspace <span className="footer-divider">·</span> Version 0.1.0</span></footer>
         </div>
       </main>
-      {notificationsOpen && <div className="notification-popover" role="status"><div><strong>Workspace notifications</strong><button aria-label="Close notifications" onClick={() => setNotificationsOpen(false)}><X size={15}/></button></div><p><b>12</b> sample receipts await finance verification.</p><p><b>4</b> sample agreements are approaching expiry.</p><button onClick={() => {setActive("Payments");setNotificationsOpen(false);}}>Review payment records <span>→</span></button><small>Illustrative alerts only. No live notifications are connected.</small></div>}
+      {notificationsOpen && <div className="notification-popover" role="status"><div><strong>Workspace notifications</strong><button aria-label="Close notifications" onClick={() => setNotificationsOpen(false)}><X size={15}/></button></div>{accessState === "preview" ? <p>Live notifications appear after the university connects the account service.</p> : notifications.length ? notifications.map(item => <button className={"notification-item "+(item.read_at?"read":"unread")} key={item.id} onClick={() => {void markNotificationRead(item.id);if(item.destination)setActive(item.destination);}}><b>{item.title}</b><span>{item.body}</span><small>{item.read_at?"Read":"Mark as read"}</small></button>) : <p>No notifications yet. New account updates will appear here.</p>}<small>Notifications are private to your signed-in account.</small></div>}
       {notice && <div className="workspace-toast" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss message"><X size={15}/></button></div>}
       {mobileNav && <div className="mobile-overlay" onClick={() => setMobileNav(false)}/>}
       {modal && <div className="modal-backdrop" onMouseDown={e => {if(e.target === e.currentTarget) setModal(false);}}><form className="modal" onSubmit={addProperty}><div className="modal-head"><div><span className="eyebrow">PROPERTY REGISTRY</span><h2>{editingId?"Edit property":"Add a property"}</h2><p>{editingId?"Update listing details, pricing and property images.":"Create a rental or sale listing for the HARAMBEE PROPERTIES register."}</p></div><button type="button" className="icon-button" onClick={() => setModal(false)}><X size={19}/></button></div><label>Property name<input required value={form.name} onChange={e => setForm({...form,name:e.target.value})} placeholder="e.g. Staff Residence — Block D"/></label><div className="form-row"><label>Branch<select value={form.branch} onChange={e => setForm({...form,branch:e.target.value})}><option>Central Branch</option><option>Adama Branch</option><option>Bishoftu Branch</option></select></label><label>Property type<select value={form.type} onChange={e => setForm({...form,type:e.target.value})}><option>Residential</option><option>Commercial</option><option>Office</option><option>Land</option><option>Accommodation</option></select></label></div><div className="form-row"><label>Location<input value={form.location} onChange={e => setForm({...form,location:e.target.value})}/></label><label>Listing purpose<select value={form.listing} onChange={e=>setForm({...form,listing:e.target.value as "Rent"|"Sale"})}><option value="Rent">For rent</option><option value="Sale">For sale</option></select></label></div>
