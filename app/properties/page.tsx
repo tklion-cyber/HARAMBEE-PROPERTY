@@ -1,5 +1,47 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight, Building2, Home, MapPin, Store } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, Building2, Home, MapPin, Store, LoaderCircle } from "lucide-react";
 import { PageShell } from "../../components/page-shell";
+import { getSupabaseClient } from "../../lib/supabase/client";
+
 const categories=[{icon:Store,title:"Retail & shops",text:"Spaces for storefronts, shops and customer-facing businesses."},{icon:Home,title:"Residential",text:"Living spaces for a range of residential needs."},{icon:Building2,title:"Offices",text:"Workspaces, suites and professional premises."},{icon:MapPin,title:"Other & mixed-use",text:"Explore other property uses and multi-purpose opportunities."}];
-export default function PropertiesPage(){return <PageShell><section className="inner-hero"><span className="eyebrow-line"><i/> PROPERTY DIRECTORY</span><h1>Find a space<br/><em>that fits your purpose.</em></h1><p>Explore the types of properties represented on the platform. Published listings will include verified location, availability, use, size and enquiry information.</p><div className="inner-hero-meta"><span>RENTAL & PROPERTY INFORMATION</span><span>DETAILS SUBJECT TO CONFIRMATION</span></div></section><section className="section-wrap detail-section"><div className="section-intro"><div><span className="section-kicker">01 / BROWSE BY USE</span><h2>Different spaces.<br/><em>One starting point.</em></h2></div><p>Choose a category to understand the kinds of spaces the platform is designed to present.</p></div><div className="use-grid">{categories.map((x,i)=><article key={x.title}><span>0{i+1}</span><x.icon size={24}/><h3>{x.title}</h3><p>{x.text}</p></article>)}</div></section><section className="property-directory-note section-wrap"><div><span className="section-kicker">LISTING STATUS</span><h2>Verified listings<br/><em>will appear here.</em></h2><p>There are no live property records connected to this public prototype yet. Sample or unverified spaces are not presented as active university listings.</p></div><Link className="public-btn-primary" href="/contact">Ask about a property <ArrowRight size={15}/></Link></section></PageShell>}
+type Listing={id:string;asset_code:string;title:string;property_type:string;purpose:string;public_description:string|null;region:string|null;city:string|null;public_location:string|null;floor_area_sqm:number|null;bedrooms:number|null;bathrooms:number|null;rent_amount:number|null;sale_amount:number|null;currency:string;created_at:string};
+
+export default function PropertiesPage(){
+ const [listings,setListings]=useState<Listing[]>([]);
+ const [loading,setLoading]=useState(true);
+ const [connected,setConnected]=useState(false);
+ const [error,setError]=useState("");
+ const [filter,setFilter]=useState("All");
+ const filtered=useMemo(()=>listings.filter(item=>filter==="All"||item.property_type.toLowerCase()===filter.toLowerCase()),[listings,filter]);
+ useEffect(()=>{
+  let active=true;
+  const load=async()=>{
+   const supabase=getSupabaseClient();
+   if(!supabase){if(active){setConnected(false);setLoading(false);}return;}
+   const {data,error:queryError}=await supabase.from("public_property_listings").select("*").order("created_at",{ascending:false});
+   if(!active)return;
+   setConnected(true);
+   if(queryError)setError("Approved listings could not be loaded. Please try again later.");
+   else setListings((data||[]) as Listing[]);
+   setLoading(false);
+  };
+  void load();
+  return()=>{active=false;};
+ },[]);
+ const money=(amount:number|null,currency:string)=>amount===null?"Price on request":new Intl.NumberFormat("en-ET",{style:"currency",currency:currency||"ETB",maximumFractionDigits:0}).format(amount);
+ return <PageShell>
+  <section className="inner-hero"><span className="eyebrow-line"><i/> PROPERTY DIRECTORY</span><h1>Find a space<br/><em>that fits your purpose.</em></h1><p>Explore university-approved rental and sale properties. Only listings approved for public display appear here.</p><div className="inner-hero-meta"><span>RENTAL & PROPERTY INFORMATION</span><span>UNIVERSITY-APPROVED LISTINGS</span></div></section>
+  <section className="section-wrap detail-section"><div className="section-intro"><div><span className="section-kicker">01 / BROWSE BY USE</span><h2>Different spaces.<br/><em>One starting point.</em></h2></div><p>Choose a category to understand the kinds of spaces the platform is designed to present.</p></div><div className="use-grid">{categories.map((x,i)=><article key={x.title}><span>0{i+1}</span><x.icon size={24}/><h3>{x.title}</h3><p>{x.text}</p></article>)}</div></section>
+  <section className="section-wrap live-listings">
+   <div className="section-intro"><div><span className="section-kicker">02 / AVAILABLE PROPERTIES</span><h2>Approved listings<br/><em>from the university.</em></h2></div><p>Listing visibility, availability and pricing are controlled by authorized university staff.</p></div>
+   <div className="listing-filter-row">{["All","Residential","Commercial","Office","Accommodation","Land"].map(item=><button key={item} className={filter===item?"active":""} onClick={()=>setFilter(item)}>{item}</button>)}</div>
+   {loading&&<div className="listing-empty"><LoaderCircle className="login-spinner"/><p>Loading approved listings…</p></div>}
+   {!loading&&error&&<div className="listing-empty" role="alert"><p>{error}</p></div>}
+   {!loading&&!error&&filtered.length>0&&<div className="live-listing-grid">{filtered.map(item=><article className="live-listing-card" key={item.id}><div className="live-listing-top"><span>{item.asset_code}</span><span>{item.purpose==="sale"?"FOR SALE":item.purpose==="both"?"RENT / SALE":"FOR RENT"}</span></div><h3>{item.title}</h3><p>{item.public_description||"University-approved property listing."}</p><div className="live-listing-facts"><span><MapPin size={14}/>{[item.public_location,item.city,item.region].filter(Boolean).join(", ")||"Location available on enquiry"}</span>{item.floor_area_sqm&&<span>{item.floor_area_sqm} m²</span>}{item.bedrooms!==null&&<span>{item.bedrooms} bedrooms</span>}{item.bathrooms!==null&&<span>{item.bathrooms} bathrooms</span>}</div><strong>{item.purpose==="sale"?money(item.sale_amount,item.currency):money(item.rent_amount,item.currency)+(item.rent_amount===null?"":" / month")}</strong><Link href={"/contact?property="+encodeURIComponent(item.asset_code)}>Enquire about this property <ArrowRight size={14}/></Link></article>)}</div>}
+   {!loading&&!error&&filtered.length===0&&<div className="listing-empty"><Building2/><b>{connected?"No approved listings in this category yet":"Property listings are not connected yet"}</b><p>{connected?"When the university approves a property for publication, it will appear here.":"The website will display verified university listings once the administrator connects the database and imports approved property records."}</p><Link href="/contact">Ask about property availability <ArrowRight size={13}/></Link></div>}
+  </section>
+ </PageShell>;
+}
