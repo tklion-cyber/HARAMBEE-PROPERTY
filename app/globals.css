@@ -67,3 +67,27 @@ thead{background:#102017}th{color:#799082}td{border-color:#1a2e20;color:#9fb1a4}
 .nav-item,.stat-card,.panel,.property-thumb,.icon-button,.primary-btn,.outline-btn,.filter-btn,.select-small{transition:all .25s cubic-bezier(.2,.7,.2,1)}
 .stat-card:hover{transform:translateY(-3px);border-color:#2f724b;box-shadow:0 12px 30px #0004}
 .footer-dot{background:#42d49b;box-shadow:0 0 10px #42d49b}
+
+
+/* Lease monitoring and sales pipeline screens */
+.demo-flag{display:inline-flex;align-items:center;border:1px solid #c5a35b55;background:#342a17;color:#d8bb70;padding:6px 9px;border-radius:3px;font-size:8px;letter-spacing:1px;font-weight:700}
+.tracking-panel{padding:22px;min-height:400px}
+.tracking-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:21px 0 26px}
+.tracking-kpis>div{padding:15px;background:#102017;border:1px solid #294331;border-radius:7px}
+.tracking-kpis span,.tracking-kpis b,.tracking-kpis small{display:block}
+.tracking-kpis span{font-size:9px;color:#91a99a}
+.tracking-kpis b{font:800 21px Manrope;color:#e7f4eb;margin:9px 0 5px}
+.tracking-kpis small{font-size:8px;color:#c6a967}
+.subheading{padding-top:18px;padding-bottom:13px;border-top:1px solid #223a2a}
+.table-strong{color:#deeee2;font-weight:700}
+.tracking-note{display:flex;gap:8px;align-items:flex-start;padding:12px 13px;background:#11271a;border:1px solid #2b593b;color:#a8c1af;font-size:9px;line-height:1.6;margin:18px 0 0}
+.tracking-note svg{flex-shrink:0;color:#5bd99c}
+.sales-stages{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:22px 0 27px}
+.sales-stage{background:#102017;border:1px solid #294331;padding:13px 12px;min-height:84px;border-radius:6px;position:relative}
+.sales-stage small,.sales-stage b{display:block}
+.sales-stage small{font-size:8px;color:#96aa9c;line-height:1.5;min-height:25px}
+.sales-stage b{font:800 21px Manrope;color:#e5f1e8;margin-top:5px}
+.stage-indicator{width:6px;height:6px;display:block;border-radius:50%;margin-bottom:9px}
+.stage-indicator.green{background:#4bd298;box-shadow:0 0 9px #4bd298}.stage-indicator.blue{background:#76b69a}.stage-indicator.gold{background:#d0ad5d}
+@media(max-width:760px){.tracking-panel{padding:15px}.tracking-kpis{grid-template-columns:1fr 1fr}.sales-stages{grid-template-columns:1fr 1fr}.sales-stage:last-child{grid-column:1/-1}}
+@media(max-width:390px){.tracking-kpis b{font-size:18px}.sales-stages{grid-template-columns:1fr 1fr}}
