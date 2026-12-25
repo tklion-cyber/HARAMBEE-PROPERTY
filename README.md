@@ -4,8 +4,8 @@ A university-controlled property management system and public property showcase 
 
 ## Experience routes
 
-- `/` — public property showcase and search preview. Designed in an NT Creative Studios-inspired black/emerald visual language with architectural motion graphics.
-- `/workspace` — private staff workspace prototype with portfolio overview, property registry, tenants and agreements, lease monitoring, sales pipeline, payments, maintenance, marketplace, reports, documents and settings.
+- `/` — public property showcase with a cream, blue and green design system with architectural motion graphics.
+- `/workspace` — staff workspace with authenticated role checks, live property register integration and portfolio overview, property registry, tenants and agreements, lease monitoring, sales pipeline, payments, maintenance, marketplace, reports, documents and settings.
 
 ## Product scope
 
@@ -35,9 +35,13 @@ Backend setup and migration instructions: [Supabase setup guide](docs/SUPABASE_S
 5. Open `http://localhost:3000` for the public showcase.
 6. Open `http://localhost:3000/workspace` for the staff workspace. Without Supabase configuration it remains an explicitly labelled preview.
 
-## Current implementation limits
+## Current implementation status
 
-This repository currently contains frontend prototypes and illustrative sample data. It does not yet connect to a production database, real university identity provider, verified property inventory, online payment gateway, private document storage, email/SMS service or live approval workflow. The property images and workspace metrics are demonstration content and are not actual university listings or financial records.
+The code now includes the Supabase integration foundation: customer sign-in and registration, invitation-only staff sign-in with database role checks, a campus-scoped property schema, safe public listing view, public enquiry submission, customer lease/payment views, staff property register reads and draft writes, sales pipeline records, private notifications, and audit-event triggers.
+
+These features become operational only after an authorized university administrator creates the Supabase project, applies the SQL migration, configures the two public build variables, creates campus records, assigns staff roles and tests the row-level security policies. Until then, the deployed site remains in clearly labelled preview mode and must not be used for real tenant or financial data.
+
+Online payment collection, private document upload/download policies, email/SMS delivery, live EV charger telemetry, car-wash scheduling integrations and mobile apps are not connected yet. The property photos and initial dashboard metrics are still illustrative preview content.
 
 ## Research and product documentation
 
@@ -59,9 +63,9 @@ The public website now uses a shared header, footer, page shell and reusable ser
 - `/services/property-management` — Property records, agreements, payment oversight and maintenance.
 - `/services/ev-charging` — EV charging location information.
 - `/services/car-wash` — Car-wash location and service information.
-- `/properties` — Property category directory.
+- `/properties` — Approved public listings loaded from the protected public listing view.
 - `/about` — Platform purpose and approach.
-- `/contact` — Enquiry routing.
-- `/workspace` — Staff operations prototype.
+- `/contact` — Enquiry form that submits to the university enquiry queue when Supabase is configured.
+- `/workspace` — Staff operations workspace; connected accounts are role-checked and property drafts are stored in Supabase.
 
-The public pages intentionally do not invent contact details, active locations, prices, availability or live property records. EV charging and car-wash locations, live charger status, booking/payment integrations and property listings require verified operational data before publication. The contact page routes visitors by enquiry type until official contact channels are confirmed.
+The public pages do not invent contact details, active locations, prices or availability. Public listings appear only after an authorized property director approves and publishes them. EV charging and car-wash locations, live charger status, booking/payment integrations and official contact channels still require verified university data and provider configuration.
