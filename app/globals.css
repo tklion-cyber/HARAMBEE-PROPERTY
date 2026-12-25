@@ -91,3 +91,6 @@ thead{background:#102017}th{color:#799082}td{border-color:#1a2e20;color:#9fb1a4}
 .stage-indicator.green{background:#4bd298;box-shadow:0 0 9px #4bd298}.stage-indicator.blue{background:#76b69a}.stage-indicator.gold{background:#d0ad5d}
 @media(max-width:760px){.tracking-panel{padding:15px}.tracking-kpis{grid-template-columns:1fr 1fr}.sales-stages{grid-template-columns:1fr 1fr}.sales-stage:last-child{grid-column:1/-1}}
 @media(max-width:390px){.tracking-kpis b{font-size:18px}.sales-stages{grid-template-columns:1fr 1fr}}
+
+.demo-ribbon{display:flex;align-items:center;gap:9px;border:1px solid #67552d;background:#201d12;color:#d6bc78;border-radius:5px;padding:9px 12px;font-size:8px;letter-spacing:.7px;font-weight:700;margin:-9px 0 18px}
+.demo-ribbon span{width:6px;height:6px;border-radius:50%;background:#d8b65e;box-shadow:0 0 10px #d8b65e}
