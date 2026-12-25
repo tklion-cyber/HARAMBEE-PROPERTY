@@ -754,3 +754,7 @@ td{border-color:#EEEAE2;color:#647589}
 .live-record-card dt{font-size:9px;color:#7a8b95;text-transform:capitalize;margin-bottom:4px}
 .live-record-card dd{margin:0;color:#385266;font:600 11px Manrope;overflow-wrap:anywhere}
 @media(max-width:700px){.live-record-grid{grid-template-columns:1fr}.live-record-card dl{grid-template-columns:1fr 1fr}}
+
+
+.demo-ribbon.live-ribbon{background:#e8f4ed;color:#1c6849;border-color:#c6e4d1}
+.demo-ribbon.live-ribbon span{background:#23845a}
