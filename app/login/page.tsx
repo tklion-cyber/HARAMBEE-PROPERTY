@@ -9,13 +9,38 @@ import { getSupabaseClient, isStaffRole } from "../../lib/supabase/client";
 export default function LoginPage() {
   const router = useRouter();
   const [role, setRole] = useState<"customer" | "employee">("customer");
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  const requestPasswordReset = async () => {
+    setError("");
+    setMessage("");
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setError("Account services are not configured yet. Please try again later.");
+      return;
+    }
+    if (!email.trim()) {
+      setError("Enter your account email address first.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const redirectTo = `${window.location.origin}/HARAMBEE-PROPERTY/reset-password/`;
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+      if (resetError) throw resetError;
+      setMessage("If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "We could not send the reset email. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -24,6 +49,10 @@ export default function LoginPage() {
     const supabase = getSupabaseClient();
     if (!supabase) {
       setError("Account services are not configured yet. The university administrator must connect the approved Supabase project first.");
+      return;
+    }
+    if (mode === "reset") {
+      await requestPasswordReset();
       return;
     }
     if (role === "employee" && mode === "signup") {
@@ -89,12 +118,12 @@ export default function LoginPage() {
         <form className="login-form" onSubmit={submit}>
           {mode==="signup" && role==="customer" && <label>Full name<input required autoComplete="name" value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/></label>}
           <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
-          <label>Password<input required type="password" minLength={8} autoComplete={mode==="signup"?"new-password":"current-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==="signup"?"At least 8 characters":"Your password"}/></label>
+          {mode!=="reset" && <label>Password<input required type="password" minLength={8} autoComplete={mode==="signup"?"new-password":"current-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==="signup"?"At least 8 characters":"Your password"}/></label>}
           {error && <p className="login-feedback login-error" role="alert">{error}</p>}
           {message && <p className="login-feedback login-success" role="status">{message}</p>}
-          <button className="login-submit" type="submit" disabled={busy}>{busy?<><LoaderCircle size={16} className="login-spinner"/> Please wait…</>:<>{mode==="signup"?"Create customer account":"Sign in securely"} <ArrowRight size={16}/></>}</button>
+          <button className="login-submit" type="submit" disabled={busy}>{busy?<><LoaderCircle size={16} className="login-spinner"/> Please wait…</>:<>{mode==="signup"?"Create customer account":mode==="reset"?"Send reset link":"Sign in securely"} <ArrowRight size={16}/></>}</button>
         </form>
-        {role==="customer" && <button className="login-mode-toggle" type="button" onClick={()=>{setMode(mode==="signin"?"signup":"signin");setError("");setMessage("");}}>{mode==="signup"?"Already have an account? Sign in":"New customer? Create an account"}</button>}
+        <div className="login-extra-actions">{mode==="signin" && <button className="login-mode-toggle" type="button" onClick={()=>{setMode("reset");setError("");setMessage("");}}>Forgot password?</button>}{mode==="reset" && <button className="login-mode-toggle" type="button" onClick={()=>{setMode("signin");setError("");setMessage("");}}>Back to sign in</button>}{role==="customer" && mode!=="reset" && <button className="login-mode-toggle" type="button" onClick={()=>{setMode(mode==="signin"?"signup":"signin");setError("");setMessage("");}}>{mode==="signup"?"Already have an account? Sign in":"New customer? Create an account"}</button>}</div>
         <div className="login-demo-note"><ShieldCheck size={14} style={{display:"inline",verticalAlign:"middle",marginRight:6}}/> Staff access is invitation-only. Account roles and campus permissions are managed by authorized university administrators.</div>
       </div>
     </section>
