@@ -1,43 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowRight, ArrowUpRight, BatteryCharging, Bell, Building2, CalendarDays, CarFront, CheckCircle2, Clock3, FileText, MapPin, PlugZap, Receipt, ShieldCheck, Wallet, Waves } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Building2, CalendarDays, FileText, LogOut, Receipt, ShieldCheck } from "lucide-react";
 import { PageShell } from "../../components/page-shell";
+import { getSupabaseClient, isStaffRole } from "../../lib/supabase/client";
 
-const activity = [
- {id:"HP-REQ-014",kind:"Property enquiry",title:"Apartment viewing request",date:"Awaiting property team",state:"Submitted",icon:Building2},
- {id:"EV-SESSION-008",kind:"EV charging",title:"Charging session history",date:"Connect your account to view sessions",state:"Not connected",icon:BatteryCharging},
- {id:"WASH-BOOK-003",kind:"Car wash",title:"Wash appointment",date:"Connect your account to view bookings",state:"Not connected",icon:CarFront},
-];
+type Lease = { id:string; agreement_code:string; status:string; start_date:string; end_date:string; rent_amount:number; currency:string };
+type Obligation = { id:string; charge_type:string; description:string|null; amount_due:number; amount_received:number; currency:string; due_date:string; status:string };
 
 export default function CustomerPortal(){
- const [tab,setTab]=useState("All activity");
- const rows=activity.filter(x=>tab==="All activity"||x.kind===tab);
+ const router=useRouter();
+ const [loading,setLoading]=useState(true);
+ const [error,setError]=useState("");
+ const [name,setName]=useState("Customer");
+ const [leases,setLeases]=useState<Lease[]>([]);
+ const [payments,setPayments]=useState<Obligation[]>([]);
+ const [email,setEmail]=useState("");
+
+ useEffect(()=>{
+  let active=true;
+  const load=async()=>{
+   const supabase=getSupabaseClient();
+   if(!supabase){if(active){setError("Customer accounts are not configured yet. The university administrator must connect Supabase before personal records can be displayed.");setLoading(false);}return;}
+   const {data:{user}}=await supabase.auth.getUser();
+   if(!user){router.replace("/login");return;}
+   const {data:profile,error:profileError}=await supabase.from("profiles").select("display_name,role,is_active").eq("id",user.id).single();
+   if(profileError||!profile||!profile.is_active){await supabase.auth.signOut();router.replace("/login");return;}
+   if(isStaffRole(profile.role)){router.replace("/workspace");return;}
+   if(!active)return;
+   setName(profile.display_name||"Customer");setEmail(user.email||"");
+   const [leaseResult,paymentResult]=await Promise.all([
+    supabase.from("leases").select("id,agreement_code,status,start_date,end_date,rent_amount,currency").eq("tenant_id",user.id).order("created_at",{ascending:false}),
+    supabase.from("payment_obligations").select("id,charge_type,description,amount_due,amount_received,currency,due_date,status").eq("payer_id",user.id).order("due_date",{ascending:true})
+   ]);
+   if(!active)return;
+   if(leaseResult.error||paymentResult.error){setError("We could not load your account records. Please contact the property office if this continues.");}
+   setLeases((leaseResult.data||[]) as Lease[]);setPayments((paymentResult.data||[]) as Obligation[]);setLoading(false);
+  };
+  void load();
+  return()=>{active=false;};
+ },[router]);
+
+ const signOut=async()=>{await getSupabaseClient()?.auth.signOut();router.replace("/login");};
+ const money=(amount:number,currency:string)=>new Intl.NumberFormat("en-ET",{style:"currency",currency:currency||"ETB",maximumFractionDigits:2}).format(Number(amount||0));
  return <PageShell>
-  <section className="customer-hero">
-   <div><span className="eyebrow-line"><i/> CUSTOMER ACCOUNT / HARAMBEE PROPERTIES</span><h1>Your services.<br/><em>All in one place.</em></h1><p>See your rental information, upcoming rent, payment history, property enquiries and service bookings from one secure customer account.</p>
-   <div className="customer-hero-actions"><Link className="public-btn-primary" href="/services/rentals">Find a property <ArrowRight size={15}/></Link><Link className="public-text-link" href="/services">Explore services <ArrowUpRight size={15}/></Link></div></div>
-   <div className="customer-hero-card"><div className="customer-card-top"><span>HARAMBEE / CUSTOMER</span><ShieldCheck size={18}/></div><div className="customer-card-symbol">H</div><b>One connected account</b><p>Property · Mobility · Vehicle care</p><div className="customer-card-bottom"><span>ACCOUNT ACCESS</span><small>Secure sign-in planned</small></div></div>
+  <section className="customer-content section-wrap customer-live-account">
+   <div className="customer-welcome"><div><span className="section-kicker">HARAMBEE PROPERTY / CUSTOMER PORTAL</span><h1>Your account.<br/><em>Your records.</em></h1><p>{email ? "Signed in as " + email : "Your personal property and service information."}</p></div><div className="customer-status"><span className="demo-flag">SECURE ACCOUNT</span><b>Welcome, {name}</b><button type="button" className="account-action" onClick={signOut}><LogOut size={14}/> Sign out</button></div></div>
+   {loading&&<div className="customer-account-card"><p>Loading your account securely…</p></div>}
+   {error&&<div className="customer-account-card" role="alert"><h3>Account connection</h3><p>{error}</p><Link className="account-action" href="/contact">Contact support <ArrowRight size={13}/></Link></div>}
+   {!loading&&!error&&<>
+    <div className="customer-activity">
+     <div className="customer-activity-head"><div><span className="section-kicker">01 / RENTAL AGREEMENTS</span><h2>Your agreements</h2></div></div>
+     {leases.length?leases.map(lease=><article className="customer-live-row" key={lease.id}><FileText/><div><b>{lease.agreement_code}</b><span>{lease.start_date} — {lease.end_date}</span></div><strong>{money(lease.rent_amount,lease.currency)} / period</strong><span className="demo-flag">{lease.status.replaceAll("_"," ")}</span></article>):<div className="customer-empty"><Building2/><b>No rental agreements linked</b><p>When the university links an approved agreement to your account, it will appear here.</p><Link href="/properties">Browse property information <ArrowRight size={13}/></Link></div>}
+    </div>
+    <div className="customer-activity">
+     <div className="customer-activity-head"><div><span className="section-kicker">02 / PAYMENT SCHEDULE</span><h2>Your payment obligations</h2></div></div>
+     {payments.length?payments.map(payment=><article className="customer-live-row" key={payment.id}><Receipt/><div><b>{payment.description||payment.charge_type.replaceAll("_"," ")}</b><span>Due {payment.due_date} · {payment.status.replaceAll("_"," ")}</span></div><strong>{money(payment.amount_due-payment.amount_received,payment.currency)} outstanding</strong><span className="demo-flag">{payment.status.replaceAll("_"," ")}</span></article>):<div className="customer-empty"><CalendarDays/><b>No payment schedule available</b><p>Verified payment obligations linked to your account will be shown here.</p></div>}
+    </div>
+    <p className="customer-disclaimer"><ShieldCheck size={15}/> Your account displays only records linked to your signed-in profile. If something looks incorrect, contact the university property or finance office.</p>
+   </>}
   </section>
-  <section className="customer-content section-wrap">
-   <div className="customer-welcome"><div><span className="section-kicker">01 / CUSTOMER OVERVIEW</span><h2>Welcome to your<br/><em>customer account.</em></h2><p>Your rental summary and service history will appear here after your account is securely connected.</p></div><div className="customer-status"><span className="demo-flag">PREVIEW MODE</span><b>Preview account only</b><small>No personal or payment data is connected in this demo.</small></div></div>
-   <div className="customer-account-summary">
-    <article className="customer-account-card"><span className="section-kicker">MY RENTAL / SAMPLE RECORD</span><h3>Current rental</h3><p>Residential apartment · Example property record</p><strong>ETB 18,500 <small>/ month</small></strong><p>Agreement and property details will be shown here when your account is connected.</p><Link className="account-action" href="/services/rentals">Browse available properties <ArrowUpRight size={13}/></Link></article>
-    <article className="customer-account-card"><span className="due-label">UPCOMING RENT · SAMPLE</span><h3>Next payment due</h3><strong>01 Jan 2027</strong><p>Illustrative amount due: ETB 18,500. Your actual due date, balance, payment instructions and receipt status will come from your signed agreement and verified account.</p><Link className="account-action" href="/contact">Ask about rent payment <ArrowUpRight size={13}/></Link></article>
-   </div>
-   <div className="customer-shortcuts">
-    <Link href="/services/rentals"><Building2/><b>Property search</b><span>Rent or buy spaces</span><ArrowUpRight/></Link>
-    <Link href="/services/ev-charging"><PlugZap/><b>EV charging</b><span>Ports, time and cost</span><ArrowUpRight/></Link>
-    <Link href="/services/car-wash"><Waves/><b>Car wash booking</b><span>Services and pricing</span><ArrowUpRight/></Link>
-    <Link href="/contact"><Receipt/><b>Help & enquiries</b><span>Contact the service team</span><ArrowUpRight/></Link>
-   </div>
-   <div className="customer-activity">
-    <div className="customer-activity-head"><div><span className="section-kicker">02 / YOUR ACTIVITY</span><h3>Requests & service history</h3></div><div className="customer-tabs">{["All activity","Property enquiry","EV charging","Car wash"].map(x=><button key={x} className={tab===x?"active":""} onClick={()=>setTab(x)}>{x}</button>)}</div></div>
-    <div className="customer-activity-list">{rows.map(x=><article key={x.id}><div className="customer-activity-icon"><x.icon/></div><div className="customer-activity-main"><b>{x.title}</b><span>{x.kind} · {x.id}</span></div><div className="customer-activity-state"><b>{x.state}</b><small>{x.date}</small></div><ArrowUpRight size={16}/></article>)}</div>
-    <p className="customer-disclaimer"><ShieldCheck size={15}/> Preview only. Real bookings, signed rental agreements, charging history, invoices and payment receipts will be available after secure customer accounts and service integrations are implemented.</p>
-   </div>
-  </section>
-  <section className="customer-help"><span className="section-kicker">03 / NEED ASSISTANCE?</span><h2>We’ll help you<br/><em>move forward.</em></h2><p>Questions about a property, a charging station or a vehicle-care service?</p><Link className="public-btn-primary" href="/contact">Contact HARAMBEE PROPERTIES <ArrowRight size={15}/></Link></section>
  </PageShell>;
 }
