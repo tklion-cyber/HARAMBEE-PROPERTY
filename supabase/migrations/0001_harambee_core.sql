@@ -405,3 +405,30 @@ end; $$;
 drop trigger if exists guard_receipt_verification on public.payment_receipts;
 create trigger guard_receipt_verification before update on public.payment_receipts
 for each row execute procedure public.guard_receipt_verification();
+
+
+-- Applicants and receipt submitters can only act on records they own.
+drop policy if exists "applicant create own application" on public.rental_applications;
+create policy "applicant create own application" on public.rental_applications for insert to authenticated
+with check (
+ applicant_id = auth.uid() and status = 'submitted'
+ and exists(select 1 from public.properties p where p.id=property_id and p.is_published=true and p.status='available')
+);
+drop policy if exists "payer submit receipt" on public.payment_receipts;
+create policy "payer submit receipt" on public.payment_receipts for insert to authenticated
+with check (
+ submitted_by = auth.uid() and status = 'under_verification' and verified_by is null
+ and exists(select 1 from public.payment_obligations o where o.id=obligation_id and o.payer_id=auth.uid())
+);
+drop policy if exists "customer create own service booking" on public.service_bookings;
+create policy "customer create own service booking" on public.service_bookings for insert to authenticated
+with check (
+ customer_id=auth.uid() and status='requested'
+ and exists(select 1 from public.service_locations l where l.id=location_id and l.is_active=true and l.service_type=service_type)
+);
+drop policy if exists "authenticated create maintenance request" on public.maintenance_requests;
+create policy "authenticated create maintenance request" on public.maintenance_requests for insert to authenticated
+with check (
+ (requester_id=auth.uid() and exists(select 1 from public.leases l where l.property_id=maintenance_requests.property_id and l.tenant_id=auth.uid() and l.status='active'))
+ or (public.has_any_role(array['super_admin','property_director','maintenance_officer']::public.app_role[]) and exists(select 1 from public.properties p where p.id=property_id and public.can_access_campus(p.campus_id)))
+);
