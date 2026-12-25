@@ -112,9 +112,10 @@ export default function HomePage() {
       if (!campus) { setNotice("No matching approved campus is configured. Ask the university administrator to add the campus before registering property."); return; }
       const record = { campus_id: campus.id, title: form.name, property_type: form.type, purpose: form.listing.toLowerCase(), city: form.location, rent_amount: form.listing === "Rent" ? Number(form.rent) : null, sale_amount: form.listing === "Sale" ? Number(form.salePrice) : null, created_by: user.id };
       const result = editingId
-        ? await supabase.from("properties").update(record).eq("asset_code", editingId)
-        : await supabase.from("properties").insert({ ...record, asset_code: "HP-" + Date.now().toString(36).toUpperCase(), status: "draft", is_published: false });
+        ? await supabase.from("properties").update(record).eq("asset_code", editingId).select("id").maybeSingle()
+        : await supabase.from("properties").insert({ ...record, asset_code: "HP-" + Date.now().toString(36).toUpperCase(), status: "draft", is_published: false }).select("id").single();
       if (result.error) { setNotice("Property could not be saved: " + result.error.message); return; }
+      if (!result.data) { setNotice("No property record was changed. Check your campus permissions and selected property."); return; }
       const { data: rows, error: reloadError } = await supabase.from("properties").select("id,asset_code,title,property_type,status,city,public_location,rent_amount,sale_amount,purpose,campuses(name)").order("created_at", {ascending:false});
       if (reloadError) { setNotice("Saved, but the property list could not refresh."); return; }
       setProperties((rows || []).map((row:any) => ({ id:row.asset_code,recordId:row.id,name:row.title,branch:row.campuses?.name||"Unassigned campus",type:row.property_type,status:row.status==="occupied"?"Rented":row.status==="under_maintenance"?"Under maintenance":row.status==="draft"?"Draft":"Available",location:row.city||row.public_location||"—",rent:Number(row.rent_amount||0),tenant:"—",listing:row.purpose==="sale"?"Sale":"Rent",salePrice:Number(row.sale_amount||0),photos:[] })));
