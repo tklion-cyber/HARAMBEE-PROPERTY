@@ -42,3 +42,21 @@ This repository currently contains frontend prototypes and illustrative sample d
 ## Institutional setup required before production
 
 Obtain approval for official logos and brand use, campus and property registers, rental and sales policies, staff roles, privacy and records-retention rules, hosting and backups, legal templates, finance reconciliation and any payment provider. Never enter live tenant, buyer, identity or financial data into the demo.
+
+
+## Public website pages
+
+The public website now uses a shared header, footer, page shell and reusable service cards.
+
+- `/` — Minimal company homepage and platform highlights.
+- `/services` — Service overview.
+- `/services/rentals` — Multi-purpose rental spaces: retail, residential, offices and mixed-use.
+- `/services/property-management` — Property records, agreements, payment oversight and maintenance.
+- `/services/ev-charging` — EV charging location information.
+- `/services/car-wash` — Car-wash location and service information.
+- `/properties` — Property category directory.
+- `/about` — Platform purpose and approach.
+- `/contact` — Enquiry routing.
+- `/workspace` — Staff operations prototype.
+
+The public pages intentionally do not invent contact details, active locations, prices, availability or live property records. EV charging and car-wash locations, live charger status, booking/payment integrations and property listings require verified operational data before publication. The contact page routes visitors by enquiry type until official contact channels are confirmed.
