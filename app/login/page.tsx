@@ -115,6 +115,10 @@ export default function LoginPage() {
           <button type="button" className={"login-role "+(role==="customer"?"active":"")} onClick={()=>{setRole("customer");setMode("signin");setError("");}}><Building2 size={20}/><b>Customer</b><span>Properties, rent due dates, agreements, invoices and service bookings.</span></button>
           <button type="button" className={"login-role "+(role==="employee"?"active":"")} onClick={()=>{setRole("employee");setMode("signin");setError("");}}><BriefcaseBusiness size={20}/><b>Employee</b><span>Property operations, finance, payments, services and reports.</span></button>
         </div>
+        <div className="login-role-grid" aria-label="Explore demonstration">
+          <button type="button" className="login-role" onClick={()=>router.push("/properties")}><Building2 size={20}/><b>Explore Client Demo</b><span>Enter the public customer experience — no account or password needed.</span></button>
+          <button type="button" className="login-role" onClick={()=>router.push("/workspace?demo=employee")}><BriefcaseBusiness size={20}/><b>Explore Employee Demo</b><span>Open the staff workspace with illustrative sample records — no sign-in needed.</span></button>
+        </div>
         <form className="login-form" onSubmit={submit}>
           {mode==="signup" && role==="customer" && <label>Full name<input required autoComplete="name" value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/></label>}
           <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
