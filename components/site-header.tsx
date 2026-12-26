@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu, UserRound, BriefcaseBusiness } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -20,10 +20,10 @@ export function SiteHeader() {
       {links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
     </nav>
     <div className="public-header-actions">
-      <Link className="public-staff-link" href="/login">Sign in <ArrowUpRight size={14}/></Link>
+      <Link className="public-staff-link" href="/customer?demo=client"><UserRound size={14}/> Client demo</Link><Link className="public-staff-link" href="/workspace?demo=employee"><BriefcaseBusiness size={14}/> Employee demo</Link><Link className="public-staff-link" href="/login">Sign in <ArrowUpRight size={14}/></Link>
       <details className="public-mobile-menu">
         <summary aria-label="Open navigation"><Menu size={20}/></summary>
-        <div>{links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}<Link href="/login">Sign in</Link></div>
+        <div>{links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}<Link href="/customer?demo=client">Client demo</Link><Link href="/workspace?demo=employee">Employee demo</Link><Link href="/login">Sign in</Link></div>
       </details>
     </div>
   </header>;
