@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Building2, Home, MapPin, Store, LoaderCircle } from "lucide-react";
+import { ArrowRight, Building2, Home, MapPin, Store, LoaderCircle, ShieldCheck } from "lucide-react";
 import { PageShell } from "../../components/page-shell";
 import { getSupabaseClient } from "../../lib/supabase/client";
 
