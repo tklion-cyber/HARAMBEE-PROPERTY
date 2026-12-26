@@ -1,0 +1,103 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { BatteryCharging, Calculator, Clock3, Droplets, Info, Zap } from "lucide-react";
+
+const vehiclePresets = [
+  {name:"BYD Yuan Plus 430 km",battery:49.92,dc:70,ac:7,connector:"Confirm exact vehicle inlet and market specification"},
+  {name:"BYD Yuan Plus 510 km",battery:60.48,dc:80,ac:7,connector:"Confirm exact vehicle inlet and market specification"},
+  {name:"BYD Dolphin / compact EV (illustrative)",battery:45,dc:60,ac:7,connector:"Use the vehicle's actual VIN/market specification"},
+  {name:"Mid-size EV (illustrative)",battery:60,dc:100,ac:11,connector:"Use the vehicle's actual VIN/market specification"},
+  {name:"Large electric SUV (illustrative)",battery:80,dc:150,ac:11,connector:"Use the vehicle's actual VIN/market specification"},
+  {name:"Enter my own battery details",battery:60,dc:100,ac:11,connector:"Enter verified vehicle-manufacturer specifications"}
+];
+const tariffRates = {offpeak:14.85,standard:16.57,peak:18.28};
+
+export function EvChargingEstimator(){
+ const [model,setModel]=useState(vehiclePresets[0].name);
+ const preset=vehiclePresets.find(v=>v.name===model)||vehiclePresets[0];
+ const [capacity,setCapacity]=useState(String(preset.battery));
+ const [vehicleLimit,setVehicleLimit]=useState(String(preset.dc));
+ const [start,setStart]=useState("20");
+ const [target,setTarget]=useState("80");
+ const [charger,setCharger]=useState("120");
+ const [efficiency,setEfficiency]=useState("90");
+ const [tariff,setTariff]=useState<keyof typeof tariffRates>("offpeak");
+ const [queue,setQueue]=useState("0");
+ const [parallel,setParallel]=useState("2");
+ const [average,setAverage]=useState("35");
+ const [siteLimit,setSiteLimit]=useState("120");
+ const result=useMemo(()=>{
+  const cap=Math.max(1,Number(capacity)||1),from=Math.min(99,Math.max(0,Number(start)||0)),to=Math.min(100,Math.max(from,Number(target)||from));
+  const needed=cap*(to-from)/100,eff=Math.min(100,Math.max(50,Number(efficiency)||90))/100;
+  const power=Math.max(.1,Math.min(Number(charger)||1,Number(vehicleLimit)||1,Number(siteLimit)||1));
+  const grid=needed/eff,rate=tariffRates[tariff],hours=grid/power;
+  const taper=to>80?1+((to-80)/20)*.25:1;
+  const minutes=hours*60*taper;
+  const ahead=Math.max(0,Number(queue)||0),servers=Math.max(1,Number(parallel)||1),service=Math.max(1,Number(average)||1);
+  const wait=Math.ceil(ahead/servers)*service;
+  return {needed,grid,power,cost:grid*rate,minutes,wait,total:wait+minutes};
+ },[capacity,start,target,efficiency,charger,vehicleLimit,siteLimit,tariff,queue,parallel,average]);
+ const chooseModel=(value:string)=>{setModel(value);const v=vehiclePresets.find(x=>x.name===value);if(v){setCapacity(String(v.battery));setVehicleLimit(String(v.dc));}};
+ return <section className="decision-tool ev-calculator">
+  <div className="decision-tool-heading"><span className="section-kicker">INTERACTIVE TOOL / 01</span><h2>How much will your<br/><em>next charge cost?</em></h2><p>Estimate battery energy, grid energy, charging duration and session cost. Change the inputs to match your vehicle and the charger you plan to use.</p></div>
+  <div className="decision-tool-grid">
+   <div className="decision-tool-inputs">
+    <label>Vehicle model<select value={model} onChange={e=>chooseModel(e.target.value)}>{vehiclePresets.map(v=><option key={v.name}>{v.name}</option>)}</select></label>
+    <div className="decision-two-inputs"><label>Usable battery capacity (kWh)<input type="number" min="1" max="250" step=".1" value={capacity} onChange={e=>setCapacity(e.target.value)}/></label><label>Vehicle max DC rate (kW)<input type="number" min="1" max="500" value={vehicleLimit} onChange={e=>setVehicleLimit(e.target.value)}/></label></div>
+    <div className="decision-two-inputs"><label>Starting battery (%)<input type="number" min="0" max="99" value={start} onChange={e=>setStart(e.target.value)}/></label><label>Target battery (%)<input type="number" min="1" max="100" value={target} onChange={e=>setTarget(e.target.value)}/></label></div>
+    <div className="decision-two-inputs"><label>Charger power (kW)<select value={charger} onChange={e=>setCharger(e.target.value)}><option value="7">7 kW AC</option><option value="11">11 kW AC</option><option value="22">22 kW AC</option><option value="30">30 kW DC</option><option value="60">60 kW DC</option><option value="80">80 kW DC</option><option value="120">120 kW DC</option><option value="180">180 kW DC</option></select></label><label>Site power available (kW)<input type="number" min="1" value={siteLimit} onChange={e=>setSiteLimit(e.target.value)}/></label></div>
+    <div className="decision-two-inputs"><label>Charging efficiency (%)<input type="number" min="50" max="100" value={efficiency} onChange={e=>setEfficiency(e.target.value)}/></label><label>Tariff period<select value={tariff} onChange={e=>setTariff(e.target.value as keyof typeof tariffRates)}><option value="offpeak">Off-peak · 14.85 ETB/kWh</option><option value="standard">Standard · 16.57 ETB/kWh</option><option value="peak">Peak · 18.28 ETB/kWh</option></select></label></div>
+   </div>
+   <div className="decision-tool-results">
+    <div className="decision-result-main"><span>ESTIMATED SESSION COST</span><strong>ETB {result.cost.toLocaleString("en-ET",{maximumFractionDigits:0})}</strong><small>At {tariffRates[tariff].toFixed(2)} ETB per grid kWh · before any separate service fee/tax</small></div>
+    <div className="decision-result-grid"><article><BatteryCharging/><span>Energy stored</span><b>{result.needed.toFixed(1)} kWh</b></article><article><Zap/><span>Energy billed</span><b>{result.grid.toFixed(1)} kWh</b></article><article><Clock3/><span>Charge time</span><b>{Math.floor(result.minutes/60)}h {Math.round(result.minutes%60)}m</b></article><article><Calculator/><span>Effective power</span><b>{result.power.toFixed(0)} kW</b></article></div>
+    <div className="decision-queue"><h3>When all chargers are occupied</h3><p>Estimate queue delay using the number of compatible vehicles ahead and the number of ports serving that vehicle type.</p><div className="decision-two-inputs"><label>Vehicles ahead<input type="number" min="0" max="30" value={queue} onChange={e=>setQueue(e.target.value)}/></label><label>Compatible ports<input type="number" min="1" max="30" value={parallel} onChange={e=>setParallel(e.target.value)}/></label></div><label>Average session per vehicle (minutes)<input type="number" min="5" max="240" value={average} onChange={e=>setAverage(e.target.value)}/></label><div className="decision-queue-total"><span>Estimated queue wait</span><b>{Math.floor(result.wait/60)}h {Math.round(result.wait%60)}m</b></div><div className="decision-queue-total"><span>Wait + your charging time</span><b>{Math.floor(result.total/60)}h {Math.round(result.total%60)}m</b></div></div>
+   </div>
+  </div>
+  <div className="decision-assumptions"><Info size={16}/><p><b>How this estimate works:</b> energy stored = battery capacity × (target % − start %). Grid energy divides that by assumed efficiency. Charging power is limited by charger, vehicle and site. The model adds a simplified taper allowance above 80%; real charging curves vary by vehicle, temperature, battery condition and station load. Queue estimates are planning estimates—not a live prediction.</p></div>
+  <div className="decision-source-note">Tariff reference used for this calculator: published EEU public EV time-of-use rates. The Harambe operator must confirm whether it adopts these rates or sets its own licensed service tariff before displaying a live quote.</div>
+ </section>;
+}
+
+const washOptions=[
+ {name:"Exterior wash",price:350,minutes:25,water:90,desc:"Pre-rinse, body-safe wash, wheel cleaning, rinse and dry."},
+ {name:"Interior refresh",price:500,minutes:35,water:25,desc:"Vacuum, mats, dashboard, touch surfaces and interior glass."},
+ {name:"Full wash",price:750,minutes:50,water:120,desc:"Exterior wash plus interior vacuum and wipe-down."},
+ {name:"Premium detailing",price:2200,minutes:120,water:180,desc:"Detailed cleaning with a vehicle-condition check and agreed finish treatment."},
+ {name:"Fleet wash",price:650,minutes:40,water:110,desc:"Scheduled fleet clean; final quote depends on volume and service-level agreement."}
+];
+export function CarWashEstimator(){
+ const [vehicle,setVehicle]=useState("Sedan / hatchback");
+ const [service,setService]=useState("Full wash");
+ const [addon,setAddon]=useState<string[]>([]);
+ const [soil,setSoil]=useState("Normal");
+ const [waterSaving,setWaterSaving]=useState(true);
+ const option=washOptions.find(x=>x.name===service)||washOptions[2];
+ const sizeFactor=vehicle==="SUV / 4x4"?1.2:vehicle==="Pickup / van"?1.35:vehicle==="Large SUV / minibus"?1.55:1;
+ const soilFactor=soil==="Heavy mud / sand"?1.25:soil==="Pet hair / heavy interior soil"?1.3:1;
+ const extras=[{name:"Tyre dressing",price:120,minutes:8},{name:"Upholstery spot treatment",price:250,minutes:20},{name:"Engine-bay wipe (no pressure wash)",price:180,minutes:12},{name:"Odour treatment",price:220,minutes:15}];
+ const total=option.price*sizeFactor+extras.filter(x=>addon.includes(x.name)).reduce((s,x)=>s+x.price,0);
+ const minutes=option.minutes*soilFactor+extras.filter(x=>addon.includes(x.name)).reduce((s,x)=>s+x.minutes,0);
+ const water=option.water*sizeFactor*(waterSaving?.7:1);
+ return <section className="decision-tool wash-calculator">
+  <div className="decision-tool-heading"><span className="section-kicker">INTERACTIVE TOOL / 02</span><h2>Build your wash<br/><em>and estimate the cost.</em></h2><p>Select vehicle size, package and add-ons. The estimate updates immediately and separates service time from the queue.</p></div>
+  <div className="decision-tool-grid">
+   <div className="decision-tool-inputs">
+    <label>Vehicle category<select value={vehicle} onChange={e=>setVehicle(e.target.value)}><option>Sedan / hatchback</option><option>SUV / 4x4</option><option>Pickup / van</option><option>Large SUV / minibus</option></select></label>
+    <label>Wash package<select value={service} onChange={e=>setService(e.target.value)}>{washOptions.map(x=><option key={x.name}>{x.name}</option>)}</select></label>
+    <div className="wash-option-summary"><b>{option.name}</b><p>{option.desc}</p><span>{option.minutes} min base time · {option.water} L base water planning allowance</span></div>
+    <label>Vehicle condition<select value={soil} onChange={e=>setSoil(e.target.value)}><option>Normal</option><option>Heavy mud / sand</option><option>Pet hair / heavy interior soil</option></select></label>
+    <div className="decision-addon-list"><b>Optional add-ons</b>{extras.map(x=><label key={x.name}><input type="checkbox" checked={addon.includes(x.name)} onChange={e=>setAddon(old=>e.target.checked?[...old,x.name]:old.filter(y=>y!==x.name))}/><span>{x.name}</span><strong>+ETB {x.price}</strong></label>)}</div>
+    <label className="decision-toggle"><input type="checkbox" checked={waterSaving} onChange={e=>setWaterSaving(e.target.checked)}/> Apply water-saving workflow assumption (30% less water; planning estimate)</label>
+   </div>
+   <div className="decision-tool-results">
+    <div className="decision-result-main"><span>ILLUSTRATIVE SERVICE ESTIMATE</span><strong>ETB {Math.round(total).toLocaleString("en-US")}</strong><small>Sample planning price only · not an approved Harambe tariff</small></div>
+    <div className="decision-result-grid"><article><Clock3/><span>Service duration</span><b>{Math.round(minutes)} min</b></article><article><Droplets/><span>Water estimate</span><b>{Math.round(water)} L</b></article><article><CarWashIcon/><span>Vehicle category</span><b>{vehicle}</b></article><article><Calculator/><span>Package</span><b>{service}</b></article></div>
+    <div className="decision-queue"><h3>What affects the final quote?</h3><p>Vehicle dimensions, condition, stain removal, fabric type, requested add-ons, staff availability and water-reuse equipment can change the final price and turnaround.</p><ul><li>Confirm all add-ons and the total before the job begins.</li><li>Record existing damage and customer instructions at check-in.</li><li>Ask before using a chemical or treatment on sensitive trim, leather or electronics.</li></ul></div>
+   </div>
+  </div>
+  <div className="decision-assumptions"><Info size={16}/><p>Prices and package timings in this estimator are editable planning examples, not confirmed university rates. Water use varies widely by wash method; published hand-wash estimates range broadly (roughly 50–500 L per wash). Site-specific measurement is needed before publishing actual consumption.</p></div>
+ </section>;
+}
+function CarWashIcon(){return <Droplets/>}
