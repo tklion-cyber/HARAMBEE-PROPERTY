@@ -29,4 +29,27 @@ export const catalog: Record<string,{title:string;intro:string;items:CatalogItem
  ]}
 };
 export const categorySlugs=Object.keys(catalog);
-export function findCatalogItem(category:string,slug:string){return catalog[category]?.items.find(item=>item.slug===slug);}
+export function findCatalogItem(category:string,slug:string){
+ const item=catalog[category]?.items.find(item=>item.slug===slug);
+ if(!item)return undefined;
+ const propertyCategories=["residential","commercial","offices","shops","land"];
+ if(!propertyCategories.includes(category))return item;
+ const common=[
+  {label:"Floor / level",value:"Confirm from approved floor plan and viewing"},
+  {label:"Furnishing & inventory",value:"Written inventory to be confirmed before handover"},
+  {label:"Parking",value:"Allocated bays, visitor parking and fees to be confirmed"},
+  {label:"Utilities",value:"Water, electricity, waste and common-area billing to be itemised"},
+  {label:"Water supply",value:"Source, storage, reliability and responsibility to be verified"},
+  {label:"Power backup",value:"Backup supply and outage arrangements to be confirmed"},
+  {label:"Internet",value:"Provider coverage, installation and recurring costs to be confirmed"},
+  {label:"Security",value:"Entry control, guards, lighting and emergency procedures to be inspected"},
+  {label:"Accessibility",value:"Steps, ramps, lifts, door widths and accessible facilities to be checked"},
+  {label:"Deposit",value:"Amount, holding arrangements, deductions and refund timeline must be in signed terms"},
+  {label:"Service / common-area charge",value:"State amount, billing frequency, inclusions and adjustment rules"},
+  {label:"Lease duration",value:"Minimum term, start date, renewal and notice period to be confirmed"},
+  {label:"Repairs & maintenance",value:"Responsibility split, reporting channel and response expectations to be written"},
+  {label:"Handover record",value:"Signed condition report, photos, meter readings, keys and inventory"}
+ ];
+ const land=[{label:"Survey & boundaries",value:"Obtain current survey plan and confirm physical boundary markers"},{label:"Permitted land use",value:"Verify zoning, planning restrictions and authorised development use"},{label:"Title & encumbrances",value:"Legal office to verify registration, rights, restrictions and any encumbrance"},{label:"Access & utilities",value:"Confirm legal road access, water, power, drainage and connection costs"}];
+ return {...item,details:[...item.details,...common,...(category==="land"?land:[])]};
+}
