@@ -18,10 +18,17 @@ export default function CustomerPortal(){
  const [leases,setLeases]=useState<Lease[]>([]);
  const [payments,setPayments]=useState<Obligation[]>([]);
  const [email,setEmail]=useState("");
+ const [isDemo,setIsDemo]=useState(false);
 
  useEffect(()=>{
   let active=true;
   const load=async()=>{
+   if(new URLSearchParams(window.location.search).get("demo")==="client"){
+    setIsDemo(true);setName("Demo Customer");setEmail("Sample account · no sign-in required");
+    setLeases([{id:"demo-lease-1",agreement_code:"DEMO-LEASE-024",status:"active",start_date:"2026-09-01",end_date:"2027-08-31",rent_amount:18500,currency:"ETB"}]);
+    setPayments([{id:"demo-payment-1",charge_type:"monthly_rent",description:"September rental payment",amount_due:18500,amount_received:18500,currency:"ETB",due_date:"2026-09-05",status:"paid"},{id:"demo-payment-2",charge_type:"monthly_rent",description:"October rental payment",amount_due:18500,amount_received:7500,currency:"ETB",due_date:"2026-10-05",status:"partially_paid"}]);
+    setLoading(false);return;
+   }
    const supabase=getSupabaseClient();
    if(!supabase){if(active){setError("Customer accounts are not configured yet. The university administrator must connect Supabase before personal records can be displayed.");setLoading(false);}return;}
    const {data:{user}}=await supabase.auth.getUser();
@@ -47,7 +54,7 @@ export default function CustomerPortal(){
  const money=(amount:number,currency:string)=>new Intl.NumberFormat("en-ET",{style:"currency",currency:currency||"ETB",maximumFractionDigits:2}).format(Number(amount||0));
  return <PageShell>
   <section className="customer-content section-wrap customer-live-account">
-   <div className="customer-welcome"><div><span className="section-kicker">HARAMBEE PROPERTY / CUSTOMER PORTAL</span><h1>Your account.<br/><em>Your records.</em></h1><p>{email ? "Signed in as " + email : "Your personal property and service information."}</p></div><div className="customer-status"><span className="demo-flag">SECURE ACCOUNT</span><b>Welcome, {name}</b><button type="button" className="account-action" onClick={signOut}><LogOut size={14}/> Sign out</button></div></div>
+   <div className="customer-welcome"><div><span className="section-kicker">HARAMBEE PROPERTY / CUSTOMER PORTAL</span><h1>Your account.<br/><em>Your records.</em></h1><p>{email ? "Signed in as " + email : "Your personal property and service information."}</p></div><div className="customer-status">{isDemo?<span className="demo-flag">CLIENT DEMO · SAMPLE DATA</span>:<span className="demo-flag">SECURE ACCOUNT</span>}<b>Welcome, {name}</b>{isDemo?<Link className="account-action" href="/properties">Browse properties <ArrowRight size={13}/></Link>:<button type="button" className="account-action" onClick={signOut}><LogOut size={14}/> Sign out</button>}</div></div>
    {loading&&<div className="customer-account-card"><p>Loading your account securely…</p></div>}
    {error&&<div className="customer-account-card" role="alert"><h3>Account connection</h3><p>{error}</p><Link className="account-action" href="/contact">Contact support <ArrowRight size={13}/></Link></div>}
    {!loading&&!error&&<>
@@ -59,7 +66,7 @@ export default function CustomerPortal(){
      <div className="customer-activity-head"><div><span className="section-kicker">02 / PAYMENT SCHEDULE</span><h2>Your payment obligations</h2></div></div>
      {payments.length?payments.map(payment=><article className="customer-live-row" key={payment.id}><Receipt/><div><b>{payment.description||payment.charge_type.replaceAll("_"," ")}</b><span>Due {payment.due_date} · {payment.status.replaceAll("_"," ")}</span></div><strong>{money(payment.amount_due-payment.amount_received,payment.currency)} outstanding</strong><span className="demo-flag">{payment.status.replaceAll("_"," ")}</span></article>):<div className="customer-empty"><CalendarDays/><b>No payment schedule available</b><p>Verified payment obligations linked to your account will be shown here.</p></div>}
     </div>
-    <p className="customer-disclaimer"><ShieldCheck size={15}/> Your account displays only records linked to your signed-in profile. If something looks incorrect, contact the university property or finance office.</p>
+    <p className="customer-disclaimer"><ShieldCheck size={15}/> {isDemo?"Demonstration only: these records are fictional examples and no real payment or account action is performed.":"Your account displays only records linked to your signed-in profile. If something looks incorrect, contact the university property or finance office."}</p>
    </>}
   </section>
  </PageShell>;
