@@ -111,7 +111,8 @@ export function CarWashEstimator(){
 `}</style>
  </section>;
 }
-function CarWashIcon(){return <Droplets/>}\nfunction SparklesIcon(){return <Calculator/>}
+function CarWashIcon(){return <Droplets/>}
+function SparklesIcon(){return <Calculator/>}
 
 const demoPorts=[
  {id:"B01",site:"Bishoftu · Central hub",kind:"DC fast",power:120,connector:"CCS2",status:"Available",remaining:0},
