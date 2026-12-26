@@ -75,7 +75,7 @@ export default function CustomerPortal(){
         <article><span>LEASE STATUS</span><b>Active</b><small>Ends 31 August 2027</small></article>
       </div>
       <article className="customer-demo-property">
-        <img src="https://cdn.chbl.1-3.link/renting_photos/66f291c49896c322828436.jpg?x-oss-process=style%2Fgallery" alt="Illustrative modern apartment interior" loading="lazy"/>
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Illustrative modern apartment interior" loading="lazy"/>
         <div><span className="section-kicker">YOUR CURRENT PROPERTY · DEMO</span><h3>Garden-view city apartment</h3><p><Building2 size={14}/> Residential · Bishoftu · University district</p><div className="customer-property-tags"><span>2 bedrooms</span><span>2 bathrooms</span><span>112 m²</span><span>Balcony</span></div><small>Property reference HP-RES-021 · Illustrative photo, not a verified university property.</small><Link href="/properties">Explore other spaces <ArrowRight size={14}/></Link></div>
       </article>
       <div className="customer-demo-detail-grid">
