@@ -26,7 +26,7 @@ export default function CustomerPortal(){
    if(new URLSearchParams(window.location.search).get("demo")==="client"){
     setIsDemo(true);setName("Demo Customer");setEmail("Sample account · no sign-in required");
     setLeases([{id:"demo-lease-1",agreement_code:"DEMO-LEASE-024",status:"active",start_date:"2026-09-01",end_date:"2027-08-31",rent_amount:18500,currency:"ETB"}]);
-    setPayments([{id:"demo-payment-1",charge_type:"monthly_rent",description:"September rental payment",amount_due:18500,amount_received:18500,currency:"ETB",due_date:"2026-09-05",status:"paid"},{id:"demo-payment-2",charge_type:"monthly_rent",description:"October rental payment",amount_due:18500,amount_received:7500,currency:"ETB",due_date:"2026-10-05",status:"partially_paid"}]);
+    setPayments([{id:"demo-payment-1",charge_type:"monthly_rent",description:"September 2026 rental payment",amount_due:18500,amount_received:18500,currency:"ETB",due_date:"2026-09-05",status:"paid"},{id:"demo-payment-2",charge_type:"monthly_rent",description:"October 2026 rental payment",amount_due:18500,amount_received:7500,currency:"ETB",due_date:"2026-10-05",status:"partially_paid"},{id:"demo-payment-3",charge_type:"monthly_rent",description:"November 2026 rental payment",amount_due:18500,amount_received:0,currency:"ETB",due_date:"2026-11-05",status:"overdue"}]);
     setLoading(false);return;
    }
    const supabase=getSupabaseClient();
@@ -66,6 +66,25 @@ export default function CustomerPortal(){
      <div className="customer-activity-head"><div><span className="section-kicker">02 / PAYMENT SCHEDULE</span><h2>Your payment obligations</h2></div></div>
      {payments.length?payments.map(payment=><article className="customer-live-row" key={payment.id}><Receipt/><div><b>{payment.description||payment.charge_type.replaceAll("_"," ")}</b><span>Due {payment.due_date} · {payment.status.replaceAll("_"," ")}</span></div><strong>{money(payment.amount_due-payment.amount_received,payment.currency)} outstanding</strong><span className="demo-flag">{payment.status.replaceAll("_"," ")}</span></article>):<div className="customer-empty"><CalendarDays/><b>No payment schedule available</b><p>Verified payment obligations linked to your account will be shown here.</p></div>}
     </div>
+    {isDemo&&<section className="customer-demo-overview">
+      <div className="customer-demo-heading"><div><span className="section-kicker">YOUR RENTAL OVERVIEW</span><h2>Everything about<br/><em>your current stay.</em></h2></div><p>A single view of your property, agreement, payment progress and support requests.</p></div>
+      <div className="customer-demo-stats">
+        <article><span>MONTHLY RENT</span><b>ETB 18,500</b><small>Due on the 5th of each month</small></article>
+        <article><span>TOTAL PAID</span><b>ETB 26,000</b><small>Across the sample account period</small></article>
+        <article><span>OUTSTANDING</span><b>ETB 29,000</b><small>Illustrative balance from sample records</small></article>
+        <article><span>LEASE STATUS</span><b>Active</b><small>Ends 31 August 2027</small></article>
+      </div>
+      <article className="customer-demo-property">
+        <img src="https://cdn.chbl.1-3.link/renting_photos/66f291c49896c322828436.jpg?x-oss-process=style%2Fgallery" alt="Illustrative modern apartment interior" loading="lazy"/>
+        <div><span className="section-kicker">YOUR CURRENT PROPERTY · DEMO</span><h3>Garden-view city apartment</h3><p><Building2 size={14}/> Residential · Bishoftu · University district</p><div className="customer-property-tags"><span>2 bedrooms</span><span>2 bathrooms</span><span>112 m²</span><span>Balcony</span></div><small>Property reference HP-RES-021 · Illustrative photo, not a verified university property.</small><Link href="/properties">Explore other spaces <ArrowRight size={14}/></Link></div>
+      </article>
+      <div className="customer-demo-detail-grid">
+        <article><span className="section-kicker">AGREEMENT DETAILS</span><h3>DEMO-LEASE-024</h3><dl><div><dt>Lease period</dt><dd>01 Sep 2026 – 31 Aug 2027</dd></div><div><dt>Payment frequency</dt><dd>Monthly</dd></div><div><dt>Monthly amount</dt><dd>ETB 18,500</dd></div><div><dt>Deposit</dt><dd>ETB 18,500 · sample</dd></div><div><dt>Renewal review</dt><dd>01 Jul 2027</dd></div></dl></article>
+        <article><span className="section-kicker">NEXT IMPORTANT DATES</span><h3>Your rental timeline</h3><div className="customer-timeline"><div><i/><span><b>Next rent review</b><small>05 January 2027 · sample schedule</small></span></div><div><i/><span><b>Agreement review window</b><small>01 July 2027 · 60 days before expiry</small></span></div><div><i/><span><b>Lease end date</b><small>31 August 2027 · renewal subject to approval</small></span></div></div></article>
+        <article><span className="section-kicker">PROPERTY CARE</span><h3>Maintenance & support</h3><p>Use this area to report a repair, ask about building access or follow up on a property issue.</p><div className="customer-demo-request"><b>No open maintenance requests</b><small>When you submit a request, its status, assigned team and updates will appear here.</small></div><Link href="/contact?type=property">Contact property support <ArrowRight size={14}/></Link></article>
+        <article><span className="section-kicker">DOCUMENT CENTRE</span><h3>Your rental documents</h3><div className="customer-document-row"><FileText/><span><b>Rental agreement</b><small>DEMO-LEASE-024 · sample record</small></span><span className="demo-flag">Example</span></div><div className="customer-document-row"><Receipt/><span><b>Payment history</b><small>September – November 2026</small></span><span className="demo-flag">Example</span></div><p className="customer-document-note">Document downloads will be enabled when approved files are securely connected to your account.</p></article>
+      </div>
+    </section>}
     <p className="customer-disclaimer"><ShieldCheck size={15}/> {isDemo?"Demonstration only: these records are fictional examples and no real payment or account action is performed.":"Your account displays only records linked to your signed-in profile. If something looks incorrect, contact the university property or finance office."}</p>
    </>}
   </section>
