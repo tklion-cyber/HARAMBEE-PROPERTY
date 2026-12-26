@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CarFront, CheckCircle2, Clock3, Droplets, MapPin, ShieldCheck, Sparkles, Wrench, SprayCan, ClipboardCheck, Recycle, Users, Camera, CircleDollarSign, Gauge } from "lucide-react";
 import { PageShell } from "../../../components/page-shell";
+import { CarWashEstimator } from "../../../components/service-estimators";
 
 const menu = [
   ["Exterior wash","Pre-rinse, body wash, wheel and tyre cleaning, rinse and exterior finish care.","Indicative 20–30 min","Everyday care"],
