@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Activity, ArrowRight, BatteryCharging, CheckCircle2, CircleDollarSign, Clock3, MapPin, PlugZap, ShieldCheck, Zap, Cable, Gauge, Accessibility, Wrench, ThermometerSun, Receipt, ClipboardCheck } from "lucide-react";
 import { PageShell } from "../../../components/page-shell";
-import { EvChargingEstimator } from "../../../components/service-estimators";
+import { EvChargingEstimator, EvPortBoard } from "../../../components/service-estimators";
 
 const sites = [
-  ["Main Campus Charging Hub","Bishoftu · Main Campus","Proposed primary charging point for visitors and university fleet."],
+  ["Main Campus Charging Hub","Bishoftu · Main Campus","Proposed primary charging point for visitors and business fleet."],
   ["Adama Campus Charge Point","Adama Campus","Proposed campus charging point; final AC/DC equipment is subject to an electrical and demand assessment."],
   ["Bishoftu Staff Parking","Bishoftu · Staff parking","Proposed destination charging for staff and authorised guests."]
 ];
@@ -14,7 +14,7 @@ const journey = [
   "Park in the marked bay, inspect the cable and connector, then connect without forcing the plug.",
   "Start the session using the approved station process and confirm that the charger indicates an active session.",
   "Monitor elapsed time and energy delivered; stop the session before disconnecting the connector.",
-  "Review the session summary, pay through the approved university channel and retain the receipt."
+  "Review the session summary, pay through the approved approved payment channel and retain the receipt."
 ];
 const operating = [
   ["Site & asset register","Record campus, exact location, charger make/model, serial number, rated output, connector, warranty, commissioning date and responsible team."],
@@ -31,12 +31,12 @@ export default function ChargingPage() {
         <span className="eyebrow-line"><i/> MOBILITY / EV CHARGING</span>
         <span className="service-detail-icon"><PlugZap/></span>
         <h1>Power your journey.<br/><em>Charge with confidence.</em></h1>
-        <p>Explore electric-vehicle charging within the HARAMBEE PROPERTY service network. Find campus information, understand charger types, follow a safe charging journey and see how the university can manage sessions, energy, faults and payments in one accountable service.</p>
+        <p>Explore electric-vehicle charging through HARAMBEE PROPERTY. Compare connector types, charging time, energy use, estimated cost and port availability before you arrive.</p>
         <div className="service-detail-actions">
           <Link className="public-btn-primary" href="/contact?service=ev-charging">Enquire about charging <ArrowRight size={15}/></Link>
           <Link className="public-btn-secondary" href="/workspace?demo=employee">Employee operations <Activity size={15}/></Link>
         </div>
-        <small className="service-detail-caption">ONE UNIVERSITY PLATFORM · MULTIPLE CAMPUSES · SHARED SERVICE DIRECTORY</small>
+        <small className="service-detail-caption">INDEPENDENT PLATFORM · MULTIPLE LOCATIONS · EV CHARGING</small>
       </div>
       <div className="ev-hero-art"><div className="ev-orbit ev-orbit-one"/><div className="ev-orbit ev-orbit-two"/><div className="ev-charge-core"><BatteryCharging size={58}/><span>EV</span></div><div className="ev-energy-tag"><Zap size={14}/> ELECTRIC MOBILITY</div></div>
     </section>
@@ -57,7 +57,7 @@ export default function ChargingPage() {
     </section>
 
     <section className="section-wrap service-location-section">
-      <div className="section-intro"><div><span className="section-kicker">03 / LOCATION DIRECTORY</span><h2>Charging across<br/><em>the campus network.</em></h2></div><p>These are proposed directory entries from the project plan. Exact addresses, live port counts, connector specifications, tariffs and operating hours must be confirmed by the university before public launch.</p></div>
+      <div className="section-intro"><div><span className="section-kicker">03 / LOCATION DIRECTORY</span><h2>Charging across<br/><em>the campus network.</em></h2></div><p>These are proposed directory entries from the project plan. Exact addresses, live port counts, connector specifications, tariffs and operating hours must be confirmed by the operator before public launch.</p></div>
       <div className="service-location-grid">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><BatteryCharging/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Information to publish</dt><dd>Address · access · connector · power · tariff · hours</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
     </section>
 
@@ -80,13 +80,16 @@ export default function ChargingPage() {
       </div>
       <p className="catalog-note">Manufacturer specifications are reference figures, not a promise of range or charging time in Ethiopian road, weather or station conditions. Confirm the exact trim and warranty market with the dealer.</p>
     </section>
+    <EvPortBoard/>
+    <EvChargingEstimator/>
+
     <section className="section-wrap service-process-section">
-      <div className="section-intro"><div><span className="section-kicker">04 / DRIVER JOURNEY</span><h2>From arrival<br/><em>to completed charge.</em></h2></div><p>A consistent process helps drivers understand what to expect and gives the university a traceable operational record.</p></div>
+      <div className="section-intro"><div><span className="section-kicker">04 / DRIVER JOURNEY</span><h2>From arrival<br/><em>to completed charge.</em></h2></div><p>A consistent process helps drivers understand what to expect and gives the operator a traceable operational record.</p></div>
       <ol className="service-process-list">{journey.map((s,i)=><li key={s}><span>0{i+1}</span><p>{s}</p><CheckCircle2/></li>)}</ol>
     </section>
 
     <section className="section-wrap service-detail-section">
-      <div className="section-intro"><div><span className="section-kicker">05 / SAFETY & DRIVER GUIDANCE</span><h2>Safety is part<br/><em>of every session.</em></h2></div><p>Charging equipment is electrical infrastructure. Public guidance should be short, visible and consistent with the station manufacturer's instructions and the university's approved safety procedures.</p></div>
+      <div className="section-intro"><div><span className="section-kicker">05 / SAFETY & DRIVER GUIDANCE</span><h2>Safety is part<br/><em>of every session.</em></h2></div><p>Charging equipment is electrical infrastructure. Public guidance should be short, visible and consistent with the station manufacturer's instructions and the operator's approved safety procedures.</p></div>
       <div className="service-feature-grid">
         {[[<ShieldCheck/>,"Before connecting","Use only a compatible, undamaged connector. Check the cable and plug for visible damage; do not use equipment that appears damaged, wet beyond its rated conditions or unsafe."],[<PlugZap/>,"During charging","Keep cables out of pedestrian routes, do not use extension leads or adapters unless explicitly approved by the equipment manufacturer, and never force a locked connector."],[<ThermometerSun/>,"If something is wrong","Stop using the station if there is unusual heat, smell, noise, visible damage, smoke or repeated fault indication. Move away and contact the site operator or emergency services as appropriate."],[<Receipt/>,"When finished","End the session using the approved procedure, wait for the connector to unlock, return the cable to its holder and check that the bay is clear."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
       </div>
