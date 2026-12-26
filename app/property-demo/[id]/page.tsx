@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, CalendarDays, CarFront, MapPin, Ruler, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, Ruler, ShieldCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { PageShell } from "../../../components/page-shell";
 
