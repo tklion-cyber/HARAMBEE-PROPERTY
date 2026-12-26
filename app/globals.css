@@ -1437,3 +1437,7 @@ td{border-color:rgba(255,255,255,.10)!important;color:#D0CEE6!important}
 .property-disclosure-grid h3{margin:0 0 8px;font:700 14px Manrope}
 .property-disclosure-grid p,.property-disclosure-panel>p{font-size:12px;line-height:1.75;color:#687386}
 @media(max-width:600px){.listing-spec-grid,.property-disclosure-grid{grid-template-columns:1fr}.listing-cost-row,.listing-lease-row{display:grid}}
+
+.customer-services-hub{margin:30px 0}.customer-service-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.customer-service-cards article{padding:20px;border:1px solid #e5e9f0;border-radius:14px;background:#fff}.customer-service-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#eef0ff;color:#5145c5;font-size:19px}.customer-service-cards h3{font:700 16px Manrope;margin:14px 0 8px}.customer-service-cards p{font-size:12px;line-height:1.7;color:#707b8d;min-height:60px}.customer-service-cards a{display:inline-flex;align-items:center;gap:7px;color:#4f46b8;font-weight:700;font-size:12px;text-decoration:none}
+.owner-detail-divider{margin:17px 0 8px;padding-top:12px;border-top:1px solid #e8ebf1;color:#7c8494;font-size:9px;font-weight:800;letter-spacing:1px}
+@media(max-width:760px){.customer-service-cards{grid-template-columns:1fr}.customer-service-cards p{min-height:0}}
