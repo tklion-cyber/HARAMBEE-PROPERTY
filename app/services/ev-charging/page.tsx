@@ -61,6 +61,25 @@ export default function ChargingPage() {
       <div className="service-location-grid">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><BatteryCharging/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Information to publish</dt><dd>Address · access · connector · power · tariff · hours</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
     </section>
 
+    <section className="section-wrap service-detail-section">
+      <div className="section-intro"><div><span className="section-kicker">04 / ETHIOPIA PUBLIC CHARGING NETWORK</span><h2>Know the public<br/><em>stations around you.</em></h2></div><p>These are external public-network references, not Harambe-owned chargers. Check the operator's live map and station display before travelling; status, connector fit, power and price can change.</p></div>
+      <div className="service-location-grid">
+        <article className="service-location-card"><div className="service-location-top"><span>PUBLIC NETWORK</span><span className="service-location-icon"><MapPin/></span></div><h3>Bishoftu 1</h3><p>EEU-listed public EV charging station · Bishoftu.</p><span className="service-status-planned">EXTERNAL OPERATOR · VERIFY LIVE STATUS</span></article>
+        <article className="service-location-card"><div className="service-location-top"><span>PUBLIC NETWORK</span><span className="service-location-icon"><MapPin/></span></div><h3>Bishoftu 2</h3><p>Second EEU-listed public charging location in Bishoftu.</p><span className="service-status-planned">EXTERNAL OPERATOR · VERIFY LIVE STATUS</span></article>
+        <article className="service-location-card"><div className="service-location-top"><span>PUBLIC NETWORK</span><span className="service-location-icon"><MapPin/></span></div><h3>Adama</h3><p>EEU public network lists an Adama station. Ethio telecom separately announced a 12-vehicle super-fast site on Welenchiti Street, past Derartu Square.</p><span className="service-status-planned">EXTERNAL OPERATORS · VERIFY CONNECTOR</span></article>
+      </div>
+      <p className="catalog-note"><ShieldCheck/> Official operator maps: <a href="https://www.eeu.gov.et/en/ev-charging" target="_blank" rel="noreferrer">EEU charging station map</a>. For an Adama super-fast option, check <a href="https://www.ethiotelecom.et/ethio-telecom-ev-charging-station-launch-in-adama-city/" target="_blank" rel="noreferrer">Ethio telecom's station announcement</a>. The Harambe app does not currently receive their live port telemetry.</p>
+    </section>
+    <section className="section-wrap service-detail-section">
+      <div className="section-intro"><div><span className="section-kicker">05 / VEHICLE COMPATIBILITY</span><h2>Match the vehicle<br/><em>before you drive.</em></h2></div><p>Battery capacity alone does not establish compatibility. Drivers must confirm the actual market version, inlet/connector, AC onboard-charger limit, DC acceptance rate and charging protocol from the vehicle manual or manufacturer.</p></div>
+      <div className="service-feature-grid">
+        <article><BatteryCharging/><h3>BYD Yuan Plus · 430 km version</h3><p>BYD Ethiopia's published specification lists a 49.92 kWh battery, up to 70 kW DC charging and a stated 30–80% DC session of around 30 minutes under specified room-temperature conditions.</p></article>
+        <article><BatteryCharging/><h3>BYD Yuan Plus · 510 km version</h3><p>BYD Ethiopia's published specification lists a 60.48 kWh battery, up to 80 kW DC charging and a stated 30–80% DC session of around 30 minutes under specified room-temperature conditions.</p></article>
+        <article><PlugZap/><h3>Connector check</h3><p>Do not rely on a model name alone. Different model years and import markets can use different inlets or charging limits. Match the station connector to the car's actual inlet and approved cable.</p></article>
+        <article><Gauge/><h3>Fast charger does not mean constant power</h3><p>A 180 kW dispenser cannot force 180 kW into a car limited to 70 kW. Battery temperature, state of charge, power sharing and the vehicle's charging curve may reduce actual power.</p></article>
+      </div>
+      <p className="catalog-note">Manufacturer specifications are reference figures, not a promise of range or charging time in Ethiopian road, weather or station conditions. Confirm the exact trim and warranty market with the dealer.</p>
+    </section>
     <section className="section-wrap service-process-section">
       <div className="section-intro"><div><span className="section-kicker">04 / DRIVER JOURNEY</span><h2>From arrival<br/><em>to completed charge.</em></h2></div><p>A consistent process helps drivers understand what to expect and gives the university a traceable operational record.</p></div>
       <ol className="service-process-list">{journey.map((s,i)=><li key={s}><span>0{i+1}</span><p>{s}</p><CheckCircle2/></li>)}</ol>
