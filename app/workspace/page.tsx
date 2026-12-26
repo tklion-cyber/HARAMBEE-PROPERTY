@@ -60,6 +60,15 @@ export default function HomePage() {
   useEffect(() => {
     let activeRequest = true;
     const connect = async () => {
+      const isEmployeeDemo = new URLSearchParams(window.location.search).get("demo") === "employee";
+      if (isEmployeeDemo) {
+        if (activeRequest) {
+          setAccountName("Employee Demo");
+          setAccountRole("demo_employee");
+          setAccessState("preview");
+        }
+        return;
+      }
       const supabase = getSupabaseClient();
       if (!supabase) { if (activeRequest) setAccessState("preview"); return; }
       const { data: { user } } = await supabase.auth.getUser();
