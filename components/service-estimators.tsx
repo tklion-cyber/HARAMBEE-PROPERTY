@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BatteryCharging, Calculator, Clock3, Droplets, Info, Zap } from "lucide-react";
+import { BatteryCharging, Calculator, Clock3, Droplets, Info, Zap, PlugZap } from "lucide-react";
 
 const vehiclePresets = [
   {name:"BYD Yuan Plus 430 km",battery:49.92,dc:70,ac:7,connector:"Confirm exact vehicle inlet and market specification"},
@@ -112,3 +112,36 @@ export function CarWashEstimator(){
  </section>;
 }
 function CarWashIcon(){return <Droplets/>}\nfunction SparklesIcon(){return <Calculator/>}
+
+const demoPorts=[
+ {id:"B01",site:"Bishoftu · Central hub",kind:"DC fast",power:120,connector:"CCS2",status:"Available",remaining:0},
+ {id:"B02",site:"Bishoftu · Central hub",kind:"DC fast",power:60,connector:"CCS2",status:"Occupied",remaining:18},
+ {id:"B03",site:"Bishoftu · Central hub",kind:"AC",power:22,connector:"Type 2",status:"Available",remaining:0},
+ {id:"B04",site:"Bishoftu · Central hub",kind:"AC",power:22,connector:"Type 2",status:"Occupied",remaining:32},
+ {id:"A01",site:"Adama · Service point",kind:"DC fast",power:80,connector:"CCS2",status:"Occupied",remaining:12},
+ {id:"A02",site:"Adama · Service point",kind:"DC fast",power:60,connector:"CCS2",status:"Available",remaining:0},
+ {id:"A03",site:"Adama · Service point",kind:"AC",power:22,connector:"Type 2",status:"Occupied",remaining:45},
+ {id:"A04",site:"Adama · Service point",kind:"AC",power:11,connector:"Type 2",status:"Available",remaining:0}
+];
+export function EvPortBoard(){
+ const [filter,setFilter]=useState("All ports");
+ const [ahead,setAhead]=useState("2");
+ const [average,setAverage]=useState("30");
+ const visible=demoPorts.filter(p=>filter==="All ports"||p.status===filter);
+ const available=demoPorts.filter(p=>p.status==="Available").length;
+ const occupied=demoPorts.filter(p=>p.status==="Occupied").length;
+ const compatibleFull=demoPorts.filter(p=>p.status==="Occupied"&&p.kind==="DC fast");
+ const next=compatibleFull.length?Math.min(...compatibleFull.map(p=>p.remaining)):0;
+ const aheadCount=Math.max(0,Number(ahead)||0);
+ const avg=Math.max(5,Number(average)||30);
+ const wait=available>0?0:next+Math.floor(aheadCount/Math.max(1,compatibleFull.length))*avg;
+ return <section className="decision-tool ev-port-board">
+  <div className="decision-tool-heading"><span className="section-kicker">LIVE-STYLE DEMO / PORT DIRECTORY</span><h2>See every port.<br/><em>Know before you arrive.</em></h2><p>Choose a site and check the port reference, connector, rated power and current demonstration status. These are sample states, not live charger readings.</p></div>
+  <div className="ev-port-summary"><article><span>TOTAL PORTS</span><b>{demoPorts.length}</b></article><article><span>AVAILABLE</span><b className="port-open">{available}</b></article><article><span>OCCUPIED</span><b className="port-busy">{occupied}</b></article><article><span>NETWORK</span><b>DEMO DATA</b></article></div>
+  <div className="ev-port-toolbar"><label>Show ports<select value={filter} onChange={e=>setFilter(e.target.value)}><option>All ports</option><option>Available</option><option>Occupied</option></select></label><small>Port status changes only when real charger telemetry is connected.</small></div>
+  <div className="ev-port-grid">{visible.map(p=><article className="ev-port-card" key={p.id}><div><b>{p.id}</b><span className={p.status==="Available"?"port-pill open":"port-pill busy"}>{p.status}</span></div><h3><PlugZap size={17}/>{p.kind} · {p.power} kW</h3><p>{p.site}</p><dl><div><dt>Connector</dt><dd>{p.connector}</dd></div><div><dt>Port status</dt><dd>{p.status}</dd></div><div><dt>{p.status==="Occupied"?"Estimated time left":"Next session"}</dt><dd>{p.status==="Occupied"?p.remaining+" min":"Ready in demo"}</dd></div></dl></article>)}</div>
+  <div className="ev-queue-panel"><div><span className="section-kicker">QUEUE ESTIMATOR</span><h3>What if every compatible port is occupied?</h3><p>For this example, the estimate uses the earliest occupied DC port completion, your position in the queue and an assumed average session length. Actual wait depends on connector compatibility and real session behaviour.</p></div><div className="decision-two-inputs"><label>Vehicles ahead of you<input type="number" min="0" max="30" value={ahead} onChange={e=>setAhead(e.target.value)}/></label><label>Average session length (minutes)<input type="number" min="5" max="240" value={average} onChange={e=>setAverage(e.target.value)}/></label></div><div className="ev-queue-result"><span>Estimated wait for a compatible DC port</span><b>{available>0?"No wait in this demo":Math.floor(wait/60)+"h "+wait%60+"m"}</b></div><small>In the current sample, {occupied} of {demoPorts.length} ports are occupied and {available} are available across the listed sites. Filter by connector and location before travelling.</small></div>
+  <div className="decision-assumptions"><Info size={16}/><p>Port IDs, locations, counts and occupied durations are fictional demonstration data. The production version should read live charger telemetry and calculate queue position using the selected vehicle connector, charger power, session state and reservation rules.</p></div>
+  <style jsx global>{`.ev-port-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.ev-port-summary article{padding:15px;border:1px solid #e2e5ed;border-radius:12px;background:#fff;display:grid;gap:7px}.ev-port-summary span{font-size:9px;letter-spacing:1px;color:#7c8495}.ev-port-summary b{font-size:20px}.ev-port-summary .port-open{color:#16835b}.ev-port-summary .port-busy{color:#b65b42}.ev-port-toolbar{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:16px 0}.ev-port-toolbar label{display:grid;gap:7px;font-size:12px;font-weight:700}.ev-port-toolbar select{padding:10px;border:1px solid #dce2eb;border-radius:9px;background:white}.ev-port-toolbar small,.ev-queue-panel small{font-size:10px;color:#7c8495}.ev-port-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ev-port-card{padding:14px;border:1px solid #e2e5ed;border-radius:13px;background:white}.ev-port-card>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.ev-port-card>div>b{font-size:11px}.port-pill{font-size:9px;padding:5px 7px;border-radius:20px}.port-pill.open{background:#e2f5ec;color:#16835b}.port-pill.busy{background:#fff0e9;color:#b65b42}.ev-port-card h3{display:flex;align-items:center;gap:7px;font-size:13px;margin:15px 0 7px}.ev-port-card p{font-size:10px;color:#7c8495;min-height:26px}.ev-port-card dl{margin:10px 0 0}.ev-port-card dl div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #eef0f4;font-size:10px}.ev-port-card dt{color:#7c8495}.ev-port-card dd{margin:0;font-weight:700;text-align:right}.ev-queue-panel{margin-top:16px;padding:18px;border-radius:14px;background:#eef0fa;display:grid;gap:12px}.ev-queue-panel h3{font-size:17px;margin:7px 0}.ev-queue-panel p{font-size:12px;line-height:1.65;color:#687187}.ev-queue-result{display:flex;justify-content:space-between;gap:12px;padding:14px;background:#fff;border-radius:10px;font-size:12px}.ev-queue-result b{color:#3730a3}.ev-queue-panel>small{line-height:1.6}@media(max-width:760px){.ev-port-summary{grid-template-columns:repeat(2,1fr)}.ev-port-grid{grid-template-columns:repeat(2,1fr)}.ev-port-toolbar{align-items:start;flex-direction:column}}@media(max-width:420px){.ev-port-grid{grid-template-columns:1fr}}`}</style>
+ </section>;
+}
