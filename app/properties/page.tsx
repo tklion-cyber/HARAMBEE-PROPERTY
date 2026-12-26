@@ -31,7 +31,7 @@ export default function PropertiesPage(){
    if(!supabase){if(active){setConnected(false);setListings(demoListings);setLoading(false);}return;}
    const {data,error:queryError}=await supabase.from("public_property_listings").select("*").order("created_at",{ascending:false});
    if(!active)return;
-   setConnected(true);
+   setConnected(Boolean(data?.length) && !queryError);
    if(queryError)setError("Approved listings could not be loaded. Please try again later.");
    else setListings(data?.length?(data as Listing[]):demoListings);
    setLoading(false);
