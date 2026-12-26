@@ -1042,3 +1042,90 @@ td{border-color:#E8EEF1!important;color:#526B7D!important}
 .tracking-kpis b,.sales-stage b{color:#173B5E!important}
 .tracking-note{background:#E8F1F8!important;border-color:#DCE5E9!important;color:#526B7D!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* HARAMBEE PROPERTY — Slate Blue / Alabaster / Cognac visual system */
+:root{
+  --navy:#344B63;
+  --blue:#405B78;
+  --teal:#607F98;
+  --gold:#A66F48;
+  --ink:#263746;
+  --muted:#78838B;
+  --line:#DEDCD5;
+  --bg:#F2F0E8;
+  --white:#FBFAF6;
+  --slate:#405B78;
+  --slate-deep:#2D4156;
+  --slate-soft:#DCE3E7;
+  --alabaster:#F2F0E8;
+  --cognac:#A66F48;
+  --cognac-soft:#F0E2D5;
+}
+html,body{background:var(--alabaster)!important;color:var(--ink)!important}
+body{
+ background-color:#F2F0E8!important;
+ background-image:radial-gradient(ellipse at 12% 8%,rgba(64,91,120,.055),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(166,111,72,.045),transparent 32%),repeating-linear-gradient(0deg,rgba(55,65,72,.012) 0,rgba(55,65,72,.012) 1px,transparent 1px,transparent 4px)!important;
+}
+.sidebar{background:#344B63!important;border-color:#52677A!important;color:#F2F0E8!important}
+.brand-mark{background:#405B78!important;color:#F2F0E8!important;border-color:#71869A!important;box-shadow:0 8px 24px rgba(35,55,73,.2)!important}
+.brand strong,.profile-info strong{color:#FBFAF6!important}
+.brand span,.workspace-label,.nav-label{color:#C3CDD3!important}
+.campus-select,.branch-select{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important;color:#F2F0E8!important}
+.nav-item{color:#D6DEE2!important}
+.nav-item:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+.nav-item.active{background:rgba(220,227,231,.17)!important;color:#fff!important;box-shadow:inset 3px 0 #C18A60!important}
+.nav-item.active:before{background:#C18A60!important}
+.secure-card{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}
+.secure-icon{background:rgba(220,227,231,.16)!important;color:#DCE3E7!important}
+.main-area{background:transparent!important}
+.topbar{background:rgba(251,250,246,.9)!important;border-color:#DEDCD5!important;backdrop-filter:blur(18px)}
+.crumb{color:#87919A!important}.crumb b{color:#405B78!important}
+.top-search{background:#FBFAF6!important;border-color:#DEDCD5!important}
+.top-search input{background:transparent!important;color:#263746!important}
+.icon-button{background:#FBFAF6!important;border-color:#DEDCD5!important;color:#617487!important}
+.welcome-row h1,.stat-value,.panel-heading h3,.placeholder-panel h2{color:#344B63!important}
+.welcome-row p,.stat-note,.panel-heading p{color:#78838B!important}
+.eyebrow{color:#7B8790!important}
+.primary-btn{background:#405B78!important;border-color:#405B78!important;color:#fff!important;box-shadow:0 5px 14px rgba(64,91,120,.18)!important}
+.primary-btn:hover{background:#2D4156!important}
+.outline-btn{background:#FBFAF6!important;border-color:#D7D5CE!important;color:#405B78!important}
+.outline-btn:hover{border-color:#A66F48!important;color:#8A5738!important}
+.stat-card,.panel{background:rgba(251,250,246,.96)!important;border-color:#DEDCD5!important;box-shadow:0 8px 28px rgba(45,65,86,.055)!important}
+.stat-card:hover,.panel:hover{border-color:#C9B6A5!important;box-shadow:0 15px 34px rgba(45,65,86,.09)!important}
+.stat-icon.navy,.stat-icon.teal{background:#E3E9EC!important;color:#405B78!important}
+.stat-icon.gold{background:#F0E2D5!important;color:#965F3D!important}
+.stat-icon.rose{background:#F3E8E2!important;color:#A66F48!important}
+.select-small,.table-tools select,.filter-btn{background:#FBFAF6!important;border-color:#DEDCD5!important;color:#586D7E!important}
+.donut{background:conic-gradient(#405B78 0 40%,#7892A6 40% 80%,#A66F48 80% 100%)!important}
+.donut:after{background:#FBFAF6!important}.donut strong{color:#344B63!important}.donut span{color:#78838B!important}
+.legend>div{color:#78838B!important}.legend b{color:#344B63!important}
+.dot-blue{background:#405B78!important}.dot-green{background:#7892A6!important}.dot-amber{background:#A66F48!important}
+.activity-item{border-color:#E8E4DC!important}.activity-item strong{color:#344B63!important}.activity-item span{color:#87919A!important}
+.amber-bg{background:#F0E2D5!important;color:#965F3D!important}
+.blue-bg,.teal-bg{background:#E3E9EC!important;color:#405B78!important}
+.activity-count,.money-cell{color:#344B63!important}.text-link{color:#405B78!important}
+.property-panel{background:#FBFAF6!important}
+thead{background:#E9ECEB!important}th{color:#78838B!important}
+td{border-color:#EAE6DF!important;color:#61717D!important}
+.property-thumb{background:#E3E9EC!important;color:#405B78!important}
+.property-name strong{color:#344B63!important}.property-name span,.muted-cell{color:#87919A!important}
+.status-pill.green{background:#E4EEE8!important;color:#47775E!important}
+.status-pill.blue{background:#E3E9EC!important;color:#405B78!important}
+.status-pill.amber{background:#F0E2D5!important;color:#965F3D!important}
+.table-footer{border-color:#EAE6DF!important;color:#87919A!important}.table-footer b{color:#344B63!important}.table-footer button{color:#405B78!important}
+.placeholder-panel{background:#FBFAF6!important}.placeholder-panel p{color:#78838B!important}
+.placeholder-icon{background:#E3E9EC!important;color:#405B78!important}
+.roadmap-tags span{background:#E9ECEB!important;color:#586D7E!important}
+.modal-backdrop{background:rgba(37,52,65,.58)!important;backdrop-filter:blur(6px)}
+.modal{background:#FBFAF6!important;border:1px solid #DEDCD5!important;color:#263746!important}
+.modal-head h2{color:#344B63!important}.modal-head p,.modal label{color:#78838B!important}
+.modal input,.modal select{background:#fff!important;border-color:#DEDCD5!important;color:#263746!important}
+.modal-foot{border-color:#EAE6DF!important}
+.demo-flag{color:#8E5B3A!important;background:#F0E2D5!important;border-color:#D9B99F!important}
+.tracking-kpis>div,.sales-stage{background:#F7F5EF!important;border-color:#DEDCD5!important}
+.tracking-kpis b,.sales-stage b{color:#344B63!important}
+.tracking-note{background:#E9ECEB!important;border-color:#DEDCD5!important;color:#586D7E!important}
+.primary-btn,.outline-btn,.stat-card,.panel,.property-thumb,.icon-button,.filter-btn,.select-small{transition:all .24s ease}
+.footer{color:#87919A!important;border-color:#DEDCD5!important}
+.footer-dot{background:#A66F48!important;box-shadow:0 0 10px rgba(166,111,72,.35)!important}
