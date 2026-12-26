@@ -5,7 +5,7 @@ import { EvChargingEstimator, EvPortBoard } from "../../../components/service-es
 
 const sites = [
   ["Bishoftu Central Charging Hub","Bishoftu · Central district","Proposed primary charging point for visitors and business fleet."],
-  ["Adama City Charge Point","Adama · City service area","Proposed campus charging point; final AC/DC equipment is subject to an electrical and demand assessment."],
+  ["Adama City Charge Point","Adama · City service area","Proposed city charging point; final AC/DC equipment is subject to an electrical and demand assessment."],
   ["Bishoftu Business District Charge Point","Bishoftu · Business district","Proposed destination charging for staff and authorised guests."]
 ];
 const journey = [
@@ -17,7 +17,7 @@ const journey = [
   "Review the session summary, pay through the approved approved payment channel and retain the receipt."
 ];
 const operating = [
-  ["Site & asset register","Record campus, exact location, charger make/model, serial number, rated output, connector, warranty, commissioning date and responsible team."],
+  ["Site & asset register","Record city, exact location, charger make/model, serial number, rated output, connector, warranty, commissioning date and responsible team."],
   ["Port availability","Use clear states: Available, Preparing, Charging, Finishing, Reserved, Faulted, Offline and Out of service. Show the last update time."],
   ["Session record","Keep a unique session ID, user or fleet reference, charger/port, start and end time, meter readings, kWh delivered, tariff and final amount."],
   ["Fault & incident handling","Capture fault code, severity, photos, affected port, time reported, assigned technician, isolation status and resolution notes."],
@@ -44,14 +44,14 @@ export default function ChargingPage() {
     <section className="section-wrap service-detail-section">
       <div className="section-intro"><div><span className="section-kicker">01 / SERVICE OVERVIEW</span><h2>Charging made<br/><em>easy to understand.</em></h2></div><p>Drivers need dependable information before arriving; operators need a complete record after every session. The service model connects location guidance, charger status, session records, maintenance and financial controls.</p></div>
       <div className="service-feature-grid">
-        {[[<MapPin/>,"Campus directory","Browse sites by campus and check access guidance, parking arrangements and confirmed operating hours."],[<PlugZap/>,"Charger information","Publish AC or DC type, connector, rated output, cable arrangement and vehicle compatibility."],[<Clock3/>,"Session visibility","Track start/end time, elapsed duration, energy delivered, session status and exceptions."],[<CircleDollarSign/>,"Transparent billing","Display the approved tariff basis, calculated amount, payment status and receipt reference."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
+        {[[<MapPin/>,"Location directory","Browse sites by location and check access guidance, parking arrangements and confirmed operating hours."],[<PlugZap/>,"Charger information","Publish AC or DC type, connector, rated output, cable arrangement and vehicle compatibility."],[<Clock3/>,"Session visibility","Track start/end time, elapsed duration, energy delivered, session status and exceptions."],[<CircleDollarSign/>,"Transparent billing","Display the approved tariff basis, calculated amount, payment status and receipt reference."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
       </div>
     </section>
 
     <section className="section-wrap service-detail-section">
       <div className="section-intro"><div><span className="section-kicker">02 / CHARGER TYPES</span><h2>Choose the right<br/><em>charging experience.</em></h2></div><p>Charging speed depends on the vehicle, onboard charger, station output, electrical supply, battery condition and other active loads. The actual rate is limited by the lower capability of the vehicle or charger.</p></div>
       <div className="service-feature-grid">
-        {[[<Cable/>,"AC destination charging","Typically suited to longer stays such as staff parking, offices and campus visits. Actual power and time depend on the vehicle's onboard AC charger and the installed station."],[<Zap/>,"DC fast charging","Designed for shorter stops where site electrical capacity and vehicle compatibility support higher-power DC delivery. Not every electric vehicle or plug-in hybrid accepts DC fast charging."],[<Gauge/>,"Power sharing & load management","A site controller can distribute available electrical capacity across active ports and reduce simultaneous peak demand. The displayed power may change during a session."],[<Accessibility/>,"Accessible, clear bay design","Plan safe pedestrian routes, suitable bay dimensions, lighting, signage, cable reach, weather protection and accessible controls as part of site design."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
+        {[[<Cable/>,"AC destination charging","Typically suited to longer stays such as staff parking, offices and longer stays. Actual power and time depend on the vehicle's onboard AC charger and the installed station."],[<Zap/>,"DC fast charging","Designed for shorter stops where site electrical capacity and vehicle compatibility support higher-power DC delivery. Not every electric vehicle or plug-in hybrid accepts DC fast charging."],[<Gauge/>,"Power sharing & load management","A site controller can distribute available electrical capacity across active ports and reduce simultaneous peak demand. The displayed power may change during a session."],[<Accessibility/>,"Accessible, clear bay design","Plan safe pedestrian routes, suitable bay dimensions, lighting, signage, cable reach, weather protection and accessible controls as part of site design."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
       </div>
       <p className="catalog-note"><ShieldCheck/> Planning note: charger levels, connector standards, electrical ratings and installation requirements must be selected by qualified professionals for the local vehicle fleet and applicable Ethiopian requirements. No charger specification or charging time is being promised on this preview.</p>
     </section>
@@ -104,6 +104,6 @@ export default function ChargingPage() {
       <div><span className="section-kicker">07 / EMPLOYEE COMMAND & REPORTING</span><h2>One service. A complete<br/><em>operations picture.</em></h2><p>Operational dashboards can show port uptime, active sessions, kWh delivered, energy cost, billed revenue, payment exceptions, faults awaiting action, maintenance due and utilisation by campus. Role permissions should separate attendants, technicians, finance reviewers and service managers.</p><div className="service-operations-tags">{["Site & port register","Session monitoring","Fault & maintenance log","Tariff & payment control","Operator assignments","Energy & revenue reports","Uptime & utilisation","Audit history"].map(t=><span key={t}>{t}</span>)}</div><Link className="public-btn-primary" href="/workspace?demo=employee">Open employee workspace <ArrowRight size={15}/></Link></div>
       <div className="service-ops-panel"><div><span className="service-live-dot"/> OPERATIONS MODULE</div><article><small>PORT STATUS</small><b>Available · Charging · Faulted · Offline</b></article><article><small>SESSION RECORD</small><b>Vehicle · Start · kWh · Duration</b></article><article><small>FINANCIAL CONTROL</small><b>Tariff · Charge · Receipt · Reconciliation</b></article><article><small>ASSET CARE</small><b>Inspection · Fault · Maintenance</b></article><p><ShieldCheck/> Live charger hardware, telemetry and payment integrations are not yet connected.</p></div>
     </section>
-    <section className="inner-cta"><h2>Need charging information<br/>for your campus?</h2><Link className="public-btn-primary" href="/contact?service=ev-charging">Contact the service team <ArrowRight size={15}/></Link></section>
+    <section className="inner-cta"><h2>Need charging information<br/>for your location?</h2><Link className="public-btn-primary" href="/contact?service=ev-charging">Contact the service team <ArrowRight size={15}/></Link></section>
   </PageShell>;
 }
