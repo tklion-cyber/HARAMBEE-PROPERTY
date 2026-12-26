@@ -8,11 +8,11 @@ const menu = [
   ["Interior refresh","Vacuuming, mats, dashboard and console wipe-down, glass and interior surface cleaning.","Indicative 25–40 min","Cabin care"],
   ["Full wash","Combined exterior and interior cleaning for a complete vehicle refresh.","Indicative 40–60 min","Popular service"],
   ["Premium detailing","A more detailed interior and exterior treatment, subject to vehicle condition and inspection.","Time confirmed after assessment","Premium care"],
-  ["Fleet wash","Coordinated cleaning for university and approved fleet vehicles, with agreed service windows.","Scheduled by fleet size","Fleet service"],
+  ["Fleet wash","Coordinated cleaning for operator and approved fleet vehicles, with agreed service windows.","Scheduled by fleet size","Fleet service"],
   ["Specialist add-ons","Optional services such as upholstery spot treatment, tyre dressing or protective finish where offered.","Confirmed at assessment","Optional extras"]
 ];
 const sites = [
-  ["Main Campus Car Wash","Bishoftu · Main Campus","Proposed primary location for individual vehicles and university fleet."],
+  ["Main Campus Car Wash","Bishoftu · Main Campus","Proposed primary location for individual vehicles and business fleet."],
   ["Adama Vehicle Care Point","Adama Campus","Proposed service point for campus users and approved fleet vehicles."]
 ];
 const journey = [
@@ -38,9 +38,9 @@ export default function CarWashPage() {
         <span className="eyebrow-line"><i/> VEHICLE CARE / CAR WASH</span>
         <span className="service-detail-icon"><Droplets/></span>
         <h1>A cleaner drive.<br/><em>A smoother day.</em></h1>
-        <p>Discover university vehicle-care services in one place—from everyday exterior washes and interior refreshes to premium detailing and coordinated fleet care. Clear service descriptions and a consistent check-in process help customers know what is included before work begins.</p>
+        <p>Explore HARAMBEE PROPERTY vehicle-care services—from everyday exterior washes and interior refreshes to premium detailing and fleet care. Clear service descriptions and a consistent check-in process help customers know what is included before work begins.</p>
         <div className="service-detail-actions"><Link className="public-btn-primary" href="/contact?service=car-wash">Request a car wash <ArrowRight size={15}/></Link><Link className="public-btn-secondary" href="/workspace?demo=employee">Employee operations <Wrench size={15}/></Link></div>
-        <small className="service-detail-caption">ONE UNIVERSITY PLATFORM · SERVICE LOCATIONS · BOOKING & JOB TRACKING</small>
+        <small className="service-detail-caption">INDEPENDENT PLATFORM · SERVICE LOCATIONS · BOOKING & JOB TRACKING</small>
       </div>
       <div className="wash-hero-art"><div className="wash-glow"/><div className="wash-car"><CarFront size={108}/></div><div className="wash-bubble bubble-a"/><div className="wash-bubble bubble-b"/><div className="wash-bubble bubble-c"/><span className="wash-art-label"><Sparkles size={14}/> VEHICLE CARE</span></div>
     </section>
@@ -51,16 +51,18 @@ export default function CarWashPage() {
     </section>
 
     <section className="section-wrap service-detail-section">
-      <div className="section-intro"><div><span className="section-kicker">02 / WHAT A SERVICE CAN INCLUDE</span><h2>Clear scope.<br/><em>No surprises.</em></h2></div><p>Publish a checklist beside each package so customers can compare services. The final inclusions should be confirmed by the university operator and displayed with any exclusions or vehicle-size surcharges.</p></div>
+      <div className="section-intro"><div><span className="section-kicker">02 / WHAT A SERVICE CAN INCLUDE</span><h2>Clear scope.<br/><em>No surprises.</em></h2></div><p>Publish a checklist beside each package so customers can compare services. The final inclusions should be confirmed by the service operator and displayed with any exclusions or vehicle-size surcharges.</p></div>
       <div className="service-feature-grid">
-        {[[<SprayCan/>,"Exterior process","Pre-rinse, approved detergent application, body wash, wheel cleaning, controlled rinse and drying. Avoid abrasive tools and use separate cloths for paintwork and wheels."],[<Sparkles/>,"Interior process","Remove loose rubbish, vacuum seats and floors, clean mats, wipe suitable hard surfaces and finish interior glass. Sensitive materials require product compatibility checks."],[<CarFront/>,"Detailing options","Offer optional deep-cleaning or protective services only when trained staff, suitable products and a clear customer-approved scope are available."],[<Users/>,"Fleet programmes","Set vehicle lists, booking windows, service levels, approval contacts and consolidated reporting for university departments and authorised fleet users."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
+        {[[<SprayCan/>,"Exterior process","Pre-rinse, approved detergent application, body wash, wheel cleaning, controlled rinse and drying. Avoid abrasive tools and use separate cloths for paintwork and wheels."],[<Sparkles/>,"Interior process","Remove loose rubbish, vacuum seats and floors, clean mats, wipe suitable hard surfaces and finish interior glass. Sensitive materials require product compatibility checks."],[<CarFront/>,"Detailing options","Offer optional deep-cleaning or protective services only when trained staff, suitable products and a clear customer-approved scope are available."],[<Users/>,"Fleet programmes","Set vehicle lists, booking windows, service levels, approval contacts and consolidated reporting for business departments and authorised fleet users."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
       </div>
     </section>
 
     <section className="section-wrap service-location-section">
-      <div className="section-intro"><div><span className="section-kicker">03 / SERVICE LOCATIONS</span><h2>Vehicle care<br/><em>within reach.</em></h2></div><p>These are proposed HARAMBEE PROPERTY service locations. Exact addresses, opening hours, contact details, bay capacity and live operating availability require university confirmation.</p></div>
+      <div className="section-intro"><div><span className="section-kicker">03 / SERVICE LOCATIONS</span><h2>Vehicle care<br/><em>within reach.</em></h2></div><p>These are proposed HARAMBEE PROPERTY service locations. Exact addresses, opening hours, contact details, bay capacity and live operating availability require operator confirmation.</p></div>
       <div className="service-location-grid wash-locations">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><CarFront/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Service coverage</dt><dd>Individual vehicles · approved university fleet</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
     </section>
+
+    <CarWashEstimator/>
 
     <section className="section-wrap service-process-section">
       <div className="section-intro"><div><span className="section-kicker">04 / CUSTOMER JOURNEY</span><h2>Simple from<br/><em>booking to collection.</em></h2></div><p>A clear job flow keeps customers informed and helps staff coordinate work, quality checks and payment.</p></div>
@@ -70,7 +72,7 @@ export default function CarWashPage() {
     <section className="section-wrap service-detail-section">
       <div className="section-intro"><div><span className="section-kicker">05 / CARE, SAFETY & CUSTOMER TRUST</span><h2>Protect the vehicle<br/><em>and the people.</em></h2></div><p>Good vehicle care includes safe chemical handling, suitable equipment, trained staff, clear customer approvals and a documented way to resolve concerns.</p></div>
       <div className="service-feature-grid">
-        {[[<ClipboardCheck/>,"Check-in condition report","Record visible scratches, dents, cracked glass, loose trim and customer-declared concerns before work starts. Take time-stamped photos where the customer agrees."],[<ShieldCheck/>,"Chemical & staff safety","Keep product labels and safety data available, follow dilution instructions, use suitable gloves/eye protection and train staff on storage, spills and first aid."],[<Camera/>,"Damage or complaint process","Pause work, notify the supervisor, record the customer's concern, preserve relevant photos and job details, and follow the university's incident and claims procedure."],[<Wrench/>,"Equipment checks","Inspect hoses, pressure lines, electrical connections, vacuum units, brushes and nozzles. Remove damaged equipment from service and record repair clearance."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
+        {[[<ClipboardCheck/>,"Check-in condition report","Record visible scratches, dents, cracked glass, loose trim and customer-declared concerns before work starts. Take time-stamped photos where the customer agrees."],[<ShieldCheck/>,"Chemical & staff safety","Keep product labels and safety data available, follow dilution instructions, use suitable gloves/eye protection and train staff on storage, spills and first aid."],[<Camera/>,"Damage or complaint process","Pause work, notify the supervisor, record the customer's concern, preserve relevant photos and job details, and follow the operator's incident and claims procedure."],[<Wrench/>,"Equipment checks","Inspect hoses, pressure lines, electrical connections, vacuum units, brushes and nozzles. Remove damaged equipment from service and record repair clearance."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
       </div>
     </section>
 
@@ -79,7 +81,7 @@ export default function CarWashPage() {
       <div className="service-feature-grid">
         {[[<Droplets/>,"Use water deliberately","Fit trigger-controlled or automatic shut-off nozzles, repair leaks quickly, monitor consumption and train staff not to leave hoses running."],[<Recycle/>,"Plan water reuse","Assess filtration and reclaim systems where technically and economically suitable. Reclaimed water quality must match the intended wash stage and equipment requirements."],[<ShieldCheck/>,"Capture wash water","Use a properly designed wash bay and drainage system. Do not allow detergent, oil, grease or sediment-laden wash water to flow into storm drains, streets or open ground."],[<Gauge/>,"Measure performance","Track litres used per vehicle, reclaim-water share, chemical consumption, leaks, interceptor inspections and waste removal records."]].map((x,i)=><article key={i}>{x[0]}<h3>{x[1]}</h3><p>{x[2]}</p></article>)}
       </div>
-      <p className="catalog-note"><ShieldCheck/> Environmental note: wastewater capture, oil/solids separation, approved discharge and maintenance requirements depend on the local sewer and environmental authority. The university should confirm the correct design and disposal route before operating a wash facility.</p>
+      <p className="catalog-note"><ShieldCheck/> Environmental note: wastewater capture, oil/solids separation, approved discharge and maintenance requirements depend on the local sewer and environmental authority. The operator should confirm the correct design and disposal route before operating a wash facility.</p>
     </section>
 
     <section className="section-wrap service-detail-section">
