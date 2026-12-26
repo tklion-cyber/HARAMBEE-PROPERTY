@@ -86,7 +86,7 @@ export function CarWashEstimator(){
  const sizeFactor=vehicle==="SUV / 4x4"?1.2:vehicle==="Pickup / van"?1.35:vehicle==="Large SUV / minibus"?1.55:1;
  const soilFactor=soil==="Heavy mud / sand"?1.25:soil==="Pet hair / heavy interior soil"?1.3:1;
  const extras=[{name:"Tyre dressing",price:120,minutes:8},{name:"Upholstery spot treatment",price:250,minutes:20},{name:"Odour treatment",price:220,minutes:15},{name:"Pet-hair removal",price:300,minutes:25},{name:"Headlight restoration",price:450,minutes:35},{name:"Spray wax protection",price:350,minutes:15},{name:"Glass water-spot treatment",price:400,minutes:25}];
- const total=option.price*sizeFactor+extras.filter(x=>addon.includes(x.name)).reduce((s,x)=>s+x.price,0);
+ const total=option.price*sizeFactor*soilFactor+extras.filter(x=>addon.includes(x.name)).reduce((s,x)=>s+x.price,0);
  const minutes=option.minutes*soilFactor+extras.filter(x=>addon.includes(x.name)).reduce((s,x)=>s+x.minutes,0);
  const water=option.water*sizeFactor*(waterSaving ? 0.7 : 1);
  return <section className="decision-tool wash-calculator">
