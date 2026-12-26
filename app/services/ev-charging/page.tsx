@@ -4,12 +4,12 @@ import { PageShell } from "../../../components/page-shell";
 import { EvChargingEstimator, EvPortBoard } from "../../../components/service-estimators";
 
 const sites = [
-  ["Main Campus Charging Hub","Bishoftu · Main Campus","Proposed primary charging point for visitors and business fleet."],
-  ["Adama Campus Charge Point","Adama Campus","Proposed campus charging point; final AC/DC equipment is subject to an electrical and demand assessment."],
-  ["Bishoftu Staff Parking","Bishoftu · Staff parking","Proposed destination charging for staff and authorised guests."]
+  ["Bishoftu Central Charging Hub","Bishoftu · Central district","Proposed primary charging point for visitors and business fleet."],
+  ["Adama City Charge Point","Adama · City service area","Proposed campus charging point; final AC/DC equipment is subject to an electrical and demand assessment."],
+  ["Bishoftu Business District Charge Point","Bishoftu · Business district","Proposed destination charging for staff and authorised guests."]
 ];
 const journey = [
-  "Choose a campus site and review its access instructions, operating hours and any parking rules.",
+  "Choose a service location and review its access instructions, operating hours and any parking rules.",
   "Check connector compatibility, rated power, port status and the estimated charging conditions.",
   "Park in the marked bay, inspect the cable and connector, then connect without forcing the plug.",
   "Start the session using the approved station process and confirm that the charger indicates an active session.",
@@ -57,7 +57,7 @@ export default function ChargingPage() {
     </section>
 
     <section className="section-wrap service-location-section">
-      <div className="section-intro"><div><span className="section-kicker">03 / LOCATION DIRECTORY</span><h2>Charging across<br/><em>the campus network.</em></h2></div><p>These are proposed directory entries from the project plan. Exact addresses, live port counts, connector specifications, tariffs and operating hours must be confirmed by the operator before public launch.</p></div>
+      <div className="section-intro"><div><span className="section-kicker">03 / LOCATION DIRECTORY</span><h2>Charging across<br/><em>the location network.</em></h2></div><p>These are proposed directory entries from the project plan. Exact addresses, live port counts, connector specifications, tariffs and operating hours must be confirmed by the operator before public launch.</p></div>
       <div className="service-location-grid">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><BatteryCharging/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Information to publish</dt><dd>Address · access · connector · power · tariff · hours</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
     </section>
 
