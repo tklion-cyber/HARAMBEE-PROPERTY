@@ -66,11 +66,15 @@ export function EvChargingEstimator(){
 }
 
 const washOptions=[
- {name:"Exterior wash",price:350,minutes:25,water:90,desc:"Pre-rinse, body-safe wash, wheel cleaning, rinse and dry."},
- {name:"Interior refresh",price:500,minutes:35,water:25,desc:"Vacuum, mats, dashboard, touch surfaces and interior glass."},
- {name:"Full wash",price:750,minutes:50,water:120,desc:"Exterior wash plus interior vacuum and wipe-down."},
- {name:"Premium detailing",price:2200,minutes:120,water:180,desc:"Detailed cleaning with a vehicle-condition check and agreed finish treatment."},
- {name:"Fleet wash",price:650,minutes:40,water:110,desc:"Scheduled fleet clean; final quote depends on volume and service-level agreement."}
+ {name:"Exterior wash",price:350,minutes:25,water:90,desc:"Pre-rinse, pH-appropriate body shampoo, wheel-face cleaning, rinse, towel dry and tyre wipe."},
+ {name:"Interior refresh",price:500,minutes:35,water:25,desc:"Cabin vacuum, mats, dashboard, console, door trims and interior glass. No deep extraction."},
+ {name:"Full wash",price:750,minutes:50,water:120,desc:"Exterior wash plus cabin vacuum, mats, dashboard wipe and interior glass."},
+ {name:"Premium detailing",price:2200,minutes:120,water:180,desc:"Detailed exterior and interior clean, decontamination where suitable, trim care and finish inspection."},
+ {name:"Exterior detail & polish",price:2800,minutes:150,water:160,desc:"Paint-safe decontamination, hand polish and protective finishing. Paint correction scope assessed first."},
+ {name:"Deep interior detailing",price:2600,minutes:150,water:45,desc:"Detailed vacuum, fabric/leather-safe cleaning, crevice work and interior finish. Extraction subject to material check."},
+ {name:"Seat & upholstery extraction",price:1800,minutes:100,water:70,desc:"Targeted or full fabric-seat and carpet extraction, drying time may extend collection."},
+ {name:"Engine bay careful clean",price:650,minutes:35,water:10,desc:"Low-moisture wipe-down only; no high-pressure water near electrical components."},
+ {name:"Fleet wash",price:650,minutes:40,water:110,desc:"Per-vehicle planning price for scheduled fleet cleaning; volume discounts by written quote."}
 ];
 export function CarWashEstimator(){
  const [vehicle,setVehicle]=useState("Sedan / hatchback");
@@ -81,24 +85,24 @@ export function CarWashEstimator(){
  const option=washOptions.find(x=>x.name===service)||washOptions[2];
  const sizeFactor=vehicle==="SUV / 4x4"?1.2:vehicle==="Pickup / van"?1.35:vehicle==="Large SUV / minibus"?1.55:1;
  const soilFactor=soil==="Heavy mud / sand"?1.25:soil==="Pet hair / heavy interior soil"?1.3:1;
- const extras=[{name:"Tyre dressing",price:120,minutes:8},{name:"Upholstery spot treatment",price:250,minutes:20},{name:"Engine-bay wipe (no pressure wash)",price:180,minutes:12},{name:"Odour treatment",price:220,minutes:15}];
+ const extras=[{name:"Tyre dressing",price:120,minutes:8},{name:"Upholstery spot treatment",price:250,minutes:20},{name:"Odour treatment",price:220,minutes:15},{name:"Pet-hair removal",price:300,minutes:25},{name:"Headlight restoration",price:450,minutes:35},{name:"Spray wax protection",price:350,minutes:15},{name:"Glass water-spot treatment",price:400,minutes:25}];
  const total=option.price*sizeFactor+extras.filter(x=>addon.includes(x.name)).reduce((s,x)=>s+x.price,0);
  const minutes=option.minutes*soilFactor+extras.filter(x=>addon.includes(x.name)).reduce((s,x)=>s+x.minutes,0);
  const water=option.water*sizeFactor*(waterSaving ? 0.7 : 1);
  return <section className="decision-tool wash-calculator">
-  <div className="decision-tool-heading"><span className="section-kicker">INTERACTIVE TOOL / 02</span><h2>Build your wash<br/><em>and estimate the cost.</em></h2><p>Select vehicle size, package and add-ons. The estimate updates immediately and separates service time from the queue.</p></div>
+  <div className="decision-tool-heading"><span className="section-kicker">INTERACTIVE TOOL / 02</span><h2>Build your wash<br/><em>and estimate the cost.</em></h2><p>Select vehicle size, package and add-ons. The estimate updates immediately. It shows a sample package price, vehicle-size adjustment, add-ons, estimated service time and water use. Ask for a final inspection quote for heavy stains or specialist work.</p></div>
   <div className="decision-tool-grid">
    <div className="decision-tool-inputs">
     <label>Vehicle category<select value={vehicle} onChange={e=>setVehicle(e.target.value)}><option>Sedan / hatchback</option><option>SUV / 4x4</option><option>Pickup / van</option><option>Large SUV / minibus</option></select></label>
     <label>Wash package<select value={service} onChange={e=>setService(e.target.value)}>{washOptions.map(x=><option key={x.name}>{x.name}</option>)}</select></label>
-    <div className="wash-option-summary"><b>{option.name}</b><p>{option.desc}</p><span>{option.minutes} min base time · {option.water} L base water planning allowance</span></div>
+    <div className="wash-option-summary"><b>{option.name}</b><p>{option.desc}</p><span>Base price ETB {option.price.toLocaleString("en-US")} · {option.minutes} min · {option.water} L planning water allowance</span><p>Vehicle-size adjustment: {Math.round((sizeFactor-1)*100)}% · condition adjustment: {Math.round((soilFactor-1)*100)}%</p></div>
     <label>Vehicle condition<select value={soil} onChange={e=>setSoil(e.target.value)}><option>Normal</option><option>Heavy mud / sand</option><option>Pet hair / heavy interior soil</option></select></label>
     <div className="decision-addon-list"><b>Optional add-ons</b>{extras.map(x=><label key={x.name}><input type="checkbox" checked={addon.includes(x.name)} onChange={e=>setAddon(old=>e.target.checked?[...old,x.name]:old.filter(y=>y!==x.name))}/><span>{x.name}</span><strong>+ETB {x.price}</strong></label>)}</div>
     <label className="decision-toggle"><input type="checkbox" checked={waterSaving} onChange={e=>setWaterSaving(e.target.checked)}/> Apply water-saving workflow assumption (30% less water; planning estimate)</label>
    </div>
    <div className="decision-tool-results">
     <div className="decision-result-main"><span>ILLUSTRATIVE SERVICE ESTIMATE</span><strong>ETB {Math.round(total).toLocaleString("en-US")}</strong><small>Sample planning price only · not an approved Harambe tariff</small></div>
-    <div className="decision-result-grid"><article><Clock3/><span>Service duration</span><b>{Math.round(minutes)} min</b></article><article><Droplets/><span>Water estimate</span><b>{Math.round(water)} L</b></article><article><CarWashIcon/><span>Vehicle category</span><b>{vehicle}</b></article><article><Calculator/><span>Package</span><b>{service}</b></article></div>
+    <div className="decision-result-grid"><article><Clock3/><span>Service duration</span><b>{Math.round(minutes)} min</b></article><article><Droplets/><span>Water estimate</span><b>{Math.round(water)} L</b></article><article><CarWashIcon/><span>Vehicle category</span><b>{vehicle}</b></article><article><Calculator/><span>Package base</span><b>ETB {option.price.toLocaleString("en-US")}</b></article><article><Calculator/><span>Vehicle / condition factor</span><b>ETB {Math.round(option.price*(sizeFactor*soilFactor-1)).toLocaleString("en-US")}</b></article><article><SparklesIcon/><span>Selected extras</span><b>ETB {extras.filter(x=>addon.includes(x.name)).reduce((sum,x)=>sum+x.price,0).toLocaleString("en-US")}</b></article></div>
     <div className="decision-queue"><h3>What affects the final quote?</h3><p>Vehicle dimensions, condition, stain removal, fabric type, requested add-ons, staff availability and water-reuse equipment can change the final price and turnaround.</p><ul><li>Confirm all add-ons and the total before the job begins.</li><li>Record existing damage and customer instructions at check-in.</li><li>Ask before using a chemical or treatment on sensitive trim, leather or electronics.</li></ul></div>
    </div>
   </div>
@@ -107,4 +111,4 @@ export function CarWashEstimator(){
 `}</style>
  </section>;
 }
-function CarWashIcon(){return <Droplets/>}
+function CarWashIcon(){return <Droplets/>}\nfunction SparklesIcon(){return <Calculator/>}
