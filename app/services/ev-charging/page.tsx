@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Activity, ArrowRight, BatteryCharging, CheckCircle2, CircleDollarSign, Clock3, MapPin, PlugZap, ShieldCheck, Zap, Cable, Gauge, Accessibility, Wrench, ThermometerSun, Receipt, ClipboardCheck } from "lucide-react";
 import { PageShell } from "../../../components/page-shell";
+import { EvChargingEstimator } from "../../../components/service-estimators";
 
 const sites = [
   ["Main Campus Charging Hub","Bishoftu · Main Campus","Proposed primary charging point for visitors and university fleet."],
