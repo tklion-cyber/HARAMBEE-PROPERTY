@@ -66,6 +66,14 @@ export default function CustomerPortal(){
      <div className="customer-activity-head"><div><span className="section-kicker">02 / PAYMENT SCHEDULE</span><h2>Your payment obligations</h2></div></div>
      {payments.length?payments.map(payment=><article className="customer-live-row" key={payment.id}><Receipt/><div><b>{payment.description||payment.charge_type.replaceAll("_"," ")}</b><span>Due {payment.due_date} · {payment.status.replaceAll("_"," ")}</span></div><strong>{money(payment.amount_due-payment.amount_received,payment.currency)} outstanding</strong><span className="demo-flag">{payment.status.replaceAll("_"," ")}</span></article>):<div className="customer-empty"><CalendarDays/><b>No payment schedule available</b><p>Verified payment obligations linked to your account will be shown here.</p></div>}
     </div>
+    <section className="customer-services-hub">
+      <div className="customer-activity-head"><div><span className="section-kicker">03 / UNIVERSITY SERVICES</span><h2>More services in one account</h2></div></div>
+      <div className="customer-service-cards">
+        <article><span className="customer-service-icon">⚡</span><h3>EV charging</h3><p>Review charging guidance, compare estimated charging costs and times, and check external public-station references before travelling.</p><Link href="/services/ev-charging">Explore charging <ArrowRight size={14}/></Link></article>
+        <article><span className="customer-service-icon">✦</span><h3>Car wash & detailing</h3><p>Compare packages, estimate service costs, check water-use assumptions and request service information.</p><Link href="/services/car-wash">Explore vehicle care <ArrowRight size={14}/></Link></article>
+        <article><span className="customer-service-icon">⌂</span><h3>Property maintenance</h3><p>Use the contact channel to report a repair, share a property concern or ask about your lease and handover records.</p><Link href="/services/property-management">Property support <ArrowRight size={14}/></Link></article>
+      </div>
+    </section>
     {isDemo&&<section className="customer-demo-overview">
       <div className="customer-demo-heading"><div><span className="section-kicker">YOUR RENTAL OVERVIEW</span><h2>Everything about<br/><em>your current stay.</em></h2></div><p>A single view of your property, agreement, payment progress and support requests.</p></div>
       <div className="customer-demo-stats">
