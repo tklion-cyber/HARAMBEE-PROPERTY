@@ -207,3 +207,42 @@
 .owner-modal-head>button{background:rgba(255,255,255,.1)!important;color:#E7EDF4!important}
 .owner-footer{color:#91A0B2!important}
 @media(max-width:720px){.owner-sidebar{background:rgba(15,23,42,.97)!important}.owner-topbar{background:rgba(15,23,42,.88)!important}}
+
+
+/* NeoFlow owner command centre — matched contrast + luxury surfaces */
+.owner-app{--ink:#F8FAFC;--muted:#CBD5E1;--line:rgba(203,213,225,.18);background:radial-gradient(ellipse at 85% 0%,rgba(0,123,255,.1),transparent 35%),#0F172A!important;color:#F8FAFC!important}
+.owner-sidebar{background:linear-gradient(180deg,#1F2937,#0F172A)!important;border-right:1px solid rgba(203,213,225,.15)!important}
+.owner-brand-mark{background:linear-gradient(135deg,#007BFF,#0891B2)!important;border:1px solid rgba(124,203,255,.5)!important;color:white!important;box-shadow:0 8px 24px rgba(0,123,255,.3)}
+.owner-main{background:transparent!important}
+.owner-topbar{background:rgba(15,23,42,.92)!important;border-color:rgba(203,213,225,.15)!important;backdrop-filter:blur(22px)}
+.owner-breadcrumb,.owner-breadcrumb b{color:#DCE6F0!important}
+.owner-content{color:#F8FAFC!important}
+.owner-page-heading h1,.owner-panel-head h2,.owner-kpi-grid article>strong{color:#F8FAFC!important}
+.owner-page-heading p,.owner-kpi-top,.owner-panel-head p,.owner-collection-total span,.owner-pulse-row small,.owner-property-detail>p,.owner-detail-line,.owner-disclaimer{color:#CBD5E1!important}
+.owner-kpi-grid article,.owner-panel{background:linear-gradient(145deg,rgba(107,114,128,.24),rgba(31,41,55,.94))!important;border:1px solid rgba(203,213,225,.2)!important;border-radius:18px!important;box-shadow:0 18px 48px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.1)!important;backdrop-filter:blur(18px) saturate(140%)}
+.owner-kpi-top svg{color:#55D5E8!important}
+.owner-kpi-grid article>small{color:#67D5C5!important}
+.owner-kpi-grid article>small.warning,.balance-due{color:#FFAD72!important}
+.owner-bar{background:rgba(255,255,255,.14)!important}
+.owner-bar i{background:linear-gradient(90deg,#007BFF,#0891B2)!important}
+.owner-collection-legend,.owner-pulse-row,.owner-detail-line,.owner-footer{border-color:rgba(203,213,225,.15)!important}
+.owner-collection-legend span,.owner-pulse-row b{color:#DCE6F0!important}
+.owner-collection-legend b,.owner-detail-line b{color:#fff!important}
+.owner-table-wrap{background:rgba(31,41,55,.8)!important;border:1px solid rgba(203,213,225,.18)!important;border-radius:14px!important;overflow:auto}
+.owner-table-wrap th{background:#1F2937!important;color:#E5EDF5!important}
+.owner-table-wrap td{border-color:rgba(203,213,225,.14)!important;color:#E2E8F0!important}
+.owner-status.green,.owner-status.blue,.owner-status.neutral{background:rgba(8,145,178,.16)!important;color:#9AEAF0!important;border:1px solid rgba(8,145,178,.3)!important}
+.owner-status.amber,.owner-status.red{background:rgba(249,115,22,.16)!important;color:#FFD0AE!important;border:1px solid rgba(249,115,22,.3)!important}
+.owner-row-action,.owner-filterbar label,.owner-filterbar select,.owner-filterbar>button,.owner-filterbar input{background:#1F2937!important;border-color:#6B7280!important;color:#F8FAFC!important}
+.owner-filterbar input::placeholder{color:#AEBBCD!important}
+.owner-primary-btn{background:linear-gradient(115deg,#007BFF,#086FE0)!important;border:1px solid rgba(124,203,255,.4)!important;border-radius:12px!important;box-shadow:0 9px 28px rgba(0,123,255,.28)!important}
+.owner-secondary-btn{background:rgba(8,145,178,.12)!important;border:1px solid rgba(8,145,178,.5)!important;color:#9BE8F2!important;border-radius:12px!important}
+.owner-notice{background:rgba(8,145,178,.13)!important;border-color:rgba(8,145,178,.3)!important;color:#9AE7E8!important}
+.owner-modal{background:rgba(31,41,55,.98)!important;border:1px solid rgba(203,213,225,.24)!important;color:#F8FAFC!important;backdrop-filter:blur(28px)!important;box-shadow:0 25px 80px rgba(0,0,0,.5)!important}
+.owner-modal-head h2{color:#fff!important}.owner-modal>label{color:#DCE6F0!important}
+.owner-modal input,.owner-modal select,.owner-modal textarea{background:#0F172A!important;border-color:#6B7280!important;color:#fff!important}
+.owner-modal-head>button{background:rgba(255,255,255,.1)!important;color:#E7EDF4!important}
+.owner-footer{color:#AEBBCD!important}
+.owner-sidebar nav button{color:#CBD5E1!important}
+.owner-sidebar nav button.active{background:rgba(0,123,255,.2)!important;color:#fff!important}
+.owner-sidebar nav button.active i{background:#0891B2!important}
