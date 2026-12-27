@@ -7,22 +7,24 @@ export function MotionReveal({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const element = root.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!element) return;
 
-    const sections = Array.from(element.querySelectorAll<HTMLElement>(":scope > section"));
-    if (!("IntersectionObserver" in window)) {
-      sections.forEach(section => section.classList.add("is-visible"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sections = Array.from(element.querySelectorAll<HTMLElement>("section"));
+    const revealAll = () => sections.forEach(section => section.classList.add("is-visible"));
+
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      revealAll();
       return;
     }
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -48px 0px" });
 
     sections.forEach((section, index) => {
       section.classList.add("motion-pending");
@@ -30,7 +32,17 @@ export function MotionReveal({ children }: { children: ReactNode }) {
       observer.observe(section);
     });
 
-    return () => observer.disconnect();
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      if (!event.matches) return;
+      revealAll();
+      observer.disconnect();
+    };
+    reducedMotion.addEventListener?.("change", onMotionPreferenceChange);
+
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener?.("change", onMotionPreferenceChange);
+    };
   }, []);
 
   return <div className="motion-reveal" ref={root}>{children}</div>;
