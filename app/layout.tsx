@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ConnectionHub } from "../components/connection-hub";
 
 export const metadata: Metadata = {
   title: { default: "HARAMBEE PROPERTIES | Property & Services", template: "%s | HARAMBEE PROPERTIES" },
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}<ConnectionHub/></body></html>;
 }
