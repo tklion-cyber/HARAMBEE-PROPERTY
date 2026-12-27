@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, MessageCircle, ShieldCheck, Send, LoaderCircle } from "lucide-react";
 import { PageShell } from "../../components/page-shell";
@@ -16,6 +16,17 @@ export default function ContactPage(){
  const [busy,setBusy]=useState(false);
  const [feedback,setFeedback]=useState("");
  const [failed,setFailed]=useState(false);
+
+ useEffect(()=>{
+  const params=new URLSearchParams(window.location.search);
+  const requested=params.get("service")||params.get("type");
+  const map:Record<string,string>={property:"property",rental:"rental",sale:"sale",ev_charging:"ev_charging","ev-charging":"ev_charging",car_wash:"car_wash","car-wash":"car_wash",general:"general"};
+  if(requested&&map[requested])setType(map[requested]);
+  const reference=params.get("reference");
+  const serviceLabel=map[requested||""]==="ev_charging"?"EV charging":map[requested||""]==="car_wash"?"car wash":map[requested||""]==="rental"?"rental":map[requested||""]==="sale"?"property sale":"property";
+  if(reference)setMessage("I am enquiring about listing "+reference+". Please confirm its current availability, verified details and the next steps.");
+  else if(requested)setMessage("I would like information about "+serviceLabel+". Please share the available locations, service details and the next steps.");
+ },[]);
 
  const submit=async(event:FormEvent<HTMLFormElement>)=>{
   event.preventDefault();setFeedback("");setFailed(false);
