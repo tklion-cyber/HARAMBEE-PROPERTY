@@ -377,3 +377,99 @@ textarea{min-height:120px;resize:vertical}
 @media(prefers-reduced-motion:reduce){
  .app-shell,.app-shell *{animation:none!important;transition:none!important}
 }
+
+
+/* EV charging service: dark, legible, actionable service surfaces */
+.services-overview,.service-principles{background:transparent!important}
+.services-overview .service-tile,.service-principles .principle-grid article{
+ background:linear-gradient(145deg,rgba(18,47,72,.96),rgba(7,24,41,.98))!important;
+ border:1px solid rgba(124,190,226,.25)!important;border-radius:18px!important;
+ color:#edf7ff!important;box-shadow:0 18px 46px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)!important;
+}
+.services-overview .service-tile h3,.service-principles .principle-grid h3{color:#f3f9ff!important}
+.services-overview .service-tile p,.service-principles .principle-grid p{color:#b5c9d9!important}
+.services-overview .service-tile .service-tile-tag{color:#8dd8f7!important}
+.services-overview .service-tile>a{color:#8be4bf!important}
+.service-principles .principle-grid article svg{color:#7bdcff!important}
+.ev-service-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev-service-action{display:flex;gap:18px;align-items:flex-start;padding:24px!important;text-decoration:none!important;background:linear-gradient(145deg,rgba(17,48,73,.96),rgba(7,25,43,.98))!important;border:1px solid var(--hp-line)!important;border-radius:17px!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important;transition:transform 260ms var(--hp-ease),border-color 220ms ease,box-shadow 260ms ease}
+.ev-service-action:hover{transform:translateY(-4px);border-color:rgba(123,220,255,.58)!important;box-shadow:0 20px 48px rgba(22,139,195,.16)!important}
+.ev-action-icon{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;color:#7bdcff;background:rgba(64,164,214,.14);border:1px solid rgba(123,220,255,.22)}
+.ev-action-copy{display:block;min-width:0}.ev-action-copy small{color:#7fc4e5;font-size:9px;letter-spacing:1.1px;font-weight:700}
+.ev-action-copy h3{margin:7px 0;color:#f3f9ff;font:700 18px Manrope}
+.ev-action-copy p{margin:0 0 13px;color:#b2c6d6;font-size:12px;line-height:1.75}
+.ev-action-copy b{display:inline-flex;align-items:center;gap:7px;color:#8be4bf;font-size:11px}
+.ev-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev-method-card{background:linear-gradient(145deg,rgba(17,45,69,.94),rgba(8,26,44,.98))!important;border:1px solid var(--hp-line)!important;border-radius:17px!important;padding:23px!important}
+.ev-method-heading{display:flex;align-items:center;justify-content:space-between;color:#7bdcff}.ev-method-heading span{font-size:10px;color:#8faec2;letter-spacing:1px}
+.ev-method-card h3{margin:16px 0 9px;color:#f3f9ff!important;font:700 18px Manrope}
+.ev-method-card p{color:#b4c8d8!important;font-size:12px;line-height:1.8}
+.ev-method-card details{margin-top:14px;border-top:1px solid var(--hp-line);padding-top:12px}
+.ev-method-card summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:#8bdcff;font-size:11px;font-weight:700}
+.ev-method-card summary::-webkit-details-marker{display:none}
+.ev-method-card details[open] summary svg{transform:rotate(90deg)}
+.ev-method-card details>p{margin-bottom:0;color:#d0dfeb!important}
+.ev-location-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ev-location-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}
+.ev-location-specs span{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--hp-line);border-radius:10px;background:rgba(123,220,255,.045)}
+.ev-location-specs b{color:#eaf7ff;font:700 16px Manrope}.ev-location-specs small{color:#9fb7c9;font-size:9px}
+.ev-location-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ev-location-actions .location-map-link{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid rgba(123,220,255,.25);border-radius:9px;color:#8bdcff!important;text-decoration:none;font-size:10px}
+.ev-map-panel{display:grid;grid-template-columns:.75fr 1.25fr;gap:22px;align-items:center;padding:22px;border:1px solid var(--hp-line);border-radius:18px;background:linear-gradient(145deg,rgba(17,47,72,.96),rgba(7,24,41,.98));margin-top:24px}
+.ev-map-panel h3,.ev-map-panel h2{color:#f4f9ff;margin:10px 0;font:700 22px Manrope}.ev-map-panel p{color:#b5c9d9;font-size:12px;line-height:1.8}
+.ev-map-panel iframe{width:100%;height:310px;border:0;border-radius:12px;filter:saturate(.8) contrast(1.02)}
+.ev-subpage{max-width:1280px;padding-top:34px;padding-bottom:80px}
+.ev-back-link{display:inline-flex;align-items:center;gap:8px;color:#a8cde2;text-decoration:none;font-size:11px;margin:0 0 25px}
+.ev-subpage-hero{padding:46px clamp(22px,5vw,58px);border:1px solid var(--hp-line);border-radius:22px;background:radial-gradient(ellipse at 85% 15%,rgba(46,149,204,.2),transparent 44%),linear-gradient(125deg,rgba(10,31,51,.97),rgba(8,24,41,.92));margin-bottom:24px}
+.ev-subpage-hero h1{font:800 clamp(36px,5vw,60px)/1.08 Manrope;letter-spacing:-2px;color:#f4f9ff;margin:17px 0}
+.ev-subpage-hero h1 em{font-style:normal;color:#7bdcff}.ev-subpage-hero p{max-width:760px;color:#b5c9d9;line-height:1.8;font-size:13px}
+.ev-hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.ev-hero-pills span{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--hp-line);border-radius:30px;color:#b9d4e5;font-size:10px}.ev-hero-pills svg{width:14px;height:14px;color:#7bdcff}
+.ev-location-detail-grid,.ev-capacity-overview,.ev-payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ev-info-panel{padding:24px;border:1px solid var(--hp-line);border-radius:17px;background:linear-gradient(145deg,rgba(17,45,69,.95),rgba(8,26,44,.98));color:#eaf5fc;box-shadow:0 16px 40px rgba(0,0,0,.2);min-width:0}
+.ev-panel-top{display:flex;align-items:center;justify-content:space-between;color:#8bcde9;font-size:9px;letter-spacing:1.1px;font-weight:700}.ev-panel-top svg{color:#7bdcff}
+.ev-info-panel h2{color:#f3f9ff;font:700 21px Manrope;margin:18px 0 9px}.ev-info-panel p{color:#b5c9d9;font-size:12px;line-height:1.8}
+.ev-address{display:flex;align-items:center;gap:7px;color:#9ec6dc!important}
+.ev-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
+.ev-metric-grid>div{padding:13px 10px;border:1px solid var(--hp-line);border-radius:10px;background:rgba(123,220,255,.045);display:flex;flex-direction:column;gap:5px}
+.ev-metric-grid b{font:700 17px Manrope;color:#f1f9ff}.ev-metric-grid small{font-size:9px;color:#9fb6c8}
+.ev-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+.ev-data-note{display:block;color:#91a9bc!important;font-size:10px!important;line-height:1.65!important;margin-top:14px}
+.ev-source-line{margin:20px 0;color:#91a9bc;font-size:10px;line-height:1.8}.ev-source-line a,.catalog-note a{color:#8bdcff!important}
+.ev-capacity-number{font:800 42px Manrope;color:#f3f9ff;margin:20px 0 10px}.ev-capacity-number small{font-size:12px;font-weight:500;color:#9fb7c9}
+.ev-capacity-bar,.ev-progress-track{height:9px;border-radius:30px;background:rgba(170,205,225,.14);overflow:hidden}.ev-capacity-bar i,.ev-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2386bf,#48d69a)}
+.ev-capacity-foot{display:flex;justify-content:space-between;gap:10px;color:#a9c1d2;font-size:10px;margin-top:10px}
+.ev-live-status{display:block;color:#e8c78d;font:700 22px Manrope;margin:18px 0 6px}
+.ev-occupancy-placeholder{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--hp-line);border-radius:12px;margin-top:18px}
+.ev-port-icon{width:36px;height:36px;display:grid;place-items:center;background:rgba(123,220,255,.12);border-radius:10px;color:#7bdcff}
+.ev-occupancy-placeholder>div{display:flex;flex-direction:column;gap:4px;flex:1}.ev-occupancy-placeholder b{font-size:12px}.ev-occupancy-placeholder small{font-size:10px;color:#99b2c5}
+.ev-status-pill{font-size:8px;letter-spacing:.8px;padding:6px 8px;border-radius:30px;color:#e7ca95;background:rgba(208,161,89,.12);border:1px solid rgba(208,161,89,.25)}.ev-status-pill.busy{color:#ffc4a3}.ev-status-pill.live{color:#8de8bf;background:rgba(72,214,154,.1);border-color:rgba(72,214,154,.25)}
+.ev-queue-panel,.ev-time-estimator{margin-top:18px}.ev-queue-panel h2,.ev-time-estimator h2{margin-top:15px}
+.ev-demo-toggle{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:20px;padding:15px;border:1px solid var(--hp-line);border-radius:12px}
+.ev-demo-toggle>div{display:flex;flex-direction:column;gap:4px}.ev-demo-toggle b{font-size:12px}.ev-demo-toggle small{font-size:10px;color:#99b2c5}
+.ev-demo-toggle button{border:1px solid rgba(123,220,255,.35);border-radius:9px;background:rgba(123,220,255,.1);color:#9ce1ff;padding:10px 13px;font-size:10px;font-weight:700;cursor:pointer}
+.ev-queue-preview{margin-top:14px;padding:15px;border-radius:12px;background:rgba(208,161,89,.08);border:1px solid rgba(208,161,89,.24)}.ev-queue-preview b{display:block;margin-top:10px;color:#f1dfbf}.ev-queue-preview p{margin-bottom:0}
+.ev-estimator-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.ev-estimator-inputs label,.ev-payment-field{display:flex;flex-direction:column;gap:7px;color:#a9c1d2;font-size:10px;font-weight:700}
+.ev-estimator-inputs input,.ev-estimator-inputs select,.ev-payment-field input{width:100%;min-height:43px;border:1px solid rgba(124,190,226,.28);border-radius:9px;padding:0 11px;background:#0b2238;color:#f2f8fc;outline:none}
+.ev-estimator-inputs input:focus,.ev-estimator-inputs select:focus,.ev-payment-field input:focus{border-color:#7bdcff;box-shadow:0 0 0 3px rgba(123,220,255,.1)}
+.ev-estimate-result{padding:17px;border-radius:12px;border:1px solid rgba(72,214,154,.24);background:rgba(72,214,154,.07);display:flex;flex-direction:column;gap:5px}.ev-estimate-result span{font-size:10px;color:#a9c9bb}.ev-estimate-result b{font:700 25px Manrope;color:#91e7bc}.ev-estimate-result small{font-size:10px;color:#a6c5b6}
+.ev-start-session{margin-top:6px}.ev-start-session:disabled,.ev-pay-button:disabled{opacity:.45;cursor:not-allowed}
+.ev-session-dashboard{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.ev-session-primary h2{font-size:26px}
+.ev-battery-visual{display:flex;align-items:center;gap:13px;margin:24px 0 14px;color:#80e6b5}.ev-battery-visual svg{width:32px;height:32px}.ev-battery-visual b{font:800 34px Manrope;color:#f5fbff}.ev-battery-visual small{color:#9eb7c8;font-size:10px}
+.ev-session-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}
+.ev-session-metrics>div{display:flex;flex-direction:column;gap:6px;padding:13px;border:1px solid var(--hp-line);border-radius:10px}.ev-session-metrics small{font-size:8px;color:#91aabd;letter-spacing:.7px}.ev-session-metrics b{font:700 13px Manrope;color:#edf7ff}
+.ev-health-check,.ev-payment-success{display:flex;align-items:flex-start;gap:10px;padding:13px;border-radius:11px;background:rgba(72,214,154,.08);border:1px solid rgba(72,214,154,.22);color:#8fe5b8;margin:16px 0}
+.ev-health-check span,.ev-payment-success span{display:flex;flex-direction:column;gap:4px}.ev-health-check b,.ev-payment-success b{font-size:11px}.ev-health-check small,.ev-payment-success small{font-size:10px;color:#a5c9b6;line-height:1.6}
+.ev-session-details{margin:16px 0}.ev-session-details div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--hp-line)}.ev-session-details dt{color:#93adbf;font-size:10px}.ev-session-details dd{margin:0;color:#eaf5fc;font-size:10px;font-weight:700;text-align:right}
+.ev-payment-field{margin:16px 0}.ev-invoice-line,.ev-invoice-total{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--hp-line);font-size:11px;color:#a9c1d2}.ev-invoice-line b{color:#e9f5fc}.ev-invoice-total{border:0;margin-top:10px;color:#b8d4e5}.ev-invoice-total b{font:800 23px Manrope;color:#8fe5b8}
+.ev-payment-methods{display:grid;gap:9px;margin:16px 0}.ev-payment-methods button{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--hp-line);border-radius:11px;background:rgba(123,220,255,.035);color:#eaf5fc;text-align:left;cursor:pointer}.ev-payment-methods button.selected{border-color:#7bdcff;background:rgba(123,220,255,.1)}.ev-payment-methods button>svg{color:#7bdcff}.ev-payment-methods button span{display:flex;flex-direction:column;gap:4px}.ev-payment-methods b{font-size:11px}.ev-payment-methods small{font-size:9px;color:#96afc2}
+.ev-pay-button{width:100%;justify-content:center;margin-top:8px}
+.ev-page-next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0}.ev-page-next a{display:inline-flex;align-items:center;gap:8px;color:#8bdcff;text-decoration:none;font-size:11px}
+@media(max-width:760px){
+ .ev-service-actions-grid,.ev-method-grid,.ev-location-feature-grid,.ev-location-detail-grid,.ev-capacity-overview,.ev-payment-grid,.ev-session-dashboard{grid-template-columns:1fr}
+ .ev-map-panel{grid-template-columns:1fr}.ev-map-panel iframe{height:260px}
+ .ev-estimator-inputs{grid-template-columns:1fr}.ev-session-metrics{grid-template-columns:1fr 1fr}
+ .ev-subpage-hero{padding:30px 22px}.ev-info-panel{padding:19px}
+ .ev-action-row .public-btn-primary,.ev-action-row .public-btn-secondary{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.ev-service-action,.ev-method-card,.ev-info-panel{transition:none!important}}
