@@ -121,3 +121,38 @@ thead{background:rgba(4,18,31,.7)!important}th{color:#87a7be!important}
 .location-map-link:hover{background:rgba(48,139,181,.2);border-color:rgba(123,220,255,.55)}
 @media(max-width:800px){.demo-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-role-section{padding:19px;margin:35px 14px 20px}}
 @media(max-width:520px){.demo-role-grid{grid-template-columns:1fr}.demo-role-card{min-height:130px}}
+
+/* Shared interior, catalogue, customer and owner surfaces */
+body{background:radial-gradient(ellipse at 12% 8%,rgba(34,133,191,.24),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(73,84,181,.19),transparent 34%),radial-gradient(ellipse at 58% 92%,rgba(27,148,125,.13),transparent 42%),linear-gradient(145deg,#061321 0%,#0a1c30 48%,#071321 100%)!important}
+.inner-hero,.detail-hero{background:radial-gradient(ellipse at 76% 35%,rgba(49,153,202,.2),transparent 45%),linear-gradient(125deg,rgba(10,31,51,.96),rgba(6,22,39,.96))!important;border:1px solid var(--hp-line)!important;border-radius:22px!important;box-shadow:0 22px 62px rgba(0,0,0,.24)!important;color:#f1f8fd!important}
+.inner-hero h1,.detail-hero h1,.detail-hero-copy h1{color:#f3f9ff!important}
+.inner-hero p,.detail-hero p,.detail-hero-copy p{color:#b3c8d8!important}
+.inner-hero-meta,.inner-hero-meta span{color:#8fc9e7!important}
+.use-category-link,.catalog-card,.live-listing-card,.catalog-enquiry-card,.contact-assurance,.contact-options,.contact-enquiry-form,.about-story,.about-values,.property-discovery-tools,.property-disclosure-panel,.catalog-detail-block,.catalog-feature-grid article,.catalog-detail-list,.catalog-steps li,.customer-activity,.customer-demo-property,.customer-demo-detail-grid article,.customer-demo-stats article,.customer-service-cards article,.customer-account-card{background:linear-gradient(145deg,rgba(15,43,66,.93),rgba(7,24,41,.97))!important;border:1px solid var(--hp-line)!important;border-radius:15px!important;box-shadow:0 14px 40px rgba(0,0,0,.2)!important;color:#eaf5fc!important}
+.catalog-card h2,.catalog-card h3,.live-listing-card h2,.live-listing-card h3,.catalog-detail-layout h2,.contact-enquiry-form h2,.about-values h3,.customer-activity h2,.customer-demo-property h3,.customer-demo-detail-grid h3,.customer-service-cards h3{color:#f3f9ff!important}
+.catalog-card p,.live-listing-card p,.catalog-detail-layout p,.contact-layout p,.about-story p,.about-values p,.customer-activity p,.customer-demo-property p,.customer-demo-detail-grid p,.customer-service-cards p{color:#b2c7d7!important}
+.catalog-overline,.catalog-location,.catalog-card-facts,.listing-spec-grid,.listing-cost-row,.listing-lease-row,.property-results-count,.property-disclosure-grid,.catalog-note{color:#a9bfd0!important}
+.property-search,.property-sort,.listing-filter-row,.contact-enquiry-form input,.contact-enquiry-form textarea,.contact-enquiry-form select{background:rgba(5,20,34,.88)!important;border:1px solid rgba(123,190,226,.25)!important;color:#edf7ff!important}
+.property-search input,.contact-enquiry-form input,.contact-enquiry-form textarea,.contact-enquiry-form select{color:#edf7ff!important}
+.property-search input::placeholder,.contact-enquiry-form input::placeholder,.contact-enquiry-form textarea::placeholder{color:#7f9bb1!important}
+.property-discovery-tools label,.contact-enquiry-form label,.contact-consent,.contact-form-note,.rental-demo-disclaimer,.customer-disclaimer{color:#a9bfd0!important}
+.catalog-card a,.catalog-detail-layout a,.customer-activity a,.customer-service-cards a,.about-story a{color:#aeeaff!important}
+.listing-empty,.listing-empty p,.customer-empty,.customer-empty p{color:#a9bfd0!important}
+.customer-welcome h1,.customer-demo-heading h2{color:#f4f9ff!important}
+.customer-welcome p,.customer-demo-heading p{color:#afc5d6!important}
+.customer-live-row{border-color:rgba(123,190,226,.16)!important;color:#e9f5fc!important}
+.customer-live-row b,.customer-live-row strong{color:#f2f8fd!important}
+.demo-flag{background:rgba(72,214,154,.12)!important;border:1px solid rgba(72,214,154,.28)!important;color:#8be8bd!important}
+.owner-app{background:transparent!important;color:#eaf5fc!important}
+.owner-sidebar{background:rgba(5,18,31,.97)!important;border-color:var(--hp-line)!important;box-shadow:12px 0 40px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)}
+.owner-main{background:transparent!important}
+.owner-topbar{background:rgba(5,18,31,.88)!important;border-color:var(--hp-line)!important;backdrop-filter:blur(20px)!important}
+.owner-panel,.owner-kpi-grid>article,.owner-modal,.owner-filterbar,.owner-table-panel,.owner-collection-panel,.owner-activity-panel{background:linear-gradient(145deg,rgba(15,43,66,.94),rgba(7,24,41,.97))!important;border:1px solid var(--hp-line)!important;color:#eaf5fc!important;box-shadow:0 14px 40px rgba(0,0,0,.2)!important}
+.owner-page-heading h1,.owner-panel h2,.owner-panel h3,.owner-kpi-top b,.owner-collection-total,.owner-person b,.owner-client-cell b{color:#f2f8fd!important}
+.owner-page-heading p,.owner-panel p,.owner-eyebrow,.owner-section-label,.owner-table-wrap th,.owner-table-wrap td,.owner-detail-line{color:#a9bfd0!important}
+.owner-table-wrap th,.owner-table-wrap td{border-color:rgba(123,190,226,.14)!important}
+.owner-filterbar input,.owner-filterbar select,.owner-modal input,.owner-modal select,.owner-modal textarea{background:#071b2d!important;border:1px solid var(--hp-line)!important;color:#f3f9ff!important}
+.owner-primary-btn{background:linear-gradient(110deg,#176da7,#258cc2)!important;border:1px solid rgba(123,220,255,.45)!important;color:#fff!important}
+.owner-demo-pill{background:rgba(72,214,154,.13)!important;color:#8be8bd!important;border:1px solid rgba(72,214,154,.3)!important}
+.owner-security{background:rgba(17,50,70,.62)!important;border:1px solid var(--hp-line)!important}
+@media(max-width:720px){.inner-hero,.detail-hero{border-radius:15px!important}.demo-role-section{margin-inline:12px}}
