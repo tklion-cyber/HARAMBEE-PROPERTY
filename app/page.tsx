@@ -26,7 +26,7 @@ export default function HomePage() {
           <p>Discover homes, workspaces and essential services in one clear, easy-to-use place. Explore the details, compare your options and take the next step with confidence.</p>
           <div className="minimal-actions">
             <Link className="minimal-primary" href="/properties">Explore properties <ArrowRight size={16}/></Link>
-            <Link className="minimal-secondary" href="/services">Explore all services <ArrowUpRight size={15}/></Link>
+            <Link className="minimal-secondary" href="/services">Explore all services <ArrowUpRight size={15}/></Link><Link className="minimal-secondary" href="/demos">See how it works <ArrowUpRight size={15}/></Link>
           </div>
           <div className="minimal-trust"><ShieldCheck size={16}/><span>Clear property information. A simpler way to move forward.</span></div>
         </div>
