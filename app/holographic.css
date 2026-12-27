@@ -240,3 +240,27 @@ textarea{min-height:120px;resize:vertical}
  .service-operations-band{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Interactive calculators: keep estimates legible and consistent with the shared system */
+.decision-tool{width:min(1180px,calc(100% - 64px));margin:var(--hp-space-section) auto!important;padding:clamp(20px,4vw,38px)!important;border:1px solid rgba(123,190,226,.25)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(17,47,72,.96),rgba(7,24,41,.98))!important;color:#edf7ff!important;box-shadow:0 22px 60px rgba(0,0,0,.3)!important}
+.decision-tool-heading h2{font:800 clamp(30px,4vw,46px)/1.08 var(--hp-font-display)!important;letter-spacing:-.055em!important;color:#f3f9ff!important}
+.decision-tool-heading h2 em{color:#7bdcff!important}
+.decision-tool-heading p,.decision-assumptions p{color:#bed0de!important;font-size:13px!important;line-height:1.75!important}
+.decision-tool label{color:#d8e8f3!important;font-size:11px!important}
+.decision-tool input,.decision-tool select{background:#071b2d!important;border:1px solid rgba(123,190,226,.3)!important;color:#f3f9ff!important;border-radius:10px!important;min-height:44px}
+.decision-tool input:focus,.decision-tool select:focus{border-color:#7bdcff!important;box-shadow:0 0 0 3px rgba(123,220,255,.1)!important}
+.decision-result-main{background:linear-gradient(135deg,#073c61,#0a6b83)!important;border:1px solid rgba(123,220,255,.3)!important}
+.decision-result-main strong{color:#fff!important}
+.decision-result-main span,.decision-result-main small{color:#d2eff9!important}
+.decision-result-grid article,.decision-addon-list{background:rgba(5,22,38,.72)!important;border:1px solid rgba(123,190,226,.22)!important;color:#edf7ff!important}
+.decision-result-grid span,.decision-queue p,.decision-queue li{color:#b7ccdb!important}
+.decision-result-grid b,.decision-queue h3,.decision-addon-list>b{color:#f4f9fd!important}
+.decision-result-grid svg,.decision-assumptions svg{color:#7bdcff!important}
+.decision-queue,.wash-option-summary,.decision-tool .decision-toggle{background:rgba(34,73,100,.42)!important;border:1px solid rgba(123,190,226,.18)!important;color:#eff8fd!important}
+.decision-queue-total{border-color:rgba(123,190,226,.2)!important;color:#c5d8e5!important}
+.decision-queue-total b{color:#7bdcff!important}
+.decision-addon-list label{border-color:rgba(123,190,226,.16)!important;color:#dceaf3!important}
+.decision-addon-list strong,.wash-option-summary span{color:#7bdcff!important}
+.decision-assumptions{border-color:rgba(123,190,226,.2)!important}
+.decision-source-note{color:#9fb7c8!important}
+@media(max-width:760px){.decision-tool{width:calc(100% - 32px);margin:48px auto!important}}
