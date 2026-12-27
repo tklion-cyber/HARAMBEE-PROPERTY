@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./holographic.css";
 import { ConnectionHub } from "../components/connection-hub";
 
 export const metadata: Metadata = {
