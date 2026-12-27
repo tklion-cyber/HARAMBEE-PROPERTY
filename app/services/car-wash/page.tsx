@@ -12,8 +12,11 @@ const menu = [
   ["Specialist add-ons","Optional services such as upholstery spot treatment, tyre dressing or protective finish where offered.","Confirmed at assessment","Optional extras"]
 ];
 const sites = [
-  ["Bishoftu Central Car Wash","Bishoftu · Central district","Proposed primary location for individual vehicles and business fleet."],
-  ["Adama City Vehicle Care","Adama · City service area","Proposed service point for local customers and approved fleet vehicles."]
+  ["Bishoftu Central Car Wash","Bishoftu · Central district","Proposed primary location for individual vehicles and business fleet.","Demo capacity: 3 wash bays · exterior, interior and full wash · queue and hours not live."],
+  ["Adama City Vehicle Care","Adama · City service area","Proposed service point for local customers and approved fleet vehicles.","Demo capacity: 2 wash bays · sedan, SUV and pickup menu · final packages and tariffs pending."],
+  ["Main Campus Auto Care","Bishoftu · Main campus service area","Proposed convenience wash point for campus visitors and authorised staff.","Demo capacity: 2 wash bays · exterior wash and interior refresh · booking rules to be approved."],
+  ["Campus 02 Wash & Detail","Bishoftu · Campus 02","Proposed vehicle-care point for the second campus service zone.","Demo capacity: 2 wash bays · full wash and detailing assessment · water-reclaim design required."],
+  ["Adama Staff Fleet Wash","Adama · Staff and fleet parking area","Proposed scheduled service for approved university and department fleets.","Demo capacity: fleet booking windows · consolidated job cards · operator capacity to be confirmed."]
 ];
 const journey = [
   "Choose a service location and review the confirmed menu, opening hours and booking rules.",
@@ -59,7 +62,7 @@ export default function CarWashPage() {
 
     <section className="section-wrap service-location-section">
       <div className="section-intro"><div><span className="section-kicker">03 / SERVICE LOCATIONS</span><h2>Vehicle care<br/><em>close to you.</em></h2></div><p>These are proposed HARAMBEE PROPERTY service locations. Exact addresses, opening hours, contact details, bay capacity and live operating availability require operator confirmation.</p></div>
-      <div className="service-location-grid wash-locations">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><CarFront/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Service coverage</dt><dd>Individual vehicles · approved business fleet</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
+      <div className="service-location-grid wash-locations">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><CarFront/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Service coverage</dt><dd>{s[3]}</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
     </section>
 
     <CarWashEstimator/>
