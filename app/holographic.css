@@ -264,3 +264,81 @@ textarea{min-height:120px;resize:vertical}
 .decision-assumptions{border-color:rgba(123,190,226,.2)!important}
 .decision-source-note{color:#9fb7c8!important}
 @media(max-width:760px){.decision-tool{width:calc(100% - 32px);margin:48px auto!important}}
+
+
+/* Motion language — deliberate, responsive and accessibility-aware */
+:root{
+  --hp-ease:cubic-bezier(.2,.72,.24,1);
+  --hp-motion-fast:180ms;
+  --hp-motion-base:320ms;
+  --hp-motion-slow:720ms;
+}
+.motion-pending{opacity:0;transform:translate3d(0,26px,0);transition:opacity var(--hp-motion-slow) var(--hp-ease),transform var(--hp-motion-slow) var(--hp-ease);transition-delay:calc(var(--motion-order,0)*55ms)}
+.motion-pending.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.motion-pending .minimal-property-card,
+.motion-pending .minimal-quick-card,
+.motion-pending .minimal-service-list>a,
+.motion-pending .use-category-link,
+.motion-pending .service-card,
+.motion-pending .demo-choice,
+.motion-pending .demo-role-card,
+.motion-pending .principle-grid>article,
+.motion-pending .live-listing-card{
+  opacity:0;transform:translate3d(0,18px,0) scale(.985);
+  transition:opacity 560ms var(--hp-ease),transform 560ms var(--hp-ease),border-color 220ms ease,box-shadow 220ms ease;
+}
+.motion-pending.is-visible .minimal-property-card,
+.motion-pending.is-visible .minimal-quick-card,
+.motion-pending.is-visible .minimal-service-list>a,
+.motion-pending.is-visible .use-category-link,
+.motion-pending.is-visible .service-card,
+.motion-pending.is-visible .demo-choice,
+.motion-pending.is-visible .demo-role-card,
+.motion-pending.is-visible .principle-grid>article,
+.motion-pending.is-visible .live-listing-card{
+  opacity:1;transform:translate3d(0,0,0) scale(1);
+}
+.motion-pending.is-visible :is(.minimal-property-card,.minimal-quick-card,.minimal-service-list>a,.use-category-link,.service-card,.demo-choice,.demo-role-card,.principle-grid>article,.live-listing-card):nth-child(2){transition-delay:90ms}
+.motion-pending.is-visible :is(.minimal-property-card,.minimal-quick-card,.minimal-service-list>a,.use-category-link,.service-card,.demo-choice,.demo-role-card,.principle-grid>article,.live-listing-card):nth-child(3){transition-delay:150ms}
+.motion-pending.is-visible :is(.minimal-property-card,.minimal-quick-card,.minimal-service-list>a,.use-category-link,.service-card,.demo-choice,.demo-role-card,.principle-grid>article,.live-listing-card):nth-child(4){transition-delay:210ms}
+.motion-pending.is-visible :is(.minimal-property-card,.minimal-quick-card,.minimal-service-list>a,.use-category-link,.service-card,.demo-choice,.demo-role-card,.principle-grid>article,.live-listing-card):nth-child(n+5){transition-delay:260ms}
+.minimal-hero-gallery img,.minimal-property-image img,.service-card img,.live-listing-card img{transition:transform 850ms var(--hp-ease),filter 500ms ease}
+.minimal-gallery-main:hover img,.minimal-gallery-tile:hover img,.minimal-property-card:hover img,.live-listing-card:hover img{transform:scale(1.045);filter:saturate(1.02) contrast(1.06)}
+.minimal-hero-copy,.inner-hero>*{animation:hp-rise-in 760ms var(--hp-ease) both}
+.minimal-hero-copy>*:nth-child(2){animation-delay:80ms}
+.minimal-hero-copy>*:nth-child(3){animation-delay:140ms}
+.minimal-hero-copy>*:nth-child(4){animation-delay:200ms}
+.minimal-hero-gallery{animation:hp-fade-in 950ms var(--hp-ease) both;animation-delay:100ms}
+.minimal-hero-gallery:after,.inner-hero:after{content:"";position:absolute;inset:auto 8% 0;height:1px;background:linear-gradient(90deg,transparent,rgba(123,220,255,.65),transparent);pointer-events:none;opacity:.65}
+.minimal-hero-gallery{position:relative}
+.minimal-hero:before{content:"";position:absolute;width:38vw;height:38vw;max-width:560px;max-height:560px;left:32%;top:-24%;border-radius:50%;background:radial-gradient(circle,rgba(38,151,211,.12),transparent 68%);filter:blur(16px);pointer-events:none;animation:hp-ambient-drift 14s ease-in-out infinite alternate}
+.minimal-hero{position:relative;isolation:isolate}
+:is(a.minimal-primary,a.minimal-secondary,a.public-btn-primary,a.public-btn-secondary,button.primary-btn,button.outline-btn,.demo-choice-link,.connection-launch){will-change:transform}
+:is(a.minimal-primary,a.minimal-secondary,a.public-btn-primary,a.public-btn-secondary,button.primary-btn,button.outline-btn,.demo-choice-link):active{transform:translateY(1px) scale(.985)}
+:is(.minimal-quick-card,.minimal-property-card,.minimal-service-list>a,.use-category-link,.service-card,.demo-role-card,.demo-choice,.live-listing-card){transition:transform 280ms var(--hp-ease),border-color 220ms ease,box-shadow 280ms ease}
+:is(.minimal-quick-card,.minimal-property-card,.minimal-service-list>a,.use-category-link,.service-card,.demo-role-card,.demo-choice,.live-listing-card):focus-visible{outline:2px solid var(--hp-cyan);outline-offset:4px}
+.connection-panel{transform-origin:bottom right;animation:hp-panel-in 260ms var(--hp-ease) both}
+.connection-launch svg{transition:transform 240ms var(--hp-ease)}
+.connection-launch:hover svg{transform:rotate(-10deg) scale(1.08)}
+.public-header{transition:background 240ms ease,border-color 240ms ease,box-shadow 240ms ease}
+.public-nav a,.public-header-actions a{transition:color 180ms ease,transform 180ms ease}
+.public-nav a:hover,.public-header-actions a:hover{transform:translateY(-1px)}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{scroll-margin-block:100px}
+@keyframes hp-rise-in{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes hp-fade-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@keyframes hp-panel-in{from{opacity:0;transform:translate3d(0,10px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes hp-ambient-drift{from{transform:translate3d(-2%,0,0) scale(.94)}to{transform:translate3d(3%,5%,0) scale(1.08)}}
+@media(max-width:760px){
+  .motion-pending{transform:translate3d(0,16px,0)}
+  .minimal-hero:before{width:70vw;height:70vw;left:10%;top:-10%}
+  .minimal-actions>*{flex:1 1 100%}
+  .public-header-actions{gap:8px}
+}
+@media(hover:none){
+  .minimal-property-card:hover,.minimal-quick-card:hover,.minimal-service-list>a:hover,.use-category-link:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .motion-pending,.motion-pending .minimal-property-card,.motion-pending .minimal-quick-card,.motion-pending .minimal-service-list>a,.motion-pending .use-category-link,.motion-pending .service-card,.motion-pending .demo-choice,.motion-pending .demo-role-card,.motion-pending .principle-grid>article,.motion-pending .live-listing-card{opacity:1!important;transform:none!important}
+}
