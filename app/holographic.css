@@ -537,3 +537,14 @@ textarea{min-height:120px;resize:vertical}
  .ev-capacity-foot{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.demo-choice,.demo-role-card,.ev-service-action{transition:none!important}}
+
+.customer-quick-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 25px}
+.customer-quick-nav a{display:flex;align-items:center;gap:11px;min-width:0;padding:14px;border:1px solid var(--hp-line);border-radius:13px;background:linear-gradient(145deg,rgba(15,43,66,.96),rgba(7,24,41,.99));color:#eaf5fc;text-decoration:none;transition:transform 220ms var(--hp-ease),border-color 220ms ease,background 220ms ease}
+.customer-quick-nav a:hover{transform:translateY(-3px);border-color:rgba(123,220,255,.55);background:linear-gradient(145deg,rgba(19,56,84,.98),rgba(8,29,48,.99))}
+.customer-quick-nav a>svg:first-child{width:19px;height:19px;flex:0 0 19px;color:#7bdcff}
+.customer-quick-nav a>svg:last-child{width:14px;height:14px;flex:0 0 14px;margin-left:auto;color:#8be4bf}
+.customer-quick-nav a span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.customer-quick-nav b{font:700 11px Manrope;color:#f3f9ff}
+.customer-quick-nav small{font-size:9px;line-height:1.5;color:#9fb7c9}
+@media(max-width:760px){.customer-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.customer-quick-nav a{padding:12px;gap:8px}}
+@media(max-width:420px){.customer-quick-nav{grid-template-columns:1fr}}
