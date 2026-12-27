@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { getSupabaseClient, isStaffRole } from "../../lib/supabase/client";
 import type { FormEvent } from "react";
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bell, Building2, CalendarDays,
+  Activity, ArrowDownRight, ArrowUpRight, ArrowRight, Bell, Building2, CalendarDays,
   CheckCircle2, ChevronDown, CircleDollarSign, ClipboardList, FileText,
   Home, LayoutDashboard, Menu, Plus, Search, Settings, ShieldCheck,
   Users, Wrench, X, Languages, MapPin, MoreHorizontal, TrendingUp,
