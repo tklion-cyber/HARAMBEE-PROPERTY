@@ -62,7 +62,7 @@ export default function CarWashPage() {
 
     <section className="section-wrap service-location-section">
       <div className="section-intro"><div><span className="section-kicker">03 / SERVICE LOCATIONS</span><h2>Vehicle care<br/><em>close to you.</em></h2></div><p>These are proposed HARAMBEE PROPERTY service locations. Exact addresses, opening hours, contact details, bay capacity and live operating availability require operator confirmation.</p></div>
-      <div className="service-location-grid wash-locations">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><CarFront/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Service coverage</dt><dd>{s[3]}</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
+      <div className="service-location-grid wash-locations">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><CarFront/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Service coverage</dt><dd>{s[3]}</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span><a className="location-map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[1])}`} target="_blank" rel="noreferrer"><MapPin size={13}/> Find this area on map</a></article>)}</div>
     </section>
 
     <CarWashEstimator/>
