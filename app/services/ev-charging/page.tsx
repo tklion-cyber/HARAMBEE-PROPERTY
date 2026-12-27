@@ -4,9 +4,12 @@ import { PageShell } from "../../../components/page-shell";
 import { EvChargingEstimator, EvPortBoard } from "../../../components/service-estimators";
 
 const sites = [
-  ["Bishoftu Central Charging Hub","Bishoftu · Central district","Proposed primary charging point for visitors and business fleet."],
-  ["Adama City Charge Point","Adama · City service area","Proposed city charging point; final AC/DC equipment is subject to an electrical and demand assessment."],
-  ["Bishoftu Business District Charge Point","Bishoftu · Business district","Proposed destination charging for staff and authorised guests."]
+  ["Bishoftu Central Charging Hub","Bishoftu · Central district","Proposed primary charging point for visitors and business fleet.","Demo layout: 2 ports · AC destination + DC fast option · tariff and opening hours pending operator approval."],
+  ["Adama City Charge Point","Adama · City service area","Proposed city charging point; final AC/DC equipment is subject to an electrical and demand assessment.","Demo layout: 2 ports · public access concept · connector, power, access rules and tariff to be confirmed."],
+  ["Bishoftu Business District Charge Point","Bishoftu · Business district","Proposed destination charging for staff and authorised guests.","Demo layout: 4 AC ports · staff/visitor parking concept · access controlled by campus/site rules."],
+  ["Main Campus Staff Parking Hub","Bishoftu · Main campus parking zone","Proposed workplace charging for university staff and approved visitors.","Demo layout: 6 AC ports · long-stay charging concept · load management and bay markings required."],
+  ["Adama Campus Visitor Charge Hub","Adama · University visitor area","Proposed visitor-facing charge point for campus events and approved guests.","Demo layout: 2 dual-standard ports under assessment · operating hours and gate access pending."],
+  ["Bishoftu East Residence Charge Point","Bishoftu · East residential quarter","Proposed overnight destination charging for authorised residents.","Demo layout: 4 AC ports · resident access concept · billing and parking policy not configured."]
 ];
 const journey = [
   "Choose a service location and review its access instructions, operating hours and any parking rules.",
@@ -58,7 +61,7 @@ export default function ChargingPage() {
 
     <section className="section-wrap service-location-section">
       <div className="section-intro"><div><span className="section-kicker">03 / LOCATION DIRECTORY</span><h2>Charging across<br/><em>the location network.</em></h2></div><p>These are proposed directory entries from the project plan. Exact addresses, live port counts, connector specifications, tariffs and operating hours must be confirmed by the operator before public launch.</p></div>
-      <div className="service-location-grid">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><BatteryCharging/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Information to publish</dt><dd>Address · access · connector · power · tariff · hours</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
+      <div className="service-location-grid">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><BatteryCharging/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Information to publish</dt><dd>{s[3]}</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
     </section>
 
     <section className="section-wrap service-detail-section">
