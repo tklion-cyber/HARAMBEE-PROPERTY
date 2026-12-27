@@ -101,3 +101,23 @@ thead{background:rgba(4,18,31,.7)!important}th{color:#87a7be!important}
 .footer{color:#88a2b8!important;border-color:var(--hp-line)!important}
 @media(max-width:760px){.public-header{backdrop-filter:blur(16px)}.service-detail-hero{border-radius:16px!important}.sidebar{background:#061a2c!important}.topbar{background:rgba(5,18,31,.96)!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Demo role directory and area-level map links */
+.demo-role-section{max-width:1100px;margin:52px auto 26px;padding:28px;border:1px solid var(--hp-line);border-radius:20px;background:linear-gradient(145deg,rgba(12,37,59,.82),rgba(5,21,37,.9));box-shadow:0 20px 54px rgba(0,0,0,.2)}
+.demo-role-heading{max-width:640px;margin:0 auto 26px;text-align:center}
+.demo-role-heading>span{font-size:9px;letter-spacing:1.6px;font-weight:800;color:var(--hp-cyan)}
+.demo-role-heading h2{font:800 clamp(25px,3vw,38px)/1.12 Manrope,sans-serif;color:#f2f8fd;margin:13px 0}
+.demo-role-heading h2 em{font-style:normal;color:var(--hp-cyan)}
+.demo-role-heading p{font-size:12px;line-height:1.8;color:#a9bed0}
+.demo-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.demo-role-card{min-height:155px;padding:17px;border-radius:13px;text-decoration:none;display:flex;flex-direction:column;gap:9px;background:linear-gradient(145deg,rgba(23,61,88,.82),rgba(7,25,43,.94));border:1px solid rgba(123,190,226,.2);transition:transform .2s,border-color .2s,box-shadow .2s}
+.demo-role-card:hover{transform:translateY(-3px);border-color:rgba(123,220,255,.6);box-shadow:0 12px 32px rgba(40,150,200,.13)}
+.demo-role-card>span{font-size:8px;letter-spacing:1.2px;color:#80b9d8;font-weight:800}
+.demo-role-card>b{font:700 15px Manrope;color:#f3f9ff}
+.demo-role-card>small{font-size:10px;line-height:1.6;color:#adc4d5;flex:1}
+.demo-role-card>i{font-size:10px;font-style:normal;font-weight:700;color:var(--hp-cyan)}
+.demo-role-customer{border-color:rgba(72,214,154,.32);background:linear-gradient(145deg,rgba(20,74,68,.7),rgba(7,30,40,.94))}
+.location-map-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 11px;border:1px solid rgba(123,220,255,.28);border-radius:8px;color:#aeeaff!important;text-decoration:none;font-size:10px;font-weight:700;background:rgba(48,139,181,.1)}
+.location-map-link:hover{background:rgba(48,139,181,.2);border-color:rgba(123,220,255,.55)}
+@media(max-width:800px){.demo-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-role-section{padding:19px;margin:35px 14px 20px}}
+@media(max-width:520px){.demo-role-grid{grid-template-columns:1fr}.demo-role-card{min-height:130px}}
