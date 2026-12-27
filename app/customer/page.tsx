@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Building2, CalendarDays, FileText, LogOut, Receipt, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, FileText, LogOut, Receipt, ShieldCheck, CarFront, PlugZap, MessageCircle } from "lucide-react";
 import { PageShell } from "../../components/page-shell";
 import { getSupabaseClient, isStaffRole } from "../../lib/supabase/client";
 
@@ -55,6 +55,12 @@ export default function CustomerPortal(){
  return <PageShell>
   <section className="customer-content section-wrap customer-live-account">
    <div className="customer-welcome"><div><span className="section-kicker">HARAMBEE PROPERTY / CUSTOMER PORTAL</span><h1>Your account.<br/><em>Your records.</em></h1><p>{email ? "Signed in as " + email : "Your personal property and service information."}</p></div><div className="customer-status">{isDemo?<span className="demo-flag">CLIENT DEMO · SAMPLE DATA</span>:<span className="demo-flag">SECURE ACCOUNT</span>}<b>Welcome, {name}</b>{isDemo?<Link className="account-action" href="/properties">Browse properties <ArrowRight size={13}/></Link>:<button type="button" className="account-action" onClick={signOut}><LogOut size={14}/> Sign out</button>}</div></div>
+   <nav className="customer-quick-nav" aria-label="Customer quick links">
+    <Link href="/properties"><Building2/><span><b>Browse properties</b><small>Find a place to rent or buy</small></span><ArrowRight/></Link>
+    <Link href="/services/ev-charging"><PlugZap/><span><b>EV charging</b><small>Find a charging location</small></span><ArrowRight/></Link>
+    <Link href="/services/car-wash"><CarFront/><span><b>Car wash</b><small>Explore vehicle-care services</small></span><ArrowRight/></Link>
+    <Link href="/contact"><MessageCircle/><span><b>Contact support</b><small>Ask a question or request help</small></span><ArrowRight/></Link>
+   </nav>
    {loading&&<div className="customer-account-card"><p>Loading your account securely…</p></div>}
    {error&&<div className="customer-account-card" role="alert"><h3>Account connection</h3><p>{error}</p><Link className="account-action" href="/contact">Contact support <ArrowRight size={13}/></Link></div>}
    {!loading&&!error&&<>
