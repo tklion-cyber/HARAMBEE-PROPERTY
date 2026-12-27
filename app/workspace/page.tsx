@@ -23,7 +23,17 @@ const initialProperties: Property[] = [
   { id: "HP-002", name: "Commercial Unit 04", branch: "Central Branch", type: "Commercial", status: "Available", location: "Bishoftu", rent: 24000, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" },
   { id: "HP-003", name: "Guest House — Room 12", branch: "Adama Branch", type: "Accommodation", status: "Rented", location: "Adama", rent: 12000, tenant: "Sample Tenant B", listing: "Rent", salePrice: 0, photos: [], leaseStart: "01 Oct 2026", leaseEnd: "31 Mar 2027", leaseMonths: 6, paidMonths: 3, paidAmount: 36000, totalAmount: 72000, paymentStatus: "Partially paid", lastPayment: "10 Dec 2026", nextDue: "10 Jan 2027", agreement: "AGR-2026-021", deposit: 12000 },
   { id: "HP-004", name: "Office Building — 2F", branch: "Central Branch", type: "Office", status: "Under maintenance", location: "Bishoftu", rent: 32000, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" },
-  { id: "HP-005", name: "Staff Residence — Block C", branch: "Bishoftu Branch", type: "Residential", status: "Available", location: "Bishoftu", rent: 16500, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" }
+  { id: "HP-005", name: "Staff Residence — Block C", branch: "Bishoftu Branch", type: "Residential", status: "Available", location: "Bishoftu", rent: 16500, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" },
+  { id: "HP-006", name: "Family Residence — Garden Wing", branch: "Central Branch", type: "Residential", status: "Available", location: "Bishoftu · University district", rent: 28500, tenant: "—", listing: "Rent", salePrice: 0, photos: [], deposit: 28500, paymentStatus: "Awaiting tenant", agreement: "Not assigned" },
+  { id: "HP-007", name: "Guest House — Suite 08", branch: "Adama Branch", type: "Accommodation", status: "Reserved", location: "Adama · Campus guest quarter", rent: 14500, tenant: "Demo applicant", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "Reservation pending", agreement: "AGR-D-008" },
+  { id: "HP-008", name: "Retail Pavilion — Unit 02", branch: "Central Branch", type: "Commercial", status: "Available", location: "Bishoftu · Main access road", rent: 29500, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" },
+  { id: "HP-009", name: "Professional Office — Suite 3B", branch: "Bishoftu Branch", type: "Office", status: "Rented", location: "Bishoftu · Business zone", rent: 36000, tenant: "Sample Consulting Group", listing: "Rent", salePrice: 0, photos: [], leaseStart: "01 Sep 2026", leaseEnd: "31 Aug 2027", leaseMonths: 12, paidMonths: 4, paidAmount: 144000, totalAmount: 432000, paymentStatus: "Partially paid", lastPayment: "02 Dec 2026", nextDue: "02 Jan 2027", agreement: "AGR-2026-033", deposit: 36000 },
+  { id: "HP-010", name: "Workshop & Storage Bay", branch: "Adama Branch", type: "Warehouse", status: "Under maintenance", location: "Adama · Logistics zone", rent: 42000, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" },
+  { id: "HP-011", name: "Two-bedroom Residence — East", branch: "Campus 02", type: "Residential", status: "Rented", location: "Bishoftu · East residential area", rent: 22500, tenant: "Sample Tenant C", listing: "Rent", salePrice: 0, photos: [], leaseStart: "01 Aug 2026", leaseEnd: "31 Jul 2027", leaseMonths: 12, paidMonths: 5, paidAmount: 112500, totalAmount: 270000, paymentStatus: "Partially paid", lastPayment: "01 Dec 2026", nextDue: "01 Jan 2027", agreement: "AGR-2026-029", deposit: 22500 },
+  { id: "HP-012", name: "Campus Café Retail Unit", branch: "Campus 03", type: "Commercial", status: "Available", location: "Bishoftu · Campus 03", rent: 18500, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" },
+  { id: "HP-013", name: "Administration Annex — Floor 1", branch: "Central Branch", type: "Office", status: "Reserved", location: "Bishoftu · Central campus", rent: 51000, tenant: "Demo department", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "Reservation pending", agreement: "AGR-D-013" },
+  { id: "HP-014", name: "Development Parcel — East Gate", branch: "Campus 02", type: "Land", status: "Available", location: "Bishoftu · Expansion zone", rent: 0, tenant: "—", listing: "Sale", salePrice: 2850000, photos: [], paymentStatus: "No active account", agreement: "Subject to institutional approval" },
+  { id: "HP-015", name: "Staff Apartment — Block D", branch: "Adama Branch", type: "Residential", status: "Available", location: "Adama · Staff housing", rent: 19500, tenant: "—", listing: "Rent", salePrice: 0, photos: [], paymentStatus: "No active account", agreement: "Not assigned" }
 ];
 
 const nav = [
@@ -62,11 +72,20 @@ export default function HomePage() {
   useEffect(() => {
     let activeRequest = true;
     const connect = async () => {
-      const isEmployeeDemo = new URLSearchParams(window.location.search).get("demo") === "employee";
-      if (isEmployeeDemo) {
+      const demoRole = new URLSearchParams(window.location.search).get("demo");
+      const demoAccounts: Record<string,{name:string;role:string}> = {
+        employee:{name:"Employee Demo",role:"demo_employee"},
+        director:{name:"Demo · Property Director",role:"property_director"},
+        property:{name:"Demo · Property Officer",role:"property_officer"},
+        finance:{name:"Demo · Finance Officer",role:"finance_officer"},
+        maintenance:{name:"Demo · Maintenance Officer",role:"maintenance_officer"},
+        sales:{name:"Demo · Sales Officer",role:"sales_officer"},
+        auditor:{name:"Demo · Internal Auditor",role:"auditor"}
+      };
+      if (demoRole && demoAccounts[demoRole]) {
         if (activeRequest) {
-          setAccountName("Employee Demo");
-          setAccountRole("demo_employee");
+          setAccountName(demoAccounts[demoRole].name);
+          setAccountRole(demoAccounts[demoRole].role);
           setAccessState("preview");
         }
         return;
