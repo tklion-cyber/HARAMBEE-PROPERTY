@@ -61,7 +61,7 @@ export default function ChargingPage() {
 
     <section className="section-wrap service-location-section">
       <div className="section-intro"><div><span className="section-kicker">03 / LOCATION DIRECTORY</span><h2>Charging across<br/><em>the location network.</em></h2></div><p>These are proposed directory entries from the project plan. Exact addresses, live port counts, connector specifications, tariffs and operating hours must be confirmed by the operator before public launch.</p></div>
-      <div className="service-location-grid">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><BatteryCharging/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Information to publish</dt><dd>{s[3]}</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span></article>)}</div>
+      <div className="service-location-grid">{sites.map((s,i)=><article className="service-location-card" key={s[0]}><div className="service-location-top"><span>0{i+1}</span><span className="service-location-icon"><BatteryCharging/></span></div><h3>{s[0]}</h3><p className="service-location-campus"><MapPin size={13}/>{s[1]}</p><p>{s[2]}</p><dl><div><dt>Information to publish</dt><dd>{s[3]}</dd></div></dl><span className="service-status-planned">PROPOSED SERVICE DIRECTORY</span><a className="location-map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[1])}`} target="_blank" rel="noreferrer"><MapPin size={13}/> Find this area on map</a></article>)}</div>
     </section>
 
     <section className="section-wrap service-detail-section">
