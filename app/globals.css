@@ -2055,3 +2055,49 @@ button:disabled{opacity:.48!important;cursor:not-allowed!important;filter:satura
 .connection-note{display:flex;align-items:flex-start;gap:6px;color:#9EADBE;font-size:9px;line-height:1.45;margin-top:13px}
 .connection-note svg{flex-shrink:0;color:#67D5E8}
 @media(max-width:520px){.connection-hub{right:14px;bottom:14px}.connection-launch{height:50px;padding:0 16px}.connection-panel{right:-2px;bottom:62px;padding:16px}}
+
+
+/* Purpose-built customer, staff, property and service surfaces */
+.customer-content,.customer-welcome,.customer-account-card,.customer-activity,.customer-services-hub,
+.customer-demo-overview,.customer-demo-property,.customer-timeline,.customer-demo-request,
+.customer-document-row,.property-panel,.property-detail-modal,.workspace-access-card,
+.property-filter-row,.rental-showcase-card,.ops-port,.ops-session-panel,.ops-billing,
+.wash-service,.wash-booking,.service-location-card,.service-ops-panel,.live-listing-card,
+.property-discovery-tools,.property-disclosure-panel{
+ background:linear-gradient(145deg,rgba(107,114,128,.23),rgba(31,41,55,.94))!important;
+ border:1px solid rgba(203,213,225,.2)!important;color:#F8FAFC!important;
+ border-radius:16px!important;box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.customer-content h1,.customer-content h2,.customer-content h3,.workspace-access-card h2,
+.property-panel h2,.property-panel h3,.ops-page h1,.ops-page h2,.ops-page h3,
+.service-detail-copy h1,.service-detail-section h2,.live-listing-card h3{color:#F8FAFC!important}
+.customer-content p,.customer-content small,.workspace-preview-banner,.property-detail-disclaimer,
+.rental-demo-disclaimer,.ops-page p,.ops-page small,.service-detail-caption,
+.service-location-card p,.property-disclosure-panel p{color:#CBD5E1!important}
+.customer-status,.customer-live-row,.customer-document-note,.customer-demo-detail-grid,
+.property-detail-grid,.property-detail-section,.ops-toolbar,.ops-tabs,.property-search,
+.property-sort,.listing-filter-row,.property-results-count,.service-operations-band,
+.service-process-section,.service-feature-grid,.service-detail-section{
+ color:#E5EDF5!important;border-color:rgba(203,213,225,.17)!important
+}
+.customer-services-hub a,.customer-service-cards>a,.property-open,.property-row-actions button,
+.ops-tabs button,.ops-categories button,.service-detail-actions a,.service-operations-tags span{
+ background:rgba(8,145,178,.13)!important;border:1px solid rgba(8,145,178,.34)!important;color:#A5EAF1!important
+}
+.customer-live-account,.customer-demo-stats>div,.customer-property-tags span,.property-detail-status,
+.ops-hero-stats>div,.ops-port-top,.wash-total,.charger-cost-preview{
+ background:rgba(0,123,255,.13)!important;border:1px solid rgba(0,123,255,.26)!important;color:#DCEEFF!important
+}
+.customer-demo-request,.workspace-toast,.ops-notice,.property-disclosure-panel{
+ color:#EAF5FA!important;background:rgba(8,145,178,.12)!important;border-color:rgba(8,145,178,.28)!important
+}
+.ops-search input,.property-search input,.property-sort select,.property-filter-row select,
+.customer-content input,.customer-content select,.customer-content textarea,
+.workspace-access-card input,.workspace-access-card select{
+ background:#0F172A!important;border:1px solid #6B7280!important;color:#F8FAFC!important
+}
+.ops-search input::placeholder,.property-search input::placeholder{color:#AEBBCD!important}
+.rental-showcase-card:hover,.live-listing-card:hover,.service-location-card:hover{
+ transform:translateY(-3px);border-color:rgba(0,123,255,.55)!important;box-shadow:0 22px 50px rgba(0,0,0,.32),0 0 0 1px rgba(0,123,255,.12)!important
+}
+.ops-empty,.customer-empty{color:#CBD5E1!important;background:rgba(31,41,55,.7)!important;border:1px dashed #6B7280!important}
