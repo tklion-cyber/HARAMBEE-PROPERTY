@@ -1617,11 +1617,11 @@ td{border-color:rgba(255,255,255,.10)!important;color:#D0CEE6!important}
   --hp-text:#f1f6fc;
   --hp-muted:#9aacc1;
   --hp-subtle:#6f849d;
-  --hp-blue:#6d9cff;
-  --hp-blue-strong:#3978f6;
-  --hp-aqua:#45d8c7;
+  --hp-blue:#007BFF;
+  --hp-blue-strong:#007BFF;
+  --hp-aqua:#0891B2;
   --hp-lime:#a8d77b;
-  --hp-warm:#d8bd83;
+  --hp-warm:#F97316;
   --hp-shadow:0 18px 48px rgba(0,0,0,.24);
 }
 html{background:var(--hp-bg);scroll-behavior:smooth}
@@ -1792,3 +1792,56 @@ a{transition:color .2s ease}
  .minimal-hero{background:radial-gradient(ellipse at 90% 5%,#2d5d9733,transparent 45%),#0c1727}
  .minimal-featured,.minimal-quick,.minimal-services,.minimal-bottom{padding-left:20px;padding-right:20px}
 }
+
+
+/* NEOFLOW / NEO-TACTILE REFINEMENT — shared public and operations surfaces */
+:root{
+ --hp-bg:#0F172A;--hp-sidebar:#111c2d;--hp-surface:#1F2937;--hp-raised:#263443;
+ --hp-elevated:#334155;--hp-border:#475569;--hp-border-soft:#344256;
+ --hp-text:#F3F6FA;--hp-muted:#C1CAD5;--hp-subtle:#8995A5;
+ --hp-blue:#007BFF;--hp-blue-strong:#006CE5;--hp-aqua:#0891B2;--hp-orange:#F97316;
+ --hp-shadow:0 20px 55px rgba(0,0,0,.28);
+}
+body{background:#0F172A;color:#F3F6FA}
+.app-shell,.minimal-home,.ops-page{background-color:#0F172A}
+.panel,.stat-card,.placeholder-panel,.ops-page article,.ops-page .ops-port,
+.ops-page .wash-service,.ops-page .ops-session-panel,.ops-page .wash-booking,
+.ops-page .wash-queue,.ops-page .billing-grid>article,.ops-page .rental-showcase-card{
+ background:linear-gradient(145deg,rgba(107,114,128,.24),rgba(31,41,55,.88));
+ border:1px solid rgba(203,213,225,.18);
+ box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12);
+ backdrop-filter:blur(18px) saturate(135%);
+}
+.primary-btn,.minimal-primary,.ops-page button:not(.ops-port){
+ background:linear-gradient(120deg,#007BFF,#0891B2);color:#fff;
+ border:1px solid rgba(150,210,255,.38);box-shadow:0 9px 26px rgba(0,123,255,.22);
+}
+.primary-btn:hover,.minimal-primary:hover,.ops-page button:not(:disabled):hover{
+ filter:brightness(1.12);box-shadow:0 12px 30px rgba(0,123,255,.28);transform:translateY(-1px)
+}
+.outline-btn,.icon-button,.top-search,.select-small,.table-tools select,.filter-btn{
+ background:rgba(31,41,55,.78);border-color:rgba(203,213,225,.2);color:#D9E2EC;
+}
+.stat-card,.panel,.ops-page article,.rental-showcase-card{border-radius:18px}
+.stat-card:after,.ops-page .rental-showcase-card:before{
+ content:"";pointer-events:none;position:absolute;inset:0 0 auto;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent)
+}
+.stat-icon.navy{background:rgba(0,123,255,.18);color:#65AEFF}
+.stat-icon.teal{background:rgba(8,145,178,.2);color:#55D5E8}
+.stat-icon.gold{background:rgba(249,115,22,.16);color:#FFAD72}
+.status-pill.amber,.demo-flag{background:rgba(249,115,22,.16);color:#FFB27C;border-color:rgba(249,115,22,.35)}
+.status-pill.green{background:rgba(8,145,178,.17);color:#70DDEB;border-color:rgba(8,145,178,.34)}
+.minimal-quick-card,.minimal-service-list>a{background:linear-gradient(145deg,rgba(107,114,128,.22),rgba(31,41,55,.86));border-color:rgba(203,213,225,.17);color:#F3F6FA}
+.minimal-quick-icon,.minimal-service-icon{background:rgba(8,145,178,.18);color:#55D5E8}
+.minimal-bottom{background:radial-gradient(ellipse at 82% 50%,rgba(0,123,255,.24),transparent 40%),linear-gradient(120deg,#1F2937,#0F172A)}
+.ops-page .ops-hero{background:radial-gradient(ellipse at 85% 20%,rgba(8,145,178,.2),transparent 38%),linear-gradient(135deg,#1F2937,#0F172A);border:1px solid rgba(203,213,225,.13);border-radius:0 0 28px 28px}
+.ops-page h1,.ops-page h2,.ops-page h3{color:#F3F6FA}
+.ops-page p,.ops-page small,.ops-page label{color:#B8C4D2}
+.ops-page input,.ops-page select{background:rgba(31,41,55,.9);border:1px solid rgba(203,213,225,.22);color:#F3F6FA;border-radius:12px}
+.ops-page .ops-port.chosen{border-color:#007BFF;box-shadow:0 0 0 1px #007BFF,0 0 26px rgba(0,123,255,.18)}
+.ops-page .ops-port .available,.ops-page .demo-live{color:#55D5E8}
+.ops-page .ops-progress i,.ops-page .queue-meter i{background:linear-gradient(90deg,#007BFF,#0891B2)}
+.ops-page .rental-showcase-image,.ops-page .ops-port{overflow:hidden}
+:focus-visible{outline-color:#0891B2}
+@media(max-width:760px){.panel,.stat-card,.ops-page article{backdrop-filter:blur(12px)}}
