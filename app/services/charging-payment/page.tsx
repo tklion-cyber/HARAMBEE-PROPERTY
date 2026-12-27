@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleDollarSign, CreditCard, Receipt, ShieldCheck, Smartphone } from "lucide-react";
 import { PageShell } from "../../../components/page-shell";
 
@@ -10,6 +10,7 @@ export default function ChargingPaymentPage(){
  const [method,setMethod]=useState("Mobile banking");
  const [paid,setPaid]=useState(false);
  const amount=useMemo(()=>Math.max(0,Number(energy||0)*Math.max(0,Number(tariff||0))),[energy,tariff]);
+ useEffect(()=>{const value=new URLSearchParams(window.location.search).get("energy");if(value&&Number.isFinite(Number(value))){setEnergy(String(Math.max(0,Number(value))));}},[]);
  return <PageShell><main className="ev-subpage section-wrap">
   <Link className="ev-back-link" href="/services/ev-charging"><ArrowLeft size={15}/> Back to EV charging</Link>
   <header className="ev-subpage-hero"><span className="section-kicker">EV MOBILITY / SESSION BILLING</span><h1>Clear energy use.<br/><em>Transparent payment.</em></h1><p>Review a charging session's energy, tariff basis and amount due. This preview demonstrates the billing journey; no payment is collected.</p></header>
