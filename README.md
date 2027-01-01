@@ -69,3 +69,10 @@ The public website now uses a shared header, footer, page shell and reusable ser
 - `/workspace` — Staff operations workspace; connected accounts are role-checked and property drafts are stored in Supabase.
 
 The public pages do not invent contact details, active locations, prices or availability. Public listings appear only after an authorized property director approves and publishes them. EV charging and car-wash locations, live charger status, booking/payment integrations and official contact channels still require verified university data and provider configuration.
+
+
+## Charge Ethiopia EV network
+
+A separate EV charging network experience is available under `/charging/` and the station operator console under `/charging/admin/`. See [Charge Ethiopia setup and production requirements](docs/CHARGE_ETHIOPIA.md) and the [motion design system](docs/CHARGE_ETHIOPIA_MOTION.md). The EV database foundation is in `supabase/migrations/0002_ev_network.sql`.
+
+The Charge Ethiopia routes are a dedicated service experience within this repository, not a claim that Harambe Property owns or operates every listed charging station. Current stations, occupancy, rates and dashboard metrics are sample data until verified operator feeds and commercial agreements are connected.
